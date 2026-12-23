@@ -112,6 +112,21 @@
       background: #FFFFFF;
       color: var(--navy);
     }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 900;
+      vertical-align: middle;
+    }
     .demo-strip__right {
       display: flex;
       align-items: center;
@@ -661,6 +676,9 @@
       background: var(--catalog-bg);
       border-color: #EAECF4;
     }
+    .role-row:hover {
+      border-color: #C7CEE8;
+    }
     .role-row__top {
       display: flex;
       align-items: center;
@@ -711,12 +729,92 @@
       background: #E0E7FF;
       color: #3730A3;
     }
+    .badge--lead {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .badge--pending-btn {
+      border: 1px solid #C7D2FE;
+      background: #EEF2FF;
+      color: #3730A3;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .badge--pending-btn:hover {
+      background: #E0E7FF;
+      border-color: var(--indigo);
+    }
+    .badge--incoming-btn {
+      border: 1px solid #FCD34D;
+      background: #FFFBEB;
+      color: #92400E;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .badge--incoming-btn:hover {
+      background: #FEF3C7;
+      border-color: #D97706;
+    }
 
     .role-row__right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .details-btn {
+      border: 1px solid #D5DAF0;
+      background: #fff;
+      color: #424770;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .details-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: #F5F7FF;
+    }
+    .member-action-btn {
+      border: 1.5px solid var(--indigo);
+      background: #fff;
+      color: var(--indigo);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .member-action-btn:hover {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .member-action-btn--done {
+      border-color: #86EFAC;
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .member-action-btn--done:hover {
+      background: #BBF7D0;
+      color: #166534;
     }
 
     .icon-btn {
@@ -1159,6 +1257,356 @@
       border: 1px solid #BFDBFE;
       color: #1E40AF;
     }
+    .impact-box--warn {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #9A3412;
+    }
+
+    /* Owner incoming inbox (cross-mode bridge from Visitor & Team Member) */
+    .inbox-card {
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%);
+      border: 1.5px solid #FCD34D;
+    }
+    .inbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .inbox-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .inbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .inbox-item {
+      border: 1px solid #F3E4B0;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .inbox-item__title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .inbox-item__note {
+      font-size: 12.5px;
+      color: #424770;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .inbox-item__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .btn-sm-primary {
+      border: 0;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-sm-primary:hover { background: #312C7A; }
+    .btn-sm-success {
+      border: 0;
+      background: #15803D;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-sm-success:hover { background: #166534; }
+    .btn-sm-ghost {
+      border: 1px solid #CBD1EA;
+      background: #fff;
+      color: #4B5177;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-sm-ghost:hover { border-color: var(--navy); color: var(--navy); }
+
+    /* Lead selector inside role modal */
+    .offered-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      background: #F8F9FD;
+      border-radius: 10px;
+      width: 100%;
+    }
+    .lead-pick-btn {
+      border: 1px solid #D5DAF0;
+      background: #fff;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lead-pick-btn:hover { border-color: #D9A400; background: #FFFBEB; }
+    .lead-pick-btn--active {
+      border-color: #F59E0B;
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* Full-screen WeCo People Search View */
+    .search-return-bar {
+      background: #EEF2FF;
+      border-bottom: 1px solid #C7D2FE;
+      padding: 10px 16px;
+    }
+    .search-return-bar__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      border: 1.5px solid var(--indigo);
+      background: #fff;
+      color: var(--indigo);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-btn:hover {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .search-return-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-session-pill {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .search-hero {
+      background: linear-gradient(135deg, #23338F 0%, #1C2068 100%);
+      color: #fff;
+      padding: 20px 16px 24px;
+    }
+    .search-hero__inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .search-hero__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .search-hero h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .route-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #DDE4FF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .search-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .search-input::placeholder { color: rgba(255, 255, 255, 0.65); }
+    .search-input:focus { outline: none; border-color: var(--gold); background: rgba(255, 255, 255, 0.18); }
+    .search-select {
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: #1B2064;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      max-width: 260px;
+    }
+    .active-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 0;
+    }
+    .filter-chip:hover { background: #FEF3C7; }
+    .search-results-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(27, 29, 99, 0.05);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .search-card__main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+    .search-card__name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .search-card__name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+    }
+    .search-card__name:hover { text-decoration: underline; }
+    .search-card__meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .search-card__bio {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #2B2F55;
+      margin: 0 0 10px;
+    }
+    .search-card__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      min-width: 195px;
+    }
+    .role-match-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F3FA;
+      color: var(--navy);
+    }
+    .role-match-chip--hit {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+    .profile-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+    .pending-invite-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
 
     .modal__actions {
       margin-top: 18px;
@@ -1275,10 +1723,13 @@
         gap: 8px;
       }
       .stack-bar { grid-column: 1 / -1; order: 3; }
-      .step-card {
+      .step-card, .inbox-item, .search-card {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
       }
+      .search-card__actions { min-width: 0; width: 100%; }
+      .role-row__top { flex-wrap: wrap; }
+      .role-row__right { width: 100%; justify-content: flex-start; }
       .dept-warn-text { display: none; }
       .card { padding: 16px; }
       .sub-label { flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -1312,108 +1763,114 @@
     </div>
   </div>
 
-  <header class="hero">
-    <div class="hero__inner">
-      <div class="hero__top">
-        <div class="weco-logo" aria-label="WeCo">
-          <svg width="32" height="20" viewBox="0 0 64 36" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="wecoGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FECC08" />
-                <stop offset="35%" stop-color="#FD6A32" />
-                <stop offset="68%" stop-color="#C805CA" />
-                <stop offset="100%" stop-color="#068EF3" />
-              </linearGradient>
-            </defs>
-            <path d="M18 6C10.8 6 5 11.4 5 18s5.8 12 13 12c7.5 0 11.5-6.5 14-12 2.5-5.5 6.5-12 14-12 7.2 0 13 5.4 13 12s-5.8 12-13 12c-7.5 0-11.5-6.5-14-12-2.5-5.5-6.5-12-14-12Z" stroke="url(#wecoGrad)" stroke-width="6.5" stroke-linecap="round" />
-          </svg>
-          <span>WeCo</span>
-        </div>
-        <div class="hero__actions">
-          <button type="button" class="btn-ghost" id="btn-print" data-testid="btn-print">Print / Save PDF</button>
-          <button type="button" class="btn-white" id="btn-share" data-testid="btn-share">Share report</button>
-        </div>
-      </div>
-
-      <div class="hero__center">
-        <div class="project-emblem" aria-hidden="true">
-          <div class="project-emblem__ring">CLM</div>
-        </div>
-        <h1>Continental League Mafia</h1>
-
-        <div class="metrics">
-          <div class="metric">
-            <button type="button" class="metric-btn" id="btn-toggle-health" data-testid="btn-toggle-health">
-              <div class="metric__val metric__val--gold" id="metric-health" data-testid="metric-health">55.3%</div>
-              <div class="metric__label">
-                TEAM HEALTH
-                <span class="health-info-btn" aria-hidden="true">?</span>
-              </div>
-            </button>
+  <div id="report-view" data-testid="report-view">
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__top">
+          <div class="weco-logo" aria-label="WeCo">
+            <svg width="32" height="20" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="wecoGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FECC08" />
+                  <stop offset="35%" stop-color="#FD6A32" />
+                  <stop offset="68%" stop-color="#C805CA" />
+                  <stop offset="100%" stop-color="#068EF3" />
+                </linearGradient>
+              </defs>
+              <path d="M18 6C10.8 6 5 11.4 5 18s5.8 12 13 12c7.5 0 11.5-6.5 14-12 2.5-5.5 6.5-12 14-12 7.2 0 13 5.4 13 12s-5.8 12-13 12c-7.5 0-11.5-6.5-14-12-2.5-5.5-6.5-12-14-12Z" stroke="url(#wecoGrad)" stroke-width="6.5" stroke-linecap="round" />
+            </svg>
+            <span>WeCo</span>
           </div>
-          <div class="metric">
-            <button type="button" class="metric-btn" id="btn-toggle-people" data-testid="btn-toggle-people">
-              <div class="metric__val" id="metric-people" data-testid="metric-people">6</div>
-              <div class="metric__label">PEOPLE ▾</div>
-            </button>
-          </div>
-          <div class="metric">
-            <button type="button" class="metric-btn" id="btn-toggle-roles" data-testid="btn-toggle-roles">
-              <div class="metric__val" id="metric-roles" data-testid="metric-roles">21/35</div>
-              <div class="metric__label">ROLES ▾</div>
-            </button>
+          <div class="hero__actions">
+            <button type="button" class="btn-ghost" id="btn-print" data-testid="btn-print">Print / Save PDF</button>
+            <button type="button" class="btn-white" id="btn-share" data-testid="btn-share">Share report</button>
           </div>
         </div>
-      </div>
 
-      <div id="hero-panel-slot"></div>
-    </div>
-  </header>
+        <div class="hero__center">
+          <div class="project-emblem" aria-hidden="true">
+            <div class="project-emblem__ring">CLM</div>
+          </div>
+          <h1>Continental League Mafia</h1>
 
-  <main class="main">
-    <section class="card">
-      <button type="button" class="section-head" id="toggle-dist">
-        <span>Team distribution</span>
-        <span class="chev">⌃</span>
-      </button>
-      <div id="dist-body">
-        <div class="legend">
-          <span class="legend-item"><span class="legend-swatch" style="background: linear-gradient(90deg, #E2DFF8, #7D25CF);"></span>More than one person (darker = more)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background: #E7E8F2;"></span>Nobody yet</span>
-          <span class="legend-item"><span class="legend-swatch" style="background: #FFFBEB; border: 1px solid #F5E6B3;"></span>Bonus strength on your team</span>
+          <div class="metrics">
+            <div class="metric">
+              <button type="button" class="metric-btn" id="btn-toggle-health" data-testid="btn-toggle-health">
+                <div class="metric__val metric__val--gold" id="metric-health" data-testid="metric-health">55.3%</div>
+                <div class="metric__label">
+                  TEAM HEALTH
+                  <span class="health-info-btn" aria-hidden="true">?</span>
+                </div>
+              </button>
+            </div>
+            <div class="metric">
+              <button type="button" class="metric-btn" id="btn-toggle-people" data-testid="btn-toggle-people">
+                <div class="metric__val" id="metric-people" data-testid="metric-people">6</div>
+                <div class="metric__label">PEOPLE ▾</div>
+              </button>
+            </div>
+            <div class="metric">
+              <button type="button" class="metric-btn" id="btn-toggle-roles" data-testid="btn-toggle-roles">
+                <div class="metric__val" id="metric-roles" data-testid="metric-roles">21/35</div>
+                <div class="metric__label">ROLES ▾</div>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="dept-list" id="dept-list"></div>
-      </div>
-    </section>
 
-    <section class="card" id="sec-people-card">
-      <button type="button" class="section-head" id="toggle-people-sec">
-        <span>Roles by person</span>
-        <span class="chev">⌃</span>
-      </button>
-      <div id="people-sec-body">
-        <div class="person-rows" id="person-rows"></div>
-        <div class="dept-legend" id="dept-legend"></div>
+        <div id="hero-panel-slot"></div>
       </div>
-    </section>
+    </header>
 
-    <section class="card" id="sec-steps-card">
-      <button type="button" class="section-head" id="toggle-steps-sec">
-        <span>Next steps</span>
-        <span class="chev">⌃</span>
-      </button>
-      <div id="steps-sec-body">
-        <div class="steps-list" id="steps-list"></div>
-      </div>
-    </section>
+    <main class="main">
+      <div id="owner-inbox-slot"></div>
 
-    <section class="card hidden" id="sec-visitor-open" data-testid="sec-visitor-open">
-      <div class="section-head" style="cursor:default;border-bottom:1px solid var(--border);">
-        <span id="visitor-open-title">Open roles you can apply for</span>
-      </div>
-      <div class="steps-list" id="visitor-open-list"></div>
-    </section>
-  </main>
+      <section class="card">
+        <button type="button" class="section-head" id="toggle-dist">
+          <span>Team distribution</span>
+          <span class="chev">⌃</span>
+        </button>
+        <div id="dist-body">
+          <div class="legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: linear-gradient(90deg, #E2DFF8, #7D25CF);"></span>More than one person (darker = more)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #E7E8F2;"></span>Nobody yet</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #FFFBEB; border: 1px solid #F5E6B3;"></span>Bonus strength on your team</span>
+          </div>
+          <div class="dept-list" id="dept-list"></div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-people-card">
+        <button type="button" class="section-head" id="toggle-people-sec">
+          <span>Roles by person</span>
+          <span class="chev">⌃</span>
+        </button>
+        <div id="people-sec-body">
+          <div class="person-rows" id="person-rows"></div>
+          <div class="dept-legend" id="dept-legend"></div>
+        </div>
+      </section>
+
+      <section class="card" id="sec-steps-card">
+        <button type="button" class="section-head" id="toggle-steps-sec">
+          <span>Next steps</span>
+          <span class="chev">⌃</span>
+        </button>
+        <div id="steps-sec-body">
+          <div class="steps-list" id="steps-list"></div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="sec-visitor-open" data-testid="sec-visitor-open">
+        <div class="section-head" style="cursor:default;border-bottom:1px solid var(--border);">
+          <span id="visitor-open-title">Open roles you can apply for</span>
+        </div>
+        <div class="steps-list" id="visitor-open-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="search-view" class="hidden" data-testid="search-view"></div>
 
   <div id="modal-root"></div>
   <div id="toast-root"></div>
@@ -1431,7 +1888,7 @@
         { id: 'technology', name: 'Technology', color: '#023EBE', ink: '#FFFFFF', tint: '#E7EEFB', headRole: 'Chief Technology Officer' },
       ];
 
-      const MEMBERS = [
+      const INITIAL_MEMBERS = [
         { id: 'ss', initials: 'SS', name: 'Simon Swerdlow', color: '#231F5C' },
         { id: 'ep', initials: 'EP', name: 'Edward Petrovski', color: '#3949AB' },
         { id: 'mf', initials: 'MF', name: 'Maxym Fedorov', color: '#5E35B1' },
@@ -1440,7 +1897,152 @@
         { id: 'yl', initials: 'YL', name: 'Yulia Leonova', color: '#2E7D32' },
       ];
 
+      const VISITOR_PROFILE = {
+        id: 'visitor-jl',
+        initials: 'JL',
+        name: 'Jordan Lee (You)',
+        color: '#0F766E',
+      };
+
       const CURRENT_MEMBER_ID = 'kh';
+
+      const SEARCH_CANDIDATES = [
+        {
+          id: 'cand-am',
+          initials: 'AM',
+          name: 'Alex Morgan',
+          color: '#4F46E5',
+          headline: 'Fractional General Counsel & Startup CLO',
+          location: 'Remote (US / EU overlap)',
+          availability: '10 hrs/wk · Available now',
+          compensation: 'Equity + Advisory',
+          bio: '11 years advising early-stage gaming, community, and SaaS teams on entity setup, IP licensing, creator contracts, and compliance.',
+          roles: ['Chief Legal Officer', 'Attorney', 'Contract Analyst', 'Data Privacy Officer'],
+          deptIds: ['legal'],
+          skills: ['corporate law', 'IP licensing', 'contract negotiation', 'governance', 'compliance'],
+          matchBase: 94,
+        },
+        {
+          id: 'cand-dc',
+          initials: 'DC',
+          name: 'Dana Chen',
+          color: '#00838F',
+          headline: 'Staff Full-Stack & Fractional CTO',
+          location: 'Remote (GMT-5)',
+          availability: '15 hrs/wk · Available now',
+          compensation: 'Equity / Rev-share',
+          bio: 'Shipped 3 consumer web & mobile apps from 0 to 100k users. Comfortable owning system architecture, React web apps, and cloud infra.',
+          roles: ['Chief Technology Officer', 'Web Developer', 'App Developer', 'Technical Director'],
+          deptIds: ['technology'],
+          skills: ['TypeScript/React', 'React Native', 'system architecture', 'AWS', 'security'],
+          matchBase: 92,
+        },
+        {
+          id: 'cand-mr',
+          initials: 'MR',
+          name: 'Marcus Rivera',
+          color: '#6D28D9',
+          headline: 'React Native & Web Product Engineer',
+          location: 'Remote (GMT-3)',
+          availability: '20 hrs/wk · Starts next week',
+          compensation: 'Rev-share / Hybrid',
+          bio: 'Mobile-first builder focused on fast MVP iterations, interactive community apps, real-time leaderboards, and App Store launches.',
+          roles: ['App Developer', 'Web Developer', 'Prototype Developer', 'AI Expert'],
+          deptIds: ['technology', 'operations'],
+          skills: ['React Native', 'TypeScript', 'mobile UX', 'GraphQL', 'rapid prototyping'],
+          matchBase: 89,
+        },
+        {
+          id: 'cand-pn',
+          initials: 'PN',
+          name: 'Priya Nair',
+          color: '#15803D',
+          headline: 'Startup CFO & Unit Economics Lead',
+          location: 'Remote (GMT+1)',
+          availability: '8 hrs/wk · Available now',
+          compensation: 'Equity / Deferred',
+          bio: 'Helps founder-led ventures build investor-ready models, clean bookkeeping pipelines, sponsor budgets, and fundraising decks.',
+          roles: ['Chief Finance Officer', 'Bookkeeper', 'Budget Forecaster', 'Compensation Architect'],
+          deptIds: ['finance'],
+          skills: ['financial strategy', 'unit economics', 'bookkeeping', 'cash flow', 'fundraising'],
+          matchBase: 93,
+        },
+        {
+          id: 'cand-lk',
+          initials: 'LK',
+          name: 'Lucas Kim',
+          color: '#C2410C',
+          headline: 'Community Growth, Video & Creator Partnerships',
+          location: 'Remote (PST)',
+          availability: '12 hrs/wk · Available now',
+          compensation: 'Rev-share + Equity',
+          bio: 'Scaled two tabletop & competitive gaming leagues through short-form video hooks, Discord communities, and creator collabs.',
+          roles: ['Community Builder', 'Video Editor', 'Social Media Strategist', 'Social Media Manager', 'Influencer Coordinator'],
+          deptIds: ['marketing'],
+          skills: ['community ops', 'short-form video', 'creator outreach', 'content strategy', 'Discord'],
+          matchBase: 91,
+        },
+        {
+          id: 'cand-sv',
+          initials: 'SV',
+          name: 'Sofia Vance',
+          color: '#BE185D',
+          headline: 'B2B Partnerships, Sponsorships & Brand Design',
+          location: 'Remote (EST)',
+          availability: '10 hrs/wk · Available now',
+          compensation: 'Commission + Equity',
+          bio: 'Closes brand sponsorships and partner deals while shaping crisp pitch visuals and social brand kits for entertainment startups.',
+          roles: ['Salesperson', 'Business Development Lead', 'Graphic Designer', 'Brand Storyteller'],
+          deptIds: ['marketing', 'strategy'],
+          skills: ['outbound sales', 'partnerships', 'brand identity', 'visual design', 'pitch decks'],
+          matchBase: 88,
+        },
+        {
+          id: 'cand-to',
+          initials: 'TO',
+          name: 'Toby Okafor',
+          color: '#0369A1',
+          headline: 'Commercial Attorney & Legal Ops',
+          location: 'Remote (GMT)',
+          availability: '6 hrs/wk · Available now',
+          compensation: 'Advisory / Equity',
+          bio: 'Backs up founding teams on tournament rules, participant waivers, commercial agreements, and trademark filings.',
+          roles: ['Attorney', 'Chief Legal Officer', 'Intellectual Property (IP) Coordinator', 'Legal Researcher'],
+          deptIds: ['legal'],
+          skills: ['contract drafting', 'legal counsel', 'trademarks', 'dispute prevention'],
+          matchBase: 86,
+        },
+        {
+          id: 'cand-er',
+          initials: 'ER',
+          name: 'Elena Rostova',
+          color: '#9333EA',
+          headline: 'People Ops, Recruiting & Team Coaching',
+          location: 'Remote (CET)',
+          availability: '8 hrs/wk · Available now',
+          compensation: 'Equity / Advisory',
+          bio: 'Supports early-stage teams with structured recruiting, onboarding rituals, and backup coverage for stretched founders.',
+          roles: ['Chief HR Officer', 'Talent Acquisition Specialist', 'Certified WeCoach', 'Onboarding Specialist'],
+          deptIds: ['hr', 'operations'],
+          skills: ['sourcing', 'people strategy', 'team coaching', 'onboarding playbooks'],
+          matchBase: 85,
+        },
+        {
+          id: 'cand-hb',
+          initials: 'HB',
+          name: 'Henrik Berg',
+          color: '#047857',
+          headline: 'Bookkeeper & Finance Automation Specialist',
+          location: 'Remote (CET)',
+          availability: '6 hrs/wk · Available now',
+          compensation: 'Part-time / Rev-share',
+          bio: 'Sets up clean bookkeeping, Stripe reconciliation, automated invoicing, and monthly runway dashboards for lean startups.',
+          roles: ['Bookkeeper', 'Finance Automator', 'Cost Optimizer', 'Chief Finance Officer'],
+          deptIds: ['finance'],
+          skills: ['bookkeeping', 'invoicing', 'Stripe/accounting', 'reconciliation'],
+          matchBase: 87,
+        },
+      ];
 
       // Complete role catalog aligned with WeCo's onboardingV2RoleDescriptions + artifact RUDEzdVHuUbCx8KdVT5ShB.
       // Every role has real description + skills (even empty catalog roles!).
@@ -1575,19 +2177,25 @@
       function createInitialState() {
         return {
           viewerMode: 'owner', // 'owner' | 'member' | 'visitor'
-          activeMemberIds: new Set(MEMBERS.map((m) => m.id)),
+          currentView: 'report', // 'report' | 'search'
+          members: INITIAL_MEMBERS.map((m) => ({ ...m })),
+          activeMemberIds: new Set(INITIAL_MEMBERS.map((m) => m.id)),
           roles: INITIAL_ROLES.map((item) => ({
             ...item,
             holders: item.initialHolders.slice(),
           })),
-          appliedRoleIds: new Set(),
-          pitchedRoleIds: new Set(),
+          roleLeads: {}, // { [roleId]: memberId }
+          pendingInvites: [], // [{ id, candidateId, roleId, note }]
+          visitorApplications: [], // [{ roleId, note, status: 'pending'|'accepted'|'declined' }]
+          visitorPitches: [], // [{ roleId, note, status: 'pending'|'accepted'|'declined' }]
+          memberSuggestions: [], // [{ roleId, byMemberId, note, status: 'pending'|'approved'|'dismissed' }]
+          searchContext: null, // { title, roleIds, returnDeptId, originLabel, selectedCandidateId, query, sessionInvitedCount }
           heroPanel: null, // null | 'health' | 'people' | 'roles'
           openSections: { dist: true, people: true, steps: true },
           openDeptId: 'technology', // Start on Technology so Product Manager (Bonus) + More roles (7) + 0%->25% impact are immediately visible!
           openCatalogDepts: new Set(['technology']),
           openTips: new Set(),
-          modal: null, // null | { type: 'role', roleId } | { type: 'person', memberId } | { type: 'search', ... } | { type: 'apply', roleId, kind: 'apply'|'pitch' }
+          modal: null, // null | { type: 'role'|'person'|'apply'|'suggest'|'invite'|'leads', ... }
         };
       }
 
@@ -1595,8 +2203,67 @@
         return roles.map((item) => ({ ...item, holders: item.holders.slice() }));
       }
 
-      function computeReport(rolesList, activeMemberIds) {
-        const activeMembers = MEMBERS.filter((m) => activeMemberIds.has(m.id));
+      function memberById(id) {
+        return state.members.find((m) => m.id === id);
+      }
+
+      function candidateById(id) {
+        return SEARCH_CANDIDATES.find((c) => c.id === id);
+      }
+
+      function roleById(id) {
+        return state.roles.find((item) => item.id === id);
+      }
+
+      function deptById(id) {
+        return DEPARTMENTS.find((d) => d.id === id);
+      }
+
+      function getPendingInvitesForRole(roleId) {
+        return state.pendingInvites.filter((inv) => inv.roleId === roleId);
+      }
+
+      function getVisitorApp(roleId) {
+        return state.visitorApplications.find((a) => a.roleId === roleId);
+      }
+
+      function getVisitorPitch(roleId) {
+        return state.visitorPitches.find((p) => p.roleId === roleId);
+      }
+
+      function getMemberSuggestion(roleId) {
+        return state.memberSuggestions.find((s) => s.roleId === roleId);
+      }
+
+      function getPendingOwnerInboxItems() {
+        const items = [];
+        state.visitorApplications.forEach((app) => {
+          if (app.status === 'pending') items.push({ kind: 'application', ...app });
+        });
+        state.visitorPitches.forEach((pitch) => {
+          if (pitch.status === 'pending') items.push({ kind: 'pitch', ...pitch });
+        });
+        state.memberSuggestions.forEach((sug) => {
+          if (sug.status === 'pending') items.push({ kind: 'suggestion', ...sug });
+        });
+        return items;
+      }
+
+      function ensureMemberInTeam(profile) {
+        if (!state.members.some((m) => m.id === profile.id)) {
+          state.members.push({
+            id: profile.id,
+            initials: profile.initials,
+            name: profile.name,
+            color: profile.color,
+          });
+        }
+        state.activeMemberIds.add(profile.id);
+      }
+
+      function computeReport(rolesList, activeMemberIds, membersList) {
+        const members = membersList || state.members;
+        const activeMembers = members.filter((m) => activeMemberIds.has(m.id));
         const activeHolders = (role) => role.holders.filter((id) => activeMemberIds.has(id));
 
         const departments = DEPARTMENTS.map((dept) => {
@@ -1630,6 +2297,10 @@
         const singleHolderRequired = coveredRequired.filter((item) => activeHolders(item).length === 1);
         const backedUpRequired = coveredRequired.filter((item) => activeHolders(item).length >= 2);
         const crowdedRequired = coveredRequired.filter((item) => activeHolders(item).length >= 3);
+        const unresolvedCrowdedRequired = crowdedRequired.filter((item) => {
+          const leadId = state.roleLeads[item.id];
+          return !leadId || !activeHolders(item).includes(leadId);
+        });
 
         const requiredHeads = departments.filter((d) => Boolean(d.headRoleObj));
         const coveredHeads = requiredHeads.filter((d) => !d.missingHead);
@@ -1643,7 +2314,7 @@
         const healthPct = Number(((coverageRatio * 0.70 + headRatio * 0.15 + backupRatio * 0.15) * 100).toFixed(1));
 
         // Roles by person (required roles held across departments)
-        const personStats = MEMBERS.map((member) => {
+        const personStats = members.map((member) => {
           const isActive = activeMemberIds.has(member.id);
           const heldRequired = allRequired.filter((item) => item.holders.includes(member.id));
           const heldBonus = rolesList.filter((item) => !item.required && item.holders.includes(member.id));
@@ -1671,6 +2342,7 @@
           singleHolderRequired,
           backedUpRequired,
           crowdedRequired,
+          unresolvedCrowdedRequired,
           requiredHeads,
           coveredHeads,
           missingHeadDepts,
@@ -1686,9 +2358,13 @@
         let added = 0;
         let removed = 0;
         let offered = 0;
-        let toggledOff = MEMBERS.length - state.activeMemberIds.size;
-        let applied = state.appliedRoleIds.size;
-        let pitched = state.pitchedRoleIds.size;
+        let toggledOff = state.members.length - state.activeMemberIds.size;
+        let invites = state.pendingInvites.length;
+        let joined = state.members.length - INITIAL_MEMBERS.length;
+        let applied = state.visitorApplications.length;
+        let pitched = state.visitorPitches.length;
+        let suggested = state.memberSuggestions.length;
+        let leads = Object.keys(state.roleLeads).length;
         state.roles.forEach((role) => {
           if (role.required && !role.initialRequired) added++;
           if (!role.required && role.initialRequired) removed++;
@@ -1701,14 +2377,14 @@
           removed,
           offered,
           toggledOff,
+          invites,
+          joined,
           applied,
           pitched,
-          total: added + removed + offered + toggledOff + applied + pitched,
+          suggested,
+          leads,
+          total: added + removed + offered + toggledOff + invites + joined + applied + pitched + suggested + leads,
         };
-      }
-
-      function memberById(id) {
-        return MEMBERS.find((m) => m.id === id);
       }
 
       function esc(str) {
@@ -1727,10 +2403,14 @@
           return `Nobody on the team covers ${role.name} yet. Search WeCo for candidates matching this role, or invite a teammate with adjacent skills to step in.`;
         }
         if (holders.length >= 3) {
-          return `${holders.length} teammates share ${role.name}. Clarify who owns final sign-off here so responsibilities stay crisp and nobody duplicates work.`;
+          const leadId = state.roleLeads[role.id];
+          if (leadId && holders.includes(leadId)) {
+            return `${memberById(leadId).name} is set as primary lead among ${holders.length} teammates covering ${role.name}. Open Details to change the lead anytime.`;
+          }
+          return `${holders.length} teammates share ${role.name}. Open Details to pick a primary lead so sign-off stays crisp and nobody duplicates work.`;
         }
         if (holders.length === 2) {
-          return `Two teammates cover ${role.name} — healthy resilience with built-in backup. Agree on who is primary and who backs up.`;
+          return `Two teammates cover ${role.name} — healthy resilience with built-in backup. Open Details if you want to mark a primary lead.`;
         }
         return `Only ${memberById(holders[0]).name} covers ${role.name}. Consider backing up this role so the project isn't blocked if they are away.`;
       }
@@ -1740,15 +2420,20 @@
         const root = document.getElementById('toast-root');
         root.innerHTML = `<div class="toast" role="status">${esc(msg)}</div>`;
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2600);
+        toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2800);
       }
 
       function render() {
         const report = computeReport(state.roles, state.activeMemberIds);
         const changes = countDemoChanges();
+        const inboxItems = getPendingOwnerInboxItems();
 
         // Demo strip
-        document.getElementById('mode-owner').classList.toggle('active', state.viewerMode === 'owner');
+        const ownerBtn = document.getElementById('mode-owner');
+        ownerBtn.classList.toggle('active', state.viewerMode === 'owner');
+        ownerBtn.innerHTML = inboxItems.length > 0
+          ? `Project Owner <span class="mode-badge" data-testid="owner-inbox-badge">${inboxItems.length}</span>`
+          : 'Project Owner';
         document.getElementById('mode-member').classList.toggle('active', state.viewerMode === 'member');
         document.getElementById('mode-visitor').classList.toggle('active', state.viewerMode === 'visitor');
 
@@ -1756,12 +2441,16 @@
         const resetEl = document.getElementById('demo-reset');
         if (changes.total > 0) {
           const parts = [];
-          if (changes.added) parts.push(`+${changes.added} role${changes.added > 1 ? 's' : ''} added`);
+          if (changes.added) parts.push(`+${changes.added} role${changes.added > 1 ? 's' : ''}`);
           if (changes.removed) parts.push(`-${changes.removed} removed`);
+          if (changes.invites) parts.push(`${changes.invites} invited`);
+          if (changes.joined) parts.push(`+${changes.joined} joined`);
           if (changes.offered) parts.push(`${changes.offered} profile update${changes.offered > 1 ? 's' : ''}`);
-          if (changes.toggledOff) parts.push(`${changes.toggledOff} muted in what-if`);
+          if (changes.suggested) parts.push(`${changes.suggested} suggested`);
           if (changes.applied) parts.push(`${changes.applied} applied`);
           if (changes.pitched) parts.push(`${changes.pitched} pitched`);
+          if (changes.leads) parts.push(`${changes.leads} lead${changes.leads > 1 ? 's' : ''}`);
+          if (changes.toggledOff) parts.push(`${changes.toggledOff} muted`);
           deltaEl.textContent = parts.join(' · ');
           deltaEl.classList.remove('hidden');
           resetEl.classList.remove('hidden');
@@ -1769,6 +2458,21 @@
           deltaEl.classList.add('hidden');
           resetEl.classList.add('hidden');
         }
+
+        const reportView = document.getElementById('report-view');
+        const searchView = document.getElementById('search-view');
+
+        if (state.currentView === 'search' && state.searchContext && state.viewerMode === 'owner') {
+          reportView.classList.add('hidden');
+          searchView.classList.remove('hidden');
+          renderSearchView(report);
+          renderModal(report);
+          return;
+        }
+
+        state.currentView = 'report';
+        reportView.classList.remove('hidden');
+        searchView.classList.add('hidden');
 
         // Toggle internal vs visitor sections
         const isVisitor = state.viewerMode === 'visitor';
@@ -1787,6 +2491,7 @@
         document.getElementById('btn-toggle-roles').classList.toggle('open', state.heroPanel === 'roles');
 
         renderHeroPanel(report);
+        renderOwnerInbox(inboxItems);
         renderDepartments(report);
         if (isVisitor) {
           renderVisitorOpenList(report);
@@ -1795,6 +2500,70 @@
           renderNextSteps(report);
         }
         renderModal(report);
+      }
+
+      function renderOwnerInbox(inboxItems) {
+        const slot = document.getElementById('owner-inbox-slot');
+        if (state.viewerMode !== 'owner' || inboxItems.length === 0) {
+          slot.innerHTML = '';
+          return;
+        }
+        const rows = inboxItems.map((item) => {
+          const role = roleById(item.roleId);
+          const dept = role ? deptById(role.deptId) : null;
+          if (!role || !dept) return '';
+          if (item.kind === 'application') {
+            return `
+              <div class="inbox-item" data-testid="inbox-app-${esc(role.id)}">
+                <div>
+                  <div class="inbox-item__title">📩 New applicant: ${esc(VISITOR_PROFILE.name)} → ${esc(role.name)} <span style="color:${dept.color};font-size:11px;text-transform:uppercase">(${esc(dept.name)})</span></div>
+                  <p class="inbox-item__note">“${esc(item.note)}”</p>
+                </div>
+                <div class="inbox-item__actions">
+                  <button type="button" class="btn-sm-success" data-accept-visitor-app="${esc(role.id)}" data-testid="accept-app-${esc(role.id)}">Accept into team</button>
+                  <button type="button" class="btn-sm-ghost" data-decline-visitor-app="${esc(role.id)}">Decline</button>
+                </div>
+              </div>
+            `;
+          }
+          if (item.kind === 'pitch') {
+            return `
+              <div class="inbox-item" data-testid="inbox-pitch-${esc(role.id)}">
+                <div>
+                  <div class="inbox-item__title">💡 Role pitch: ${esc(VISITOR_PROFILE.name)} pitched ${esc(role.name)} <span style="color:${dept.color};font-size:11px;text-transform:uppercase">(${esc(dept.name)})</span></div>
+                  <p class="inbox-item__note">“${esc(item.note)}”</p>
+                </div>
+                <div class="inbox-item__actions">
+                  <button type="button" class="btn-sm-success" data-accept-visitor-pitch="${esc(role.id)}" data-testid="accept-pitch-${esc(role.id)}">Add role &amp; accept</button>
+                  <button type="button" class="btn-sm-ghost" data-decline-visitor-pitch="${esc(role.id)}">Decline</button>
+                </div>
+              </div>
+            `;
+          }
+          const suggester = memberById(item.byMemberId);
+          return `
+            <div class="inbox-item" data-testid="inbox-suggestion-${esc(role.id)}">
+              <div>
+                <div class="inbox-item__title">💡 Team suggestion: ${esc(suggester ? suggester.name : 'Teammate')} suggested adding ${esc(role.name)} <span style="color:${dept.color};font-size:11px;text-transform:uppercase">(${esc(dept.name)})</span></div>
+                <p class="inbox-item__note">“${esc(item.note)}”</p>
+              </div>
+              <div class="inbox-item__actions">
+                <button type="button" class="btn-sm-primary" data-approve-suggestion="${esc(role.id)}" data-testid="approve-suggestion-${esc(role.id)}">Approve &amp; add to project</button>
+                <button type="button" class="btn-sm-ghost" data-dismiss-suggestion="${esc(role.id)}">Dismiss</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        slot.innerHTML = `
+          <section class="card inbox-card" data-testid="owner-inbox">
+            <div class="inbox-head">
+              <h2>Incoming from team &amp; applicants <span class="count-chip">${inboxItems.length}</span></h2>
+              <span style="font-size:12px;color:var(--muted);font-weight:600">Actions submitted in Visitor or Team Member mode arrive here</span>
+            </div>
+            <div class="inbox-list">${rows}</div>
+          </section>
+        `;
       }
 
       function renderHeroPanel(report) {
@@ -1826,7 +2595,7 @@
                   <div class="formula-card__d">${report.backedUpRequired.length} of ${report.allRequired.length} roles backed up by 2+ teammates.</div>
                 </div>
               </div>
-              <p class="hero-panel__note">Proposal note: transparent weights make it obvious why adding a covered bonus role (like Product Manager) or backing up a single-holder role improves Team Health immediately.</p>
+              <p class="hero-panel__note">Proposal note: transparent weights make it obvious why adding a covered bonus role (like Product Manager), accepting an applicant, or backing up a single-holder role improves Team Health immediately.</p>
             </div>
           `;
           return;
@@ -1870,12 +2639,12 @@
 
         if (state.heroPanel === 'roles') {
           const coveredHtml = report.coveredRequired.map((role) => {
-            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            const dept = deptById(role.deptId);
             const holders = role.holders.filter((id) => state.activeMemberIds.has(id)).map((id) => memberById(id).initials).join(' ');
             return `<button type="button" class="roles-summary-item" data-open-role="${esc(role.id)}"><span>${esc(role.name)}<span class="roles-summary-dept">${esc(dept.name)}</span></span><span>${esc(holders)}</span></button>`;
           }).join('');
           const emptyHtml = report.emptyRequired.map((role) => {
-            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            const dept = deptById(role.deptId);
             return `<button type="button" class="roles-summary-item" data-open-role="${esc(role.id)}"><span>${esc(role.name)}<span class="roles-summary-dept">${esc(dept.name)}</span></span><span style="opacity:.6">Open</span></button>`;
           }).join('');
           slot.innerHTML = `
@@ -1902,10 +2671,12 @@
         head.classList.toggle('collapsed', !state.openSections.dist);
 
         const isVisitor = state.viewerMode === 'visitor';
+        const isOwner = state.viewerMode === 'owner';
+        const isMember = state.viewerMode === 'member';
         const list = document.getElementById('dept-list');
         const visitorNoticeHtml = isVisitor ? `
           <div class="visitor-banner" data-testid="visitor-banner">
-            <strong>Public Visitor / Applicant view:</strong> internal diagnostics (what-if toggles, overloaded teammates, crowded roles) are hidden. Visitors see real team strength and can <strong>Apply</strong> directly to open roles or <strong>Pitch</strong> an additional role from the WeCo catalog.
+            <strong>Public Visitor / Applicant view:</strong> internal diagnostics (what-if toggles, overloaded teammates, crowded roles) are hidden. Visitors see real team strength and can <strong>Apply</strong> directly to open roles or <strong>Pitch</strong> an additional role from the WeCo catalog — switch to <strong>Project Owner</strong> afterward to review &amp; accept them!
           </div>
         ` : '';
         list.innerHTML = visitorNoticeHtml + report.departments.map((dept) => {
@@ -1928,27 +2699,57 @@
               const holders = role.holders.filter((id) => state.activeMemberIds.has(id));
               const isHead = role.name === dept.headRole;
               const isAddedInDemo = !role.initialRequired;
+              const leadId = state.roleLeads[role.id];
+              const activeLead = leadId && holders.includes(leadId) ? memberById(leadId) : null;
+              const pendingInvites = getPendingInvitesForRole(role.id);
+              const visitorApp = getVisitorApp(role.id);
+
               const rowClass = holders.length === 0
                 ? 'role-row--empty'
                 : holders.length >= 2
                 ? 'role-row--crowded'
                 : 'role-row--covered';
-              // Show "What to do here" on every required role for Owner/Team Member (including single-holder backup advice), hidden for Visitor.
+
               const showTipBtn = !isVisitor;
               const tipOpen = !isVisitor && state.openTips.has(role.id);
 
               const avatarsHtml = holders.map((id) => {
                 const m = memberById(id);
-                return `<button type="button" class="avatar-btn" style="background:${m.color}" title="${esc(m.name)}" data-open-person="${m.id}">${esc(m.initials)}</button>`;
+                const isLead = leadId === id;
+                return `<button type="button" class="avatar-btn" style="background:${m.color}${isLead ? ';box-shadow:0 0 0 2px #F59E0B' : ''}" title="${esc(m.name)}${isLead ? ' (Primary lead)' : ''}" data-open-person="${m.id}">${esc(m.initials)}</button>`;
               }).join('');
+
+              let statusBadgeHtml = '';
+              if (isOwner) {
+                if (visitorApp && visitorApp.status === 'pending') {
+                  statusBadgeHtml += `<button type="button" class="badge--incoming-btn" data-open-role="${esc(role.id)}" data-testid="row-incoming-${esc(role.id)}">📩 1 applicant</button>`;
+                }
+                if (pendingInvites.length > 0) {
+                  statusBadgeHtml += `<button type="button" class="badge--pending-btn" data-open-role="${esc(role.id)}" data-testid="row-pending-invite-${esc(role.id)}">⏳ ${pendingInvites.length} invited</button>`;
+                }
+              }
 
               let rightActionHtml = '';
               if (isVisitor && holders.length === 0) {
-                const alreadyApplied = state.appliedRoleIds.has(role.id);
-                rightActionHtml = `<button type="button" class="apply-pill ${alreadyApplied ? 'apply-pill--done' : ''}" data-open-apply="${esc(role.id)}" data-testid="visitor-apply-${esc(role.id)}">${alreadyApplied ? '✓ Applied' : 'Apply'}</button>`;
-              } else if (!isVisitor && holders.length === 0) {
-                rightActionHtml = `<button type="button" class="icon-btn icon-btn--search" title="Find people for ${esc(role.name)}" aria-label="Find people for ${esc(role.name)}" data-search-role="${esc(role.id)}">🔍</button>`;
+                if (visitorApp && visitorApp.status === 'pending') {
+                  rightActionHtml = `<button type="button" class="apply-pill apply-pill--done" data-open-role="${esc(role.id)}" data-testid="visitor-apply-${esc(role.id)}">✓ Applied</button>`;
+                } else if (visitorApp && visitorApp.status === 'declined') {
+                  rightActionHtml = `<button type="button" class="apply-pill" data-open-apply="${esc(role.id)}" data-testid="visitor-apply-${esc(role.id)}">Apply again</button>`;
+                } else {
+                  rightActionHtml = `<button type="button" class="apply-pill" data-open-apply="${esc(role.id)}" data-testid="visitor-apply-${esc(role.id)}">Apply</button>`;
+                }
+              } else if (isVisitor && holders.includes(VISITOR_PROFILE.id)) {
+                rightActionHtml = `<span class="badge badge--added">✓ You joined</span>`;
+              } else if (isOwner && holders.length === 0) {
+                rightActionHtml = `<button type="button" class="icon-btn icon-btn--search" title="Find people for ${esc(role.name)}" aria-label="Find people for ${esc(role.name)}" data-search-role="${esc(role.id)}" data-testid="search-btn-${esc(role.id)}">🔍</button>`;
+              } else if (isMember && holders.length === 0) {
+                rightActionHtml = `
+                  <button type="button" class="member-action-btn" data-member-toggle-role="${esc(role.id)}" data-testid="member-offer-${esc(role.id)}">+ Offer</button>
+                  <button type="button" class="icon-btn" title="Copy referral link for ${esc(role.name)}" aria-label="Copy referral link for ${esc(role.name)}" data-copy-referral="${esc(role.id)}" data-testid="member-share-${esc(role.id)}">↗</button>
+                `;
               }
+
+              const detailsBtnHtml = `<button type="button" class="details-btn" data-open-role="${esc(role.id)}" data-testid="details-btn-${esc(role.id)}">Details ›</button>`;
 
               return `
                 <div class="role-row ${rowClass}" data-testid="role-row-${esc(role.id)}">
@@ -1957,11 +2758,14 @@
                       <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
                       ${isHead ? '<span class="badge badge--head">HEAD</span>' : ''}
                       ${!isVisitor && isAddedInDemo ? '<span class="badge badge--added">Added to project</span>' : ''}
+                      ${!isVisitor && activeLead ? `<span class="badge badge--lead" data-testid="lead-badge-${esc(role.id)}">★ Lead: ${esc(activeLead.initials)}</span>` : ''}
                     </div>
                     <div class="role-row__right">
+                      ${statusBadgeHtml}
                       ${showTipBtn ? `<button type="button" class="icon-btn" title="What to do here" aria-label="What to do here" data-toggle-tip="${esc(role.id)}" data-testid="tip-btn-${esc(role.id)}">i</button>` : ''}
                       ${avatarsHtml}
                       ${rightActionHtml}
+                      ${detailsBtnHtml}
                     </div>
                   </div>
                   ${tipOpen ? `<div class="role-tip" data-testid="tip-body-${esc(role.id)}">${esc(roleGuidanceText(role, dept, holders))}</div>` : ''}
@@ -1974,7 +2778,7 @@
               <div class="sub-divider" data-testid="bonus-section-${dept.id}">
                 <div class="sub-label">
                   <span>${isVisitor ? `Additional strengths on this team (${dept.bonusRoles.length})` : `Bonus roles your team already covers (${dept.bonusRoles.length})`}</span>
-                  <span class="sub-label__hint">${isVisitor ? 'Extra skills teammates bring' : 'Not required yet · click to inspect or add'}</span>
+                  <span class="sub-label__hint">${isVisitor ? 'Extra skills teammates bring' : 'Not required yet · click Details to inspect or add'}</span>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;">
                   ${dept.bonusRoles.map((role) => {
@@ -1983,9 +2787,23 @@
                       const m = memberById(id);
                       return `<button type="button" class="avatar-btn" style="background:${m.color}" title="${esc(m.name)}" data-open-person="${m.id}">${esc(m.initials)}</button>`;
                     }).join('');
-                    const quickAction = state.viewerMode === 'owner'
-                      ? `<button type="button" class="quick-add-btn" data-quick-add-role="${esc(role.id)}" data-testid="quick-add-${esc(role.id)}">+ Add to project</button>`
-                      : '';
+                    const sug = getMemberSuggestion(role.id);
+                    const pitch = getVisitorPitch(role.id);
+                    let incomingBadge = '';
+                    if (isOwner) {
+                      if (sug && sug.status === 'pending') incomingBadge += `<button type="button" class="badge--incoming-btn" data-open-role="${esc(role.id)}">💡 Suggested by KH</button>`;
+                      if (pitch && pitch.status === 'pending') incomingBadge += `<button type="button" class="badge--incoming-btn" data-open-role="${esc(role.id)}">💡 1 pitch</button>`;
+                    }
+                    let quickAction = '';
+                    if (isOwner) {
+                      quickAction = `<button type="button" class="quick-add-btn" data-quick-add-role="${esc(role.id)}" data-testid="quick-add-${esc(role.id)}">+ Add to project</button>`;
+                    } else if (isMember) {
+                      if (sug && sug.status === 'pending') {
+                        quickAction = `<button type="button" class="member-action-btn member-action-btn--done" data-open-role="${esc(role.id)}">✓ Suggested</button>`;
+                      } else {
+                        quickAction = `<button type="button" class="member-action-btn" data-open-suggest="${esc(role.id)}" data-testid="member-suggest-${esc(role.id)}">Suggest to founder</button>`;
+                      }
+                    }
                     return `
                       <div class="role-row role-row--bonus" data-testid="bonus-role-${esc(role.id)}">
                         <div class="role-row__top">
@@ -1994,8 +2812,10 @@
                             ${!isVisitor && role.holders.includes(CURRENT_MEMBER_ID) && !role.initialHolders.includes(CURRENT_MEMBER_ID) ? '<span class="badge badge--offered">Offered by you</span>' : ''}
                           </div>
                           <div class="role-row__right">
+                            ${incomingBadge}
                             ${avatarsHtml}
                             ${quickAction}
+                            <button type="button" class="details-btn" data-open-role="${esc(role.id)}" data-testid="details-btn-${esc(role.id)}">Details ›</button>
                           </div>
                         </div>
                       </div>
@@ -2015,14 +2835,30 @@
                 ${catalogOpen ? `
                   <div class="catalog-list">
                     ${dept.catalogRoles.map((role) => {
+                      const sug = getMemberSuggestion(role.id);
+                      const pitch = getVisitorPitch(role.id);
+                      let incomingBadge = '';
+                      if (isOwner) {
+                        if (pitch && pitch.status === 'pending') incomingBadge += `<button type="button" class="badge--incoming-btn" data-open-role="${esc(role.id)}" data-testid="row-pitch-${esc(role.id)}">💡 1 pitch</button>`;
+                        if (sug && sug.status === 'pending') incomingBadge += `<button type="button" class="badge--incoming-btn" data-open-role="${esc(role.id)}" data-testid="row-suggestion-${esc(role.id)}">💡 Suggested by KH</button>`;
+                      }
                       let quickBtn = '';
-                      if (state.viewerMode === 'owner') {
-                        quickBtn = `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">Inspect / Add</button>`;
-                      } else if (state.viewerMode === 'member') {
-                        quickBtn = `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">View / Offer</button>`;
+                      if (isOwner) {
+                        quickBtn = `<button type="button" class="details-btn" data-open-role="${esc(role.id)}" data-testid="details-btn-${esc(role.id)}">Details / Add ›</button>`;
+                      } else if (isMember) {
+                        const sugBtn = (sug && sug.status === 'pending')
+                          ? `<button type="button" class="member-action-btn member-action-btn--done" data-open-role="${esc(role.id)}" data-testid="member-suggest-${esc(role.id)}">✓ Suggested</button>`
+                          : `<button type="button" class="member-action-btn" data-open-suggest="${esc(role.id)}" data-testid="member-suggest-${esc(role.id)}">Suggest</button>`;
+                        quickBtn = `${sugBtn}<button type="button" class="details-btn" data-open-role="${esc(role.id)}" data-testid="details-btn-${esc(role.id)}">Details ›</button>`;
                       } else {
-                        const alreadyPitched = state.pitchedRoleIds.has(role.id);
-                        quickBtn = `<button type="button" class="apply-pill ${alreadyPitched ? 'apply-pill--done' : 'apply-pill--pitch'}" data-open-pitch="${esc(role.id)}" data-testid="visitor-pitch-${esc(role.id)}">${alreadyPitched ? '✓ Pitched' : 'Pitch role'}</button>`;
+                        if (pitch && pitch.status === 'pending') {
+                          quickBtn = `<button type="button" class="apply-pill apply-pill--done" data-open-role="${esc(role.id)}" data-testid="visitor-pitch-${esc(role.id)}">✓ Pitched</button>`;
+                        } else if (pitch && pitch.status === 'declined') {
+                          quickBtn = `<button type="button" class="apply-pill apply-pill--pitch" data-open-pitch="${esc(role.id)}" data-testid="visitor-pitch-${esc(role.id)}">Pitch again</button>`;
+                        } else {
+                          quickBtn = `<button type="button" class="apply-pill apply-pill--pitch" data-open-pitch="${esc(role.id)}" data-testid="visitor-pitch-${esc(role.id)}">Pitch role</button>`;
+                        }
+                        quickBtn += `<button type="button" class="details-btn" data-open-role="${esc(role.id)}" data-testid="details-btn-${esc(role.id)}">Details ›</button>`;
                       }
                       return `
                         <div class="role-row role-row--catalog" data-testid="catalog-role-${esc(role.id)}">
@@ -2031,6 +2867,7 @@
                               <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
                             </div>
                             <div class="role-row__right">
+                              ${incomingBadge}
                               ${quickBtn}
                             </div>
                           </div>
@@ -2071,6 +2908,223 @@
         }).join('');
       }
 
+      function computeSearchCandidates(ctx) {
+        const filterRoles = ctx.roleIds.map((id) => roleById(id)).filter(Boolean);
+        const filterNames = filterRoles.map((r) => r.name);
+        const filterDeptIds = new Set(filterRoles.map((r) => r.deptId));
+        const q = (ctx.query || '').trim().toLowerCase();
+
+        const scored = SEARCH_CANDIDATES.map((cand) => {
+          const matchedRoleObjs = filterRoles.filter((r) => cand.roles.includes(r.name));
+          const deptMatch = cand.deptIds.some((dId) => filterDeptIds.has(dId));
+          const inTeam = state.members.some((m) => m.id === cand.id);
+          let score = cand.matchBase;
+          if (filterRoles.length > 0) {
+            if (matchedRoleObjs.length > 0) score = Math.min(98, cand.matchBase + matchedRoleObjs.length * 2);
+            else if (deptMatch) score = Math.max(76, cand.matchBase - 6);
+            else score = Math.max(60, cand.matchBase - 22);
+          }
+          const primaryInviteRole = matchedRoleObjs[0] || filterRoles.find((r) => cand.deptIds.includes(r.deptId)) || filterRoles[0] || state.roles.find((r) => r.required && r.holders.length === 0) || state.roles[0];
+          return {
+            cand,
+            matchedRoleObjs,
+            deptMatch,
+            inTeam,
+            score,
+            primaryInviteRole,
+          };
+        }).filter((entry) => {
+          if (q) {
+            const hay = `${entry.cand.name} ${entry.cand.headline} ${entry.cand.bio} ${entry.cand.roles.join(' ')} ${entry.cand.skills.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (filterRoles.length > 0 && !q) {
+            return entry.matchedRoleObjs.length > 0 || entry.deptMatch;
+          }
+          return true;
+        });
+
+        // If exotic role had 0 direct/dept matches, show top 3 adaptable candidates so search is never dead
+        const finalList = scored.length > 0 ? scored : SEARCH_CANDIDATES.slice(0, 3).map((cand) => ({
+          cand,
+          matchedRoleObjs: [],
+          deptMatch: false,
+          inTeam: state.members.some((m) => m.id === cand.id),
+          score: 74,
+          primaryInviteRole: filterRoles[0] || state.roles[0],
+        }));
+
+        return finalList.sort((a, b) => b.score - a.score);
+      }
+
+      function renderSearchResultsHtml(ctx) {
+        const filterRoles = ctx.roleIds.map((id) => roleById(id)).filter(Boolean);
+        const filterNames = new Set(filterRoles.map((r) => r.name));
+        const entries = computeSearchCandidates(ctx);
+
+        if (ctx.selectedCandidateId) {
+          const entry = entries.find((e) => e.cand.id === ctx.selectedCandidateId)
+            || computeSearchCandidates({ ...ctx, query: '', roleIds: [] }).find((e) => e.cand.id === ctx.selectedCandidateId);
+          if (!entry) return '';
+          const { cand, primaryInviteRole, inTeam, score } = entry;
+          const existingInvites = state.pendingInvites.filter((inv) => inv.candidateId === cand.id);
+          const alreadyInvitedForPrimary = primaryInviteRole && existingInvites.some((inv) => inv.roleId === primaryInviteRole.id);
+          let ctaHtml = '';
+          if (inTeam) {
+            ctaHtml = `<span class="badge badge--added" style="font-size:12px;padding:6px 12px;">✓ Already on Continental League Mafia</span>`;
+          } else if (alreadyInvitedForPrimary) {
+            ctaHtml = `
+              <button type="button" class="btn-sm-success" disabled style="opacity:.85;cursor:default;">✓ Invited as ${esc(primaryInviteRole.name)} (Pending)</button>
+              <button type="button" class="btn-sm-ghost" data-withdraw-invite="${esc(existingInvites.find((i) => i.roleId === primaryInviteRole.id).id)}">Withdraw invite</button>
+            `;
+          } else {
+            ctaHtml = `<button type="button" class="btn-sm-primary" data-open-invite-modal="${esc(cand.id)}:${esc(primaryInviteRole ? primaryInviteRole.id : '')}" data-testid="profile-invite-btn">Invite as ${esc(primaryInviteRole ? primaryInviteRole.name : 'Teammate')}</button>`;
+          }
+
+          return `
+            <div style="margin-bottom:14px;">
+              <button type="button" class="back-btn" data-search-back-list="1" data-testid="back-to-search-results">← Back to search results</button>
+            </div>
+            <div class="profile-card" data-testid="candidate-profile-view">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <span class="avatar-btn" style="width:54px;height:54px;font-size:18px;background:${cand.color};pointer-events:none;">${esc(cand.initials)}</span>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <h2 style="margin:0;font-size:22px;color:var(--navy)">${esc(cand.name)}</h2>
+                      <span class="match-tag">${score}% match</span>
+                    </div>
+                    <div style="font-size:13.5px;font-weight:700;color:var(--indigo);margin-top:2px;">${esc(cand.headline)}</div>
+                    <div style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(cand.location)} · ${esc(cand.availability)} · ${esc(cand.compensation)}</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${ctaHtml}</div>
+              </div>
+              <div class="modal__section">
+                <h4>About</h4>
+                <p>${esc(cand.bio)}</p>
+              </div>
+              <div class="modal__section">
+                <h4>Offered WeCo Roles</h4>
+                <div class="skill-chips">
+                  ${cand.roles.map((rName) => `<span class="role-match-chip ${filterNames.has(rName) ? 'role-match-chip--hit' : ''}">${filterNames.has(rName) ? '✓ ' : ''}${esc(rName)}</span>`).join('')}
+                </div>
+              </div>
+              <div class="modal__section">
+                <h4>Key Skills</h4>
+                <div class="skill-chips">${cand.skills.map((s) => `<span class="skill-chip">${esc(s)}</span>`).join('')}</div>
+              </div>
+              <div class="impact-box impact-box--neutral" style="margin-top:18px;">
+                Because you opened People Search from <strong>Team Report</strong>, inviting ${esc(cand.name)} pre-selects <strong>${esc(primaryInviteRole ? primaryInviteRole.name : 'this role')}</strong> for <strong>Continental League Mafia</strong> — no extra role-picker step required.
+              </div>
+            </div>
+          `;
+        }
+
+        if (entries.length === 0) {
+          return `<div class="card"><p style="margin:0;color:var(--muted)">No candidates match that text filter. Clear the search text or adjust role chips above.</p></div>`;
+        }
+
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:13px;font-weight:700;color:var(--muted)">Showing ${entries.length} matching WeCo member${entries.length === 1 ? '' : 's'} for <strong>Continental League Mafia</strong></span>
+            <span style="font-size:12px;color:var(--muted)">Invite stays pending until the candidate accepts</span>
+          </div>
+          <div class="search-results-grid" data-testid="search-results-list">
+            ${entries.map(({ cand, primaryInviteRole, inTeam, score }) => {
+              const existingInvites = state.pendingInvites.filter((inv) => inv.candidateId === cand.id);
+              const invForPrimary = primaryInviteRole && existingInvites.find((inv) => inv.roleId === primaryInviteRole.id);
+              let actionBtn = '';
+              if (inTeam) {
+                actionBtn = `<button type="button" class="btn-sm-success" disabled style="width:100%;opacity:.8;cursor:default;">✓ Already on team</button>`;
+              } else if (invForPrimary) {
+                actionBtn = `
+                  <button type="button" class="btn-sm-success" disabled style="width:100%;opacity:.9;cursor:default;" data-testid="cand-invited-${esc(cand.id)}">✓ Invited (Pending)</button>
+                  <button type="button" class="btn-sm-ghost" style="width:100%;" data-withdraw-invite="${esc(invForPrimary.id)}">Withdraw invite</button>
+                `;
+              } else {
+                actionBtn = `<button type="button" class="btn-sm-primary" style="width:100%;" data-open-invite-modal="${esc(cand.id)}:${esc(primaryInviteRole ? primaryInviteRole.id : '')}" data-testid="cand-invite-${esc(cand.id)}">Invite as ${esc(primaryInviteRole ? primaryInviteRole.name : 'Teammate')}</button>`;
+              }
+
+              return `
+                <div class="search-card" data-testid="search-card-${esc(cand.id)}">
+                  <div class="search-card__main">
+                    <span class="avatar-btn" style="width:44px;height:44px;font-size:14px;background:${cand.color};flex-shrink:0;pointer-events:none;">${esc(cand.initials)}</span>
+                    <div style="min-width:0;flex:1;">
+                      <div class="search-card__name-row">
+                        <button type="button" class="search-card__name" data-view-candidate="${esc(cand.id)}" data-testid="view-cand-${esc(cand.id)}">${esc(cand.name)}</button>
+                        <span class="match-tag">${score}% match</span>
+                      </div>
+                      <div class="search-card__meta">${esc(cand.headline)} · ${esc(cand.availability)} · ${esc(cand.compensation)}</div>
+                      <p class="search-card__bio">${esc(cand.bio)}</p>
+                      <div class="skill-chips">
+                        ${cand.roles.map((rName) => `<span class="role-match-chip ${filterNames.has(rName) ? 'role-match-chip--hit' : ''}">${filterNames.has(rName) ? '✓ ' : ''}${esc(rName)}</span>`).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="search-card__actions">
+                    ${actionBtn}
+                    <button type="button" class="btn-sm-ghost" style="width:100%;" data-view-candidate="${esc(cand.id)}">View profile</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderSearchView(report) {
+        const container = document.getElementById('search-view');
+        const ctx = state.searchContext;
+        const filterRoles = ctx.roleIds.map((id) => roleById(id)).filter(Boolean);
+        const returnDept = ctx.returnDeptId ? deptById(ctx.returnDeptId) : null;
+        const urlRoleSlug = filterRoles.slice(0, 3).map((r) => r.id.split(':')[1]).join(',') || 'all';
+        const openRolesForPicker = report.emptyRequired.filter((r) => !ctx.roleIds.includes(r.id));
+
+        container.innerHTML = `
+          <div class="search-return-bar" data-testid="search-return-bar">
+            <div class="search-return-bar__inner">
+              <div class="search-return-meta">
+                <button type="button" class="back-btn" data-back-to-report="1" data-testid="back-to-report">← Back to Team Report</button>
+                <span>Continental League Mafia${returnDept ? ` · Returning to ${esc(returnDept.name)}` : ''}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${ctx.sessionInvitedCount > 0 ? `<span class="search-session-pill" data-testid="session-invited-pill">✓ ${ctx.sessionInvitedCount} invited in this session</span>` : `<span style="font-size:12px;color:var(--muted);font-weight:600">Project context pre-selected</span>`}
+              </div>
+            </div>
+          </div>
+
+          <header class="search-hero">
+            <div class="search-hero__inner">
+              <div class="search-hero__top">
+                <h1>WeCo People Search</h1>
+                <span class="route-pill">/search/people?projectId=clm&amp;roleIds=${esc(urlRoleSlug)}&amp;from=team-report</span>
+              </div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.82)">${esc(ctx.title)} — click a candidate to inspect their profile or invite them directly with the role pre-filled.</div>
+              ${!ctx.selectedCandidateId ? `
+                <div class="search-controls">
+                  <input type="text" id="search-query-input" class="search-input" placeholder="Filter candidates by name, skill, or keyword..." value="${esc(ctx.query || '')}" data-testid="search-query-input" />
+                  <select id="search-add-role-select" class="search-select" aria-label="Add open role filter">
+                    <option value="">+ Add open role filter...</option>
+                    ${openRolesForPicker.map((r) => `<option value="${esc(r.id)}">${esc(r.name)} (${esc(deptById(r.deptId).name)})</option>`).join('')}
+                  </select>
+                </div>
+                <div class="active-filter-chips">
+                  <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:rgba(255,255,255,0.72)">Role filters:</span>
+                  ${filterRoles.length > 0
+                    ? filterRoles.map((r) => `<button type="button" class="filter-chip" data-remove-search-role="${esc(r.id)}" title="Remove filter">${esc(r.name)} <span style="opacity:.6">×</span></button>`).join('')
+                    : `<span style="font-size:12px;color:rgba(255,255,255,0.8)">All open roles</span>`}
+                </div>
+              ` : ''}
+            </div>
+          </header>
+
+          <main class="main" id="search-results-container">
+            ${renderSearchResultsHtml(ctx)}
+          </main>
+        `;
+      }
+
       function renderPeopleSection(report) {
         const body = document.getElementById('people-sec-body');
         const head = document.getElementById('toggle-people-sec');
@@ -2106,70 +3160,100 @@
         body.classList.toggle('hidden', !state.openSections.steps);
         head.classList.toggle('collapsed', !state.openSections.steps);
 
+        const isOwner = state.viewerMode === 'owner';
         const cards = [];
 
-        if (report.missingHeadDepts.length > 0) {
-          const deptNames = joinNatural(report.missingHeadDepts.map((d) => d.name));
-          const roleNames = joinNatural(report.missingHeadDepts.map((d) => d.headRole));
-          cards.push({
-            title: `Consider a head for ${deptNames}`,
-            desc: `${roleNames} ${report.missingHeadDepts.length > 1 ? 'are' : 'is'} empty. Not required, but a head helps keep these departments organized.`,
-            cta: 'Find leaders',
-            searchKey: 'leaders',
-          });
-        }
+        if (isOwner) {
+          if (report.missingHeadDepts.length > 0) {
+            const deptNames = joinNatural(report.missingHeadDepts.map((d) => d.name));
+            const roleNames = joinNatural(report.missingHeadDepts.map((d) => d.headRole));
+            cards.push({
+              title: `Consider a head for ${deptNames}`,
+              desc: `${roleNames} ${report.missingHeadDepts.length > 1 ? 'are' : 'is'} empty. Not required, but a head helps keep these departments organized.`,
+              cta: 'Find leaders',
+              actionAttr: 'data-search-group="leaders" data-testid="cta-find-leaders"',
+            });
+          }
 
-        if (report.emptyRequired.length > 0) {
-          const openDeptNames = joinNatural(
-            report.departments
-              .filter((d) => d.requiredRoles.length > d.coveredRequired.length)
-              .sort((a, b) => (b.requiredRoles.length - b.coveredRequired.length) - (a.requiredRoles.length - a.coveredRequired.length))
-              .map((d) => d.name),
-          );
-          const priority = report.emptyRequired.slice(0, 3).map((x) => x.name);
-          cards.push({
-            title: `Recruit for ${openDeptNames}`,
-            desc: `${report.emptyRequired.length} required role${report.emptyRequired.length > 1 ? 's are' : ' is'} empty. Start with ${joinNatural(priority)}.`,
-            cta: 'Find people',
-            searchKey: 'open',
-          });
-        }
+          if (report.emptyRequired.length > 0) {
+            const openDeptNames = joinNatural(
+              report.departments
+                .filter((d) => d.requiredRoles.length > d.coveredRequired.length)
+                .sort((a, b) => (b.requiredRoles.length - b.coveredRequired.length) - (a.requiredRoles.length - a.coveredRequired.length))
+                .map((d) => d.name),
+            );
+            const priority = report.emptyRequired.slice(0, 3).map((x) => x.name);
+            cards.push({
+              title: `Recruit for ${openDeptNames}`,
+              desc: `${report.emptyRequired.length} required role${report.emptyRequired.length > 1 ? 's are' : ' is'} empty. Start with ${joinNatural(priority)}.`,
+              cta: 'Find people',
+              actionAttr: 'data-search-group="open" data-testid="cta-find-open"',
+            });
+          }
 
-        if (report.crowdedRequired.length > 0) {
-          const list = report.crowdedRequired.map((role) => {
-            const count = role.holders.filter((id) => state.activeMemberIds.has(id)).length;
-            return `${role.name} (${count} people)`;
-          }).join(', ');
+          if (report.unresolvedCrowdedRequired.length > 0) {
+            const list = report.unresolvedCrowdedRequired.map((role) => {
+              const count = role.holders.filter((id) => state.activeMemberIds.has(id)).length;
+              return `${role.name} (${count} people)`;
+            }).join(', ');
+            cards.push({
+              title: `Choose a lead for ${report.unresolvedCrowdedRequired.length} crowded role${report.unresolvedCrowdedRequired.length > 1 ? 's' : ''}`,
+              desc: `${list}.`,
+              cta: 'Choose leads',
+              actionAttr: 'data-open-leads-modal="1" data-testid="cta-choose-leads"',
+            });
+          }
+
+          if (report.singleHolderRequired.length > 0) {
+            const counts = new Map();
+            report.singleHolderRequired.forEach((role) => {
+              const holderId = role.holders.find((id) => state.activeMemberIds.has(id));
+              counts.set(holderId, (counts.get(holderId) || 0) + 1);
+            });
+            const summary = Array.from(counts.entries())
+              .sort((a, b) => b[1] - a[1])
+              .map(([id, n]) => `${memberById(id).name} (${n})`)
+              .join(', ');
+            cards.push({
+              title: `Back up ${report.singleHolderRequired.length} role${report.singleHolderRequired.length > 1 ? 's' : ''} only one person offers`,
+              desc: `${summary}.`,
+              cta: 'Find backup',
+              actionAttr: 'data-search-group="backup" data-testid="cta-find-backup"',
+            });
+          }
+        } else {
+          // Team Member (KH) realistic actions — no owner-only People Search / Recruiting
+          if (report.emptyRequired.length > 0) {
+            const sample = report.emptyRequired.slice(0, 3).map((x) => x.name);
+            cards.push({
+              title: `Help cover or refer someone for ${report.emptyRequired.length} open role${report.emptyRequired.length > 1 ? 's' : ''}`,
+              desc: `You can step in directly with "+ Offer" or share a referral link with someone you know (e.g. ${joinNatural(sample)}).`,
+              cta: 'Copy open roles link',
+              actionAttr: 'data-copy-referral="all" data-testid="member-copy-open-link"',
+            });
+          }
+          if (report.singleHolderRequired.length > 0) {
+            cards.push({
+              title: `Back up teammates on ${report.singleHolderRequired.length} single-holder role${report.singleHolderRequired.length > 1 ? 's' : ''}`,
+              desc: 'Open Details › on any role where only one teammate is listed and click "+ Offer this role" to provide backup coverage.',
+              cta: null,
+              actionAttr: '',
+            });
+          }
           cards.push({
-            title: `Choose a lead for ${report.crowdedRequired.length} crowded role${report.crowdedRequired.length > 1 ? 's' : ''}`,
-            desc: `${list}.`,
+            title: 'Spot a missing skill in any department?',
+            desc: 'Expand "More roles" inside any department and click "Suggest" to recommend adding it to the founder.',
             cta: null,
-          });
-        }
-
-        if (report.singleHolderRequired.length > 0) {
-          const counts = new Map();
-          report.singleHolderRequired.forEach((role) => {
-            const holderId = role.holders.find((id) => state.activeMemberIds.has(id));
-            counts.set(holderId, (counts.get(holderId) || 0) + 1);
-          });
-          const summary = Array.from(counts.entries())
-            .sort((a, b) => b[1] - a[1])
-            .map(([id, n]) => `${memberById(id).name} (${n})`)
-            .join(', ');
-          cards.push({
-            title: `Back up ${report.singleHolderRequired.length} role${report.singleHolderRequired.length > 1 ? 's' : ''} only one person offers`,
-            desc: `${summary}.`,
-            cta: 'Find backup',
-            searchKey: 'backup',
+            actionAttr: '',
           });
         }
 
         if (cards.length === 0) {
           cards.push({
             title: 'Your team coverage looks rock solid',
-            desc: 'Every required role has coverage and backup. Explore "More roles" inside any department when your scope grows.',
+            desc: 'Every required role has coverage, backup, and clear leadership. Explore "More roles" inside any department when your scope grows.',
             cta: null,
+            actionAttr: '',
           });
         }
 
@@ -2179,7 +3263,7 @@
               <h3>${esc(card.title)}</h3>
               <p>${esc(card.desc)}</p>
             </div>
-            ${card.cta ? `<button type="button" class="step-cta" data-search-group="${card.searchKey}">${esc(card.cta)}</button>` : ''}
+            ${card.cta ? `<button type="button" class="step-cta" ${card.actionAttr}>${esc(card.cta)}</button>` : ''}
           </div>
         `).join('');
       }
@@ -2193,8 +3277,14 @@
           return;
         }
         listEl.innerHTML = report.emptyRequired.map((role) => {
-          const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
-          const applied = state.appliedRoleIds.has(role.id);
+          const dept = deptById(role.deptId);
+          const app = getVisitorApp(role.id);
+          let btnHtml = `<button type="button" class="apply-pill" data-open-apply="${esc(role.id)}">Apply</button>`;
+          if (app && app.status === 'pending') {
+            btnHtml = `<button type="button" class="apply-pill apply-pill--done" data-open-role="${esc(role.id)}">✓ Applied</button>`;
+          } else if (app && app.status === 'declined') {
+            btnHtml = `<button type="button" class="apply-pill" data-open-apply="${esc(role.id)}">Apply again</button>`;
+          }
           return `
             <div class="step-card">
               <div>
@@ -2205,7 +3295,10 @@
                 <h3>${esc(role.name)}</h3>
                 <p>${esc(role.description)}</p>
               </div>
-              <button type="button" class="apply-pill ${applied ? 'apply-pill--done' : ''}" data-open-apply="${esc(role.id)}">${applied ? '✓ Applied' : 'Apply'}</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                ${btnHtml}
+                <button type="button" class="details-btn" data-open-role="${esc(role.id)}">Details ›</button>
+              </div>
             </div>
           `;
         }).join('');
@@ -2219,13 +3312,17 @@
         }
 
         if (state.modal.type === 'role') {
-          const role = state.roles.find((item) => item.id === state.modal.roleId);
+          const role = roleById(state.modal.roleId);
           if (!role) { root.innerHTML = ''; return; }
-          const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+          const dept = deptById(role.deptId);
           const holders = role.holders.filter((id) => state.activeMemberIds.has(id));
           const isBonus = !role.required && holders.length > 0;
+          const pendingInvites = getPendingInvitesForRole(role.id);
+          const visitorApp = getVisitorApp(role.id);
+          const visitorPitch = getVisitorPitch(role.id);
+          const memberSug = getMemberSuggestion(role.id);
 
-          // Compute live what-if impact of adding or offering this role
+          // Live what-if impact (both for Add AND for Remove!)
           let impactHtml = '';
           if (state.viewerMode === 'owner' && !role.required) {
             const simRoles = cloneRolesForSimulation(state.roles);
@@ -2247,6 +3344,26 @@
                 </div>
               `;
             }
+          } else if (state.viewerMode === 'owner' && role.required) {
+            const simRoles = cloneRolesForSimulation(state.roles);
+            simRoles.find((item) => item.id === role.id).required = false;
+            const simReport = computeReport(simRoles, state.activeMemberIds);
+            const currDept = report.departments.find((d) => d.id === dept.id);
+            const nextDept = simReport.departments.find((d) => d.id === dept.id);
+            if (holders.length > 0) {
+              const names = joinNatural(holders.map((id) => memberById(id).name));
+              impactHtml = `
+                <div class="impact-box impact-box--warn" data-testid="modal-remove-impact">
+                  If removed from required roles: ${esc(names)} stay${holders.length === 1 ? 's' : ''} on the team and <strong>${esc(role.name)}</strong> moves to Bonus roles. <strong>${esc(dept.name)}</strong>: ${currDept.pct}% → ${nextDept.pct}% · <strong>Team Health</strong>: ${report.healthPct.toFixed(1)}% → ${simReport.healthPct.toFixed(1)}%.
+                </div>
+              `;
+            } else {
+              impactHtml = `
+                <div class="impact-box impact-box--warn" data-testid="modal-remove-impact">
+                  If removed from required roles: this open slot moves back to the catalog. <strong>${esc(dept.name)}</strong>: ${currDept.pct}% → ${nextDept.pct}% · <strong>Team Health</strong>: ${report.healthPct.toFixed(1)}% → ${simReport.healthPct.toFixed(1)}%.
+                </div>
+              `;
+            }
           }
 
           if (state.viewerMode === 'member') {
@@ -2259,7 +3376,7 @@
               const nextDept = simReport.departments.find((d) => d.id === dept.id);
               impactHtml = role.required
                 ? `<div class="impact-box impact-box--positive" data-testid="modal-impact">Offering this role adds your coverage to <strong>${esc(dept.name)}</strong> (${currDept.pct}% → <strong>${nextDept.pct}%</strong>) and lifts <strong>Team Health</strong> to <strong>${simReport.healthPct.toFixed(1)}%</strong>.</div>`
-                : `<div class="impact-box impact-box--neutral" data-testid="modal-impact">Offering this role adds it to your profile and surfaces it under <strong>Bonus roles your team already covers</strong> so the owner can activate it anytime.</div>`;
+                : `<div class="impact-box impact-box--neutral" data-testid="modal-impact">Offering this role adds it to your profile and surfaces it under <strong>Bonus roles your team already covers</strong> — or use "Suggest to founder" to ask the owner to make it a required role.</div>`;
             }
           }
 
@@ -2269,27 +3386,122 @@
             ? `<span class="modal__status modal__status--bonus">Bonus strength · Already covered by your team</span>`
             : `<span class="modal__status modal__status--catalog">WeCo ${esc(dept.name)} catalog · Not required yet</span>`;
 
+          const canPickLead = state.viewerMode === 'owner' && role.required && holders.length >= 2;
           const offeredHtml = holders.length > 0
             ? `<div class="offered-list">${holders.map((id) => {
                 const m = memberById(id);
+                const isLead = state.roleLeads[role.id] === id;
+                if (canPickLead) {
+                  return `
+                    <div class="offered-row">
+                      <button type="button" class="offered-pill" style="border:0;background:transparent;padding:0;" data-open-person="${m.id}">
+                        <span class="avatar-btn" style="width:28px;height:28px;font-size:10px;background:${m.color}">${esc(m.initials)}</span>
+                        <span>${esc(m.name)}</span>
+                      </button>
+                      <button type="button" class="lead-pick-btn ${isLead ? 'lead-pick-btn--active' : ''}" data-set-role-lead="${esc(role.id)}:${esc(m.id)}" data-testid="set-lead-${esc(role.id)}-${esc(m.id)}">${isLead ? '★ Primary lead' : 'Set as lead'}</button>
+                    </div>
+                  `;
+                }
                 return `<button type="button" class="offered-pill" data-open-person="${m.id}"><span class="avatar-btn" style="width:26px;height:26px;font-size:10px;background:${m.color}">${esc(m.initials)}</span><span>${esc(m.name)}</span></button>`;
               }).join('')}</div>`
             : `<p style="color:#6C7094">Nobody on the active team offers this role yet.</p>`;
 
+          // Pending invites block (Owner only)
+          let pendingInvitesHtml = '';
+          if (state.viewerMode === 'owner' && pendingInvites.length > 0) {
+            pendingInvitesHtml = `
+              <div class="modal__section" data-testid="modal-pending-invites">
+                <h4>Pending invites (${pendingInvites.length})</h4>
+                ${pendingInvites.map((inv) => {
+                  const cand = candidateById(inv.candidateId);
+                  return `
+                    <div class="pending-invite-row">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span class="avatar-btn" style="width:28px;height:28px;font-size:10px;background:${cand.color};pointer-events:none;">${esc(cand.initials)}</span>
+                        <div>
+                          <div style="font-size:13px;font-weight:800;color:var(--navy)">${esc(cand.name)}</div>
+                          <div style="font-size:11px;color:var(--muted)">Waiting for candidate to accept</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn-sm-success" data-simulate-accept-invite="${esc(inv.id)}" data-testid="simulate-accept-${esc(inv.id)}">Simulate accepts</button>
+                        <button type="button" class="btn-sm-ghost" data-withdraw-invite="${esc(inv.id)}">Withdraw</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+
+          // Cross-mode incoming request block inside Role Modal (Owner only)
+          let incomingModalHtml = '';
+          if (state.viewerMode === 'owner') {
+            if (visitorApp && visitorApp.status === 'pending') {
+              incomingModalHtml += `
+                <div class="modal__section">
+                  <h4>Incoming application from Visitor</h4>
+                  <div class="pending-invite-row" style="background:#FFFBEB;border-color:#FCD34D;">
+                    <div style="font-size:12.5px;color:#424770;flex:1;"><strong>${esc(VISITOR_PROFILE.name)}:</strong> “${esc(visitorApp.note)}”</div>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn-sm-success" data-accept-visitor-app="${esc(role.id)}">Accept into team</button>
+                      <button type="button" class="btn-sm-ghost" data-decline-visitor-app="${esc(role.id)}">Decline</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            if (visitorPitch && visitorPitch.status === 'pending') {
+              incomingModalHtml += `
+                <div class="modal__section">
+                  <h4>Incoming role pitch from Visitor</h4>
+                  <div class="pending-invite-row" style="background:#FFFBEB;border-color:#FCD34D;">
+                    <div style="font-size:12.5px;color:#424770;flex:1;"><strong>${esc(VISITOR_PROFILE.name)}:</strong> “${esc(visitorPitch.note)}”</div>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn-sm-success" data-accept-visitor-pitch="${esc(role.id)}">Add role &amp; accept</button>
+                      <button type="button" class="btn-sm-ghost" data-decline-visitor-pitch="${esc(role.id)}">Decline</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            if (memberSug && memberSug.status === 'pending') {
+              incomingModalHtml += `
+                <div class="modal__section">
+                  <h4>Teammate suggestion</h4>
+                  <div class="pending-invite-row" style="background:#FFFBEB;border-color:#FCD34D;">
+                    <div style="font-size:12.5px;color:#424770;flex:1;"><strong>Kateryna Harb:</strong> “${esc(memberSug.note)}”</div>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn-sm-primary" data-approve-suggestion="${esc(role.id)}">Approve &amp; add</button>
+                      <button type="button" class="btn-sm-ghost" data-dismiss-suggestion="${esc(role.id)}">Dismiss</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+          }
+
           let actionsHtml = '';
           if (state.viewerMode === 'visitor') {
             if (role.required && holders.length === 0) {
-              const applied = state.appliedRoleIds.has(role.id);
-              impactHtml = `<div class="impact-box impact-box--positive" data-testid="modal-impact">This role is open on <strong>Continental League Mafia</strong>. Applying from here sends your application directly for <strong>${esc(role.name)}</strong> (no extra role-picker step).</div>`;
-              actionsHtml = applied
-                ? `<button type="button" class="btn-danger-outline" data-withdraw-apply="${esc(role.id)}" data-testid="modal-withdraw-apply">Withdraw demo application</button>`
-                : `<button type="button" class="btn-primary" data-open-apply="${esc(role.id)}" data-testid="modal-visitor-apply">Apply for ${esc(role.name)}</button>`;
+              if (visitorApp && visitorApp.status === 'pending') {
+                impactHtml = `<div class="impact-box impact-box--positive" data-testid="modal-impact">Your application for <strong>${esc(role.name)}</strong> is pending review. Switch to <strong>Project Owner</strong> in the top bar to accept it and watch the report update!</div>`;
+                actionsHtml = `<button type="button" class="btn-danger-outline" data-withdraw-apply="${esc(role.id)}" data-testid="modal-withdraw-apply">Withdraw demo application</button>`;
+              } else {
+                impactHtml = `<div class="impact-box impact-box--positive" data-testid="modal-impact">This role is open on <strong>Continental League Mafia</strong>. Applying from here sends your application directly for <strong>${esc(role.name)}</strong> (no extra role-picker step).</div>`;
+                actionsHtml = `<button type="button" class="btn-primary" data-open-apply="${esc(role.id)}" data-testid="modal-visitor-apply">Apply for ${esc(role.name)}</button>`;
+              }
             } else if (!role.required) {
-              const pitched = state.pitchedRoleIds.has(role.id);
-              impactHtml = `<div class="impact-box impact-box--neutral" data-testid="modal-impact">This role is not required by the project yet — you can still pitch your skills to the founder to show how you could help in <strong>${esc(dept.name)}</strong>.</div>`;
-              actionsHtml = pitched
-                ? `<button type="button" class="btn-secondary" data-close-modal="1">✓ Pitch sent to founder</button>`
-                : `<button type="button" class="btn-primary" data-open-pitch="${esc(role.id)}" data-testid="modal-visitor-pitch">Pitch yourself as ${esc(role.name)}</button>`;
+              if (visitorPitch && visitorPitch.status === 'pending') {
+                impactHtml = `<div class="impact-box impact-box--positive" data-testid="modal-impact">Your pitch for <strong>${esc(role.name)}</strong> was sent! Switch to <strong>Project Owner</strong> in the top bar to add this role and accept you into the team.</div>`;
+                actionsHtml = `<button type="button" class="btn-secondary" data-close-modal="1">✓ Pitch sent to founder</button>`;
+              } else {
+                impactHtml = `<div class="impact-box impact-box--neutral" data-testid="modal-impact">This role is not required by the project yet — you can still pitch your skills to the founder to show how you could help in <strong>${esc(dept.name)}</strong>.</div>`;
+                actionsHtml = `<button type="button" class="btn-primary" data-open-pitch="${esc(role.id)}" data-testid="modal-visitor-pitch">Pitch yourself as ${esc(role.name)}</button>`;
+              }
+            } else if (holders.includes(VISITOR_PROFILE.id)) {
+              impactHtml = `<div class="impact-box impact-box--positive">You joined <strong>Continental League Mafia</strong> in this role!</div>`;
+              actionsHtml = `<button type="button" class="btn-secondary" data-close-modal="1">Close</button>`;
             } else {
               actionsHtml = `<button type="button" class="btn-secondary" data-close-modal="1">Role already covered by the team</button>`;
             }
@@ -2307,9 +3519,18 @@
             }
           } else {
             const memberOffers = role.holders.includes(CURRENT_MEMBER_ID);
-            actionsHtml = memberOffers
+            const offerBtn = memberOffers
               ? `<button type="button" class="btn-danger-outline" data-member-toggle-role="${esc(role.id)}" data-testid="modal-member-toggle">Remove from my offered roles (Kateryna Harb)</button>`
               : `<button type="button" class="btn-primary" data-member-toggle-role="${esc(role.id)}" data-testid="modal-member-toggle">+ Offer this role (Add to my profile)</button>`;
+            let secondaryMemberBtn = '';
+            if (!role.required) {
+              secondaryMemberBtn = (memberSug && memberSug.status === 'pending')
+                ? `<button type="button" class="btn-secondary" data-close-modal="1">✓ Suggested to founder (switch to Owner to approve)</button>`
+                : `<button type="button" class="btn-secondary" data-open-suggest="${esc(role.id)}" data-testid="modal-member-suggest">Suggest this role to founder</button>`;
+            } else if (holders.length === 0) {
+              secondaryMemberBtn = `<button type="button" class="btn-secondary" data-copy-referral="${esc(role.id)}">Copy referral link for ${esc(role.name)}</button>`;
+            }
+            actionsHtml = `${offerBtn}${secondaryMemberBtn}`;
           }
 
           root.innerHTML = `
@@ -2331,9 +3552,11 @@
                   <div class="skill-chips">${role.skills.map((s) => `<span class="skill-chip">${esc(s)}</span>`).join('')}</div>
                 </div>
                 <div class="modal__section">
-                  <h4>Offered By</h4>
+                  <h4>Offered By${canPickLead ? ' · pick primary lead' : ''}</h4>
                   ${offeredHtml}
                 </div>
+                ${pendingInvitesHtml}
+                ${incomingModalHtml}
                 ${impactHtml}
                 <div class="modal__actions">${actionsHtml}</div>
               </div>
@@ -2346,11 +3569,11 @@
           const ps = report.personStats.find((item) => item.member.id === state.modal.memberId);
           if (!ps) { root.innerHTML = ''; return; }
           const reqHtml = ps.heldRequired.map((role) => {
-            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            const dept = deptById(role.deptId);
             return `<button type="button" class="skill-chip" style="border:0" data-open-role="${esc(role.id)}"><span class="dept-dot" style="background:${dept.color};margin-right:6px;"></span>${esc(role.name)}</button>`;
           }).join('');
           const bonusHtml = ps.heldBonus.map((role) => {
-            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            const dept = deptById(role.deptId);
             return `<button type="button" class="skill-chip" style="border:1px solid #F5E6B3;background:#FFFBEB" data-open-role="${esc(role.id)}"><span class="dept-dot" style="background:${dept.color};margin-right:6px;"></span>${esc(role.name)}</button>`;
           }).join('');
 
@@ -2380,9 +3603,9 @@
         }
 
         if (state.modal.type === 'apply') {
-          const role = state.roles.find((item) => item.id === state.modal.roleId);
+          const role = roleById(state.modal.roleId);
           if (!role) { root.innerHTML = ''; return; }
-          const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+          const dept = deptById(role.deptId);
           const isPitch = state.modal.kind === 'pitch';
           const defaultNote = isPitch
             ? `Hi Simon! I noticed Continental League Mafia doesn't have a ${role.name} (${dept.name}) listed yet. I'd love to contribute in this area and share how I can help.`
@@ -2398,8 +3621,8 @@
                 <h2>${esc(role.name)}</h2>
                 <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;">
                   ${isPitch
-                    ? 'Sends a message to the founder with this role context (does not use your monthly project application quota unless you also apply to join).'
-                    : 'Sends your WeCo application directly for this role ID — no redundant role picker needed.'}
+                    ? 'Sends a role pitch to the founder. Switch to Project Owner mode afterward to review and accept it!'
+                    : 'Sends your WeCo application directly for this role ID — no redundant role picker needed. Switch to Project Owner mode afterward to accept it!'}
                 </p>
                 <div class="modal__section">
                   <h4>Intro message to founder (prefilled)</h4>
@@ -2415,41 +3638,111 @@
           return;
         }
 
-        if (state.modal.type === 'search') {
-          const { title, roles, deptName } = state.modal;
-          const samples = [
-            { name: 'Alex Morgan', sub: `${roles[0] || deptName} · Remote · 10 hrs/wk`, match: '92% match', initials: 'AM', color: '#2F48C4' },
-            { name: 'Dana Chen', sub: `${roles[1] || roles[0] || deptName} · Equity / Rev-share`, match: '87% match', initials: 'DC', color: '#00838F' },
-            { name: 'Marcus Rivera', sub: `${deptName} specialist · Available now`, match: '81% match', initials: 'MR', color: '#6D28D9' },
-          ];
+        if (state.modal.type === 'suggest') {
+          const role = roleById(state.modal.roleId);
+          if (!role) { root.innerHTML = ''; return; }
+          const dept = deptById(role.deptId);
+          const defaultNote = `I think adding ${role.name} to ${dept.name} would help our next milestone and give clear visibility when recruiting.`;
           root.innerHTML = `
             <div class="modal-backdrop" data-close-modal="1">
-              <div class="modal" role="dialog" aria-modal="true" data-testid="search-modal">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="suggest-modal">
                 <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
-                <div class="modal__eyebrow" style="color:var(--indigo)">WeCo People Search Deep-Link Preview</div>
-                <h2>${esc(title)}</h2>
-                <p style="margin:0;font-size:13px;color:var(--muted)">In the live app, this button opens <strong>/search/people</strong> pre-filtered to:</p>
-                <div class="search-filter-bar">
-                  ${roles.slice(0, 4).map((name) => `<span class="skill-chip" style="background:#fff;border:1px solid #CFD6F2">${esc(name)}</span>`).join('')}
-                  ${roles.length > 4 ? `<span class="skill-chip" style="background:#fff">+${roles.length - 4} more</span>` : ''}
+                <div class="modal__eyebrow" style="color:${dept.color}">
+                  <span class="dept-dot" style="background:${dept.color}"></span>
+                  Suggest role to founder · ${esc(dept.name)}
                 </div>
+                <h2>${esc(role.name)}</h2>
+                <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;">
+                  Team members cannot edit required project roles directly. Send this suggestion to the founder — switch to <strong>Project Owner</strong> to approve it in 1 click.
+                </p>
                 <div class="modal__section">
-                  <h4>Example matching candidates</h4>
-                  ${samples.map((c) => `
-                    <div class="candidate-card">
-                      <div class="candidate-card__left">
-                        <span class="avatar-btn" style="background:${c.color};pointer-events:none;">${c.initials}</span>
-                        <div>
-                          <div class="candidate-card__name">${esc(c.name)}</div>
-                          <div class="candidate-card__sub">${esc(c.sub)}</div>
-                        </div>
-                      </div>
-                      <span class="match-tag">${c.match}</span>
-                    </div>
-                  `).join('')}
+                  <h4>Why does the project need this role?</h4>
+                  <textarea class="pitch-textarea" id="suggest-note-input">${esc(defaultNote)}</textarea>
                 </div>
                 <div class="modal__actions">
-                  <button type="button" class="btn-primary" data-close-modal="1">Got it</button>
+                  <button type="button" class="btn-primary" data-confirm-suggest="${esc(role.id)}" data-testid="confirm-suggest-btn">Send suggestion to founder</button>
+                  <button type="button" class="btn-secondary" data-close-modal="1">Cancel</button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.modal.type === 'invite') {
+          const cand = candidateById(state.modal.candidateId);
+          const role = roleById(state.modal.roleId);
+          if (!cand || !role) { root.innerHTML = ''; return; }
+          const ctx = state.searchContext;
+          const selectableRoles = (ctx && ctx.roleIds.length > 1)
+            ? ctx.roleIds.map((id) => roleById(id)).filter(Boolean)
+            : [role];
+          const defaultNote = `Hi ${cand.name.split(' ')[0]}! We're building Continental League Mafia on WeCo and saw your background in ${role.name}. Would love to invite you onto the team!`;
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="invite-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div class="modal__eyebrow" style="color:var(--indigo)">Invite to Continental League Mafia</div>
+                <h2>Invite ${esc(cand.name)}</h2>
+                <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;">
+                  Role is pre-selected from your Team Report search context. After inviting, you stay in People Search so you can invite more candidates or return to Team Report.
+                </p>
+                <div class="modal__section">
+                  <h4>Role for this invitation</h4>
+                  ${selectableRoles.length > 1
+                    ? `<select id="invite-role-select" style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);font-family:inherit;font-size:13px;font-weight:700;color:var(--navy);">
+                        ${selectableRoles.map((r) => `<option value="${esc(r.id)}" ${r.id === role.id ? 'selected' : ''}>${esc(r.name)} (${esc(deptById(r.deptId).name)})</option>`).join('')}
+                       </select>`
+                    : `<div class="search-filter-bar" style="margin-top:4px;">${esc(role.name)} · ${esc(deptById(role.deptId).name)}</div>`
+                  }
+                </div>
+                <div class="modal__section">
+                  <h4>Personal note</h4>
+                  <textarea class="pitch-textarea" id="invite-note-input">${esc(defaultNote)}</textarea>
+                </div>
+                <div class="modal__actions">
+                  <button type="button" class="btn-primary" data-confirm-invite="${esc(cand.id)}:${esc(role.id)}" data-testid="confirm-invite-btn">Send invite to ${esc(cand.name)}</button>
+                  <button type="button" class="btn-secondary" data-close-modal="1">Cancel</button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.modal.type === 'leads') {
+          const crowded = report.crowdedRequired;
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="leads-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div class="modal__eyebrow" style="color:var(--indigo)">Clarify ownership</div>
+                <h2>Choose a primary lead</h2>
+                <p style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45;">
+                  Pick one primary owner for each crowded role (3+ teammates) so everyone knows who has final sign-off.
+                </p>
+                ${crowded.map((role) => {
+                  const dept = deptById(role.deptId);
+                  const holders = role.holders.filter((id) => state.activeMemberIds.has(id));
+                  return `
+                    <div class="modal__section" style="padding:12px;border:1px solid var(--border);border-radius:12px;background:#FAFBFD;">
+                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+                        <span class="dept-dot" style="background:${dept.color}"></span>
+                        <strong style="font-size:13.5px;color:var(--navy)">${esc(role.name)}</strong>
+                        <span style="font-size:11px;color:var(--muted)">(${holders.length} people)</span>
+                      </div>
+                      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        ${holders.map((id) => {
+                          const m = memberById(id);
+                          const isLead = state.roleLeads[role.id] === id;
+                          return `<button type="button" class="lead-pick-btn ${isLead ? 'lead-pick-btn--active' : ''}" data-set-role-lead="${esc(role.id)}:${esc(m.id)}" data-testid="modal-lead-${esc(role.id)}-${esc(m.id)}">${isLead ? '★ ' : ''}${esc(m.name)}</button>`;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+                <div class="modal__actions">
+                  <button type="button" class="btn-primary" data-close-modal="1">Done</button>
                 </div>
               </div>
             </div>
@@ -2464,7 +3757,7 @@
       }
 
       function addRoleToProject(roleId) {
-        const role = state.roles.find((item) => item.id === roleId);
+        const role = roleById(roleId);
         if (!role || role.required) return;
         role.required = true;
         state.modal = null;
@@ -2473,16 +3766,17 @@
       }
 
       function removeRoleFromProject(roleId) {
-        const role = state.roles.find((item) => item.id === roleId);
+        const role = roleById(roleId);
         if (!role || !role.required) return;
         role.required = false;
+        delete state.roleLeads[roleId];
         state.modal = null;
         render();
         showToast(`Moved "${role.name}" out of required roles`);
       }
 
       function toggleMemberOffer(roleId) {
-        const role = state.roles.find((item) => item.id === roleId);
+        const role = roleById(roleId);
         if (!role) return;
         const idx = role.holders.indexOf(CURRENT_MEMBER_ID);
         if (idx >= 0) {
@@ -2493,6 +3787,21 @@
           showToast(`Added "${role.name}" to Kateryna Harb's offered roles`);
         }
         render();
+      }
+
+      function openPeopleSearch({ title, roleIds, returnDeptId }) {
+        state.modal = null;
+        state.currentView = 'search';
+        state.searchContext = {
+          title,
+          roleIds: roleIds.slice(),
+          returnDeptId: returnDeptId || null,
+          selectedCandidateId: null,
+          query: '',
+          sessionInvitedCount: 0,
+        };
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       // Global event delegation
@@ -2508,12 +3817,14 @@
         }
         if (target.id === 'mode-member') {
           state.viewerMode = 'member';
+          state.currentView = 'report';
           state.modal = null;
           render();
           return;
         }
         if (target.id === 'mode-visitor') {
           state.viewerMode = 'visitor';
+          state.currentView = 'report';
           state.modal = null;
           render();
           return;
@@ -2569,6 +3880,107 @@
           return;
         }
 
+        // Back from People Search to Team Report
+        if (target.getAttribute('data-back-to-report')) {
+          const returnDeptId = state.searchContext ? state.searchContext.returnDeptId : null;
+          state.currentView = 'report';
+          state.modal = null;
+          if (returnDeptId) state.openDeptId = returnDeptId;
+          render();
+          if (returnDeptId) {
+            const el = document.querySelector(`[data-testid="dept-${returnDeptId}"]`);
+            if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        if (target.getAttribute('data-search-back-list')) {
+          if (state.searchContext) state.searchContext.selectedCandidateId = null;
+          render();
+          return;
+        }
+
+        const viewCandId = target.getAttribute('data-view-candidate');
+        if (viewCandId && state.searchContext) {
+          state.searchContext.selectedCandidateId = viewCandId;
+          render();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+
+        const removeFilterRoleId = target.getAttribute('data-remove-search-role');
+        if (removeFilterRoleId && state.searchContext) {
+          state.searchContext.roleIds = state.searchContext.roleIds.filter((id) => id !== removeFilterRoleId);
+          render();
+          return;
+        }
+
+        const openInviteAttr = target.getAttribute('data-open-invite-modal');
+        if (openInviteAttr) {
+          const splitIdx = openInviteAttr.indexOf(':');
+          const candidateId = openInviteAttr.slice(0, splitIdx);
+          const roleId = openInviteAttr.slice(splitIdx + 1);
+          state.modal = { type: 'invite', candidateId, roleId };
+          render();
+          return;
+        }
+
+        const confirmInviteAttr = target.getAttribute('data-confirm-invite');
+        if (confirmInviteAttr) {
+          const splitIdx = confirmInviteAttr.indexOf(':');
+          const candidateId = confirmInviteAttr.slice(0, splitIdx);
+          const defaultRoleId = confirmInviteAttr.slice(splitIdx + 1);
+          const roleSelect = document.getElementById('invite-role-select');
+          const roleId = roleSelect ? roleSelect.value : defaultRoleId;
+          const noteInput = document.getElementById('invite-note-input');
+          const note = noteInput ? noteInput.value.trim() : '';
+          const cand = candidateById(candidateId);
+          const role = roleById(roleId);
+          if (cand && role && !state.pendingInvites.some((i) => i.candidateId === candidateId && i.roleId === roleId)) {
+            state.pendingInvites.push({
+              id: `inv-${candidateId}-${roleId}`,
+              candidateId,
+              roleId,
+              note,
+            });
+            if (state.searchContext) state.searchContext.sessionInvitedCount += 1;
+            showToast(`Invite sent to ${cand.name} for ${role.name}`);
+          }
+          state.modal = null;
+          render();
+          return;
+        }
+
+        const withdrawInviteId = target.getAttribute('data-withdraw-invite');
+        if (withdrawInviteId) {
+          state.pendingInvites = state.pendingInvites.filter((i) => i.id !== withdrawInviteId);
+          if (state.searchContext && state.searchContext.sessionInvitedCount > 0) {
+            state.searchContext.sessionInvitedCount -= 1;
+          }
+          render();
+          showToast('Invitation withdrawn');
+          return;
+        }
+
+        const simAcceptInviteId = target.getAttribute('data-simulate-accept-invite');
+        if (simAcceptInviteId) {
+          const inv = state.pendingInvites.find((i) => i.id === simAcceptInviteId);
+          if (inv) {
+            const cand = candidateById(inv.candidateId);
+            const role = roleById(inv.roleId);
+            if (cand && role) {
+              ensureMemberInTeam(cand);
+              if (!role.holders.includes(cand.id)) role.holders.push(cand.id);
+              state.pendingInvites = state.pendingInvites.filter((i) => i.id !== simAcceptInviteId);
+              state.openDeptId = role.deptId;
+              state.modal = null;
+              render();
+              showToast(`${cand.name} accepted and joined as ${role.name}!`);
+            }
+          }
+          return;
+        }
+
         const deptId = target.getAttribute('data-toggle-dept');
         if (deptId) {
           state.openDeptId = state.openDeptId === deptId ? null : deptId;
@@ -2578,11 +3990,8 @@
 
         const catalogDeptId = target.getAttribute('data-toggle-catalog');
         if (catalogDeptId) {
-          if (state.openCatalogDepts.has(catalogDeptId)) {
-            state.openCatalogDepts.delete(catalogDeptId);
-          } else {
-            state.openCatalogDepts.add(catalogDeptId);
-          }
+          if (state.openCatalogDepts.has(catalogDeptId)) state.openCatalogDepts.delete(catalogDeptId);
+          else state.openCatalogDepts.add(catalogDeptId);
           render();
           return;
         }
@@ -2619,6 +4028,69 @@
           return;
         }
 
+        const copyRefId = target.getAttribute('data-copy-referral');
+        if (copyRefId) {
+          const role = copyRefId === 'all' ? null : roleById(copyRefId);
+          const url = role ? `${window.location.href.split('#')[0]}#apply=${role.id}` : window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          showToast(role ? `Referral link copied for ${role.name}` : 'Open roles referral link copied');
+          return;
+        }
+
+        const openSuggestId = target.getAttribute('data-open-suggest');
+        if (openSuggestId) {
+          state.modal = { type: 'suggest', roleId: openSuggestId };
+          render();
+          return;
+        }
+
+        const confirmSuggestId = target.getAttribute('data-confirm-suggest');
+        if (confirmSuggestId) {
+          const role = roleById(confirmSuggestId);
+          const noteInput = document.getElementById('suggest-note-input');
+          const note = noteInput ? noteInput.value.trim() : '';
+          state.memberSuggestions = state.memberSuggestions.filter((s) => s.roleId !== confirmSuggestId);
+          state.memberSuggestions.push({
+            roleId: confirmSuggestId,
+            byMemberId: CURRENT_MEMBER_ID,
+            note: note || `Suggested adding ${role ? role.name : 'this role'} to the project.`,
+            status: 'pending',
+          });
+          state.modal = null;
+          render();
+          showToast(`Suggested "${role ? role.name : 'role'}" to founder — switch to Owner to review`);
+          return;
+        }
+
+        // Owner approves/dismisses teammate suggestion
+        const approveSugId = target.getAttribute('data-approve-suggestion');
+        if (approveSugId) {
+          const sug = getMemberSuggestion(approveSugId);
+          const role = roleById(approveSugId);
+          if (sug) sug.status = 'approved';
+          if (role) {
+            role.required = true;
+            state.openDeptId = role.deptId;
+          }
+          state.modal = null;
+          render();
+          showToast(`Approved & added "${role ? role.name : 'role'}" to required roles`);
+          return;
+        }
+
+        const dismissSugId = target.getAttribute('data-dismiss-suggestion');
+        if (dismissSugId) {
+          const sug = getMemberSuggestion(dismissSugId);
+          if (sug) sug.status = 'dismissed';
+          state.modal = null;
+          render();
+          showToast('Suggestion dismissed');
+          return;
+        }
+
+        // Visitor apply / pitch actions
         const openApplyId = target.getAttribute('data-open-apply');
         if (openApplyId) {
           state.modal = { type: 'apply', roleId: openApplyId, kind: 'apply' };
@@ -2635,7 +4107,7 @@
 
         const withdrawApplyId = target.getAttribute('data-withdraw-apply');
         if (withdrawApplyId) {
-          state.appliedRoleIds.delete(withdrawApplyId);
+          state.visitorApplications = state.visitorApplications.filter((a) => a.roleId !== withdrawApplyId);
           state.modal = null;
           render();
           showToast('Application withdrawn');
@@ -2647,15 +4119,98 @@
           const splitIdx = confirmVisitor.indexOf(':');
           const kind = confirmVisitor.slice(0, splitIdx);
           const roleId = confirmVisitor.slice(splitIdx + 1);
-          const role = state.roles.find((item) => item.id === roleId);
+          const role = roleById(roleId);
+          const noteInput = document.getElementById('apply-note-input');
+          const note = noteInput ? noteInput.value.trim() : '';
           if (kind === 'pitch') {
-            state.pitchedRoleIds.add(roleId);
-            showToast(`Pitch sent for "${role ? role.name : 'role'}"`);
+            state.visitorPitches = state.visitorPitches.filter((p) => p.roleId !== roleId);
+            state.visitorPitches.push({ roleId, note: note || `Pitched ${role ? role.name : 'role'}.`, status: 'pending' });
+            showToast(`Pitch sent for "${role ? role.name : 'role'}" — switch to Owner to accept!`);
           } else {
-            state.appliedRoleIds.add(roleId);
-            showToast(`Application sent for "${role ? role.name : 'role'}"`);
+            state.visitorApplications = state.visitorApplications.filter((a) => a.roleId !== roleId);
+            state.visitorApplications.push({ roleId, note: note || `Applied for ${role ? role.name : 'role'}.`, status: 'pending' });
+            showToast(`Application sent for "${role ? role.name : 'role'}" — switch to Owner to accept!`);
           }
           state.modal = null;
+          render();
+          return;
+        }
+
+        // Owner accepts/declines visitor application or pitch
+        const acceptAppId = target.getAttribute('data-accept-visitor-app');
+        if (acceptAppId) {
+          const app = getVisitorApp(acceptAppId);
+          const role = roleById(acceptAppId);
+          if (app) app.status = 'accepted';
+          if (role) {
+            ensureMemberInTeam(VISITOR_PROFILE);
+            if (!role.holders.includes(VISITOR_PROFILE.id)) role.holders.push(VISITOR_PROFILE.id);
+            state.openDeptId = role.deptId;
+          }
+          state.modal = null;
+          render();
+          showToast(`${VISITOR_PROFILE.name} accepted as ${role ? role.name : 'teammate'}!`);
+          return;
+        }
+
+        const declineAppId = target.getAttribute('data-decline-visitor-app');
+        if (declineAppId) {
+          const app = getVisitorApp(declineAppId);
+          if (app) app.status = 'declined';
+          state.modal = null;
+          render();
+          showToast('Application declined');
+          return;
+        }
+
+        const acceptPitchId = target.getAttribute('data-accept-visitor-pitch');
+        if (acceptPitchId) {
+          const pitch = getVisitorPitch(acceptPitchId);
+          const role = roleById(acceptPitchId);
+          if (pitch) pitch.status = 'accepted';
+          if (role) {
+            role.required = true;
+            ensureMemberInTeam(VISITOR_PROFILE);
+            if (!role.holders.includes(VISITOR_PROFILE.id)) role.holders.push(VISITOR_PROFILE.id);
+            state.openDeptId = role.deptId;
+          }
+          state.modal = null;
+          render();
+          showToast(`Added "${role ? role.name : 'role'}" & accepted ${VISITOR_PROFILE.name}!`);
+          return;
+        }
+
+        const declinePitchId = target.getAttribute('data-decline-visitor-pitch');
+        if (declinePitchId) {
+          const pitch = getVisitorPitch(declinePitchId);
+          if (pitch) pitch.status = 'declined';
+          state.modal = null;
+          render();
+          showToast('Pitch declined');
+          return;
+        }
+
+        // Choose primary lead on crowded/shared roles
+        if (target.getAttribute('data-open-leads-modal')) {
+          state.modal = { type: 'leads' };
+          render();
+          return;
+        }
+
+        const setLeadAttr = target.getAttribute('data-set-role-lead');
+        if (setLeadAttr) {
+          const lastColon = setLeadAttr.lastIndexOf(':');
+          const roleId = setLeadAttr.slice(0, lastColon);
+          const memberId = setLeadAttr.slice(lastColon + 1);
+          const m = memberById(memberId);
+          const role = roleById(roleId);
+          if (state.roleLeads[roleId] === memberId) {
+            delete state.roleLeads[roleId];
+            showToast(`Cleared primary lead on ${role ? role.name : 'role'}`);
+          } else {
+            state.roleLeads[roleId] = memberId;
+            showToast(`${m ? m.name : 'Teammate'} set as primary lead for ${role ? role.name : 'role'}`);
+          }
           render();
           return;
         }
@@ -2674,18 +4229,16 @@
           return;
         }
 
+        // Open full-screen WeCo People Search (Owner only)
         const searchRoleId = target.getAttribute('data-search-role');
         if (searchRoleId) {
-          const role = state.roles.find((item) => item.id === searchRoleId);
+          const role = roleById(searchRoleId);
           if (role) {
-            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
-            state.modal = {
-              type: 'search',
-              title: `Find people for ${role.name}`,
-              roles: [role.name],
-              deptName: dept.name,
-            };
-            render();
+            openPeopleSearch({
+              title: `Searching for ${role.name}`,
+              roleIds: [role.id],
+              returnDeptId: role.deptId,
+            });
           }
           return;
         }
@@ -2694,28 +4247,24 @@
         if (searchGroup) {
           const report = computeReport(state.roles, state.activeMemberIds);
           if (searchGroup === 'leaders') {
-            state.modal = {
-              type: 'search',
+            openPeopleSearch({
               title: 'Find department leaders',
-              roles: report.missingHeadDepts.map((d) => d.headRole),
-              deptName: 'Leadership',
-            };
+              roleIds: report.missingHeadDepts.map((d) => d.headRoleObj.id),
+              returnDeptId: report.missingHeadDepts[0] ? report.missingHeadDepts[0].id : state.openDeptId,
+            });
           } else if (searchGroup === 'open') {
-            state.modal = {
-              type: 'search',
+            openPeopleSearch({
               title: 'Find people for open required roles',
-              roles: report.emptyRequired.map((x) => x.name),
-              deptName: 'Open roles',
-            };
+              roleIds: report.emptyRequired.map((x) => x.id),
+              returnDeptId: report.emptyRequired[0] ? report.emptyRequired[0].deptId : state.openDeptId,
+            });
           } else if (searchGroup === 'backup') {
-            state.modal = {
-              type: 'search',
+            openPeopleSearch({
               title: 'Find backup for single-holder roles',
-              roles: report.singleHolderRequired.map((x) => x.name),
-              deptName: 'Backup coverage',
-            };
+              roleIds: report.singleHolderRequired.map((x) => x.id),
+              returnDeptId: report.singleHolderRequired[0] ? report.singleHolderRequired[0].deptId : state.openDeptId,
+            });
           }
-          render();
           return;
         }
 
@@ -2731,6 +4280,23 @@
           if (event.target.checked) state.activeMemberIds.add(memberId);
           else state.activeMemberIds.delete(memberId);
           render();
+          return;
+        }
+        if (event.target.id === 'search-add-role-select' && state.searchContext && event.target.value) {
+          if (!state.searchContext.roleIds.includes(event.target.value)) {
+            state.searchContext.roleIds.push(event.target.value);
+          }
+          render();
+        }
+      });
+
+      document.addEventListener('input', (event) => {
+        if (event.target.id === 'search-query-input' && state.searchContext) {
+          state.searchContext.query = event.target.value;
+          const resultsContainer = document.getElementById('search-results-container');
+          if (resultsContainer) {
+            resultsContainer.innerHTML = renderSearchResultsHtml(state.searchContext);
+          }
         }
       });
 
