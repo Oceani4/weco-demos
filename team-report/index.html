@@ -250,7 +250,7 @@
       padding-top: 18px;
       gap: 6px;
       width: 100%;
-      max-width: 520px;
+      max-width: 680px;
     }
     .metric {
       flex: 1;
@@ -1608,6 +1608,346 @@
       flex-wrap: wrap;
     }
 
+    /* Unified Team + Roadmap (Variant B) */
+    .section-head-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .section-head-wrap.collapsed {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .section-head-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 800;
+      text-align: left;
+    }
+    .sort-switch {
+      display: inline-flex;
+      background: #EEF0FA;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .sort-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .sort-switch button.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(27, 29, 99, 0.12);
+    }
+
+    .dept-roadmap-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--navy);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .dept-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .dept-tabs__group {
+      display: inline-flex;
+      background: #EEF0FA;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .dept-tab-btn {
+      border: 0;
+      background: transparent;
+      color: #4B5177;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .dept-tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(27, 29, 99, 0.12);
+    }
+    .tab-warn-pill {
+      background: #FEF3F2;
+      color: #B42318;
+      border: 1px solid #FECDCA;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .role-roadmap-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--indigo);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-align: left;
+    }
+    .role-roadmap-link:hover { text-decoration: underline; }
+
+    /* Roadmap panel inside Hero */
+    .setup-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #D1FAE5;
+      margin-bottom: 12px;
+    }
+    .roadmap-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+    }
+    .stage-pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-pill-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .stage-pill-btn__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .stage-pill-btn__sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+    }
+    .stage-tag-blocked {
+      color: #FDE68A;
+      font-weight: 800;
+    }
+    .stage-tag-ready {
+      color: #86EFAC;
+      font-weight: 800;
+    }
+
+    /* Roadmap tasks inside department */
+    .roadmap-milestone-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F6F7FC;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .roadmap-milestone-intro h4 {
+      margin: 0 0 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .roadmap-milestone-intro p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .roadmap-group-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+    .roadmap-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .roadmap-step-row--done {
+      background: #F7FDF9;
+      border-color: #BBF7D0;
+    }
+    .roadmap-step-row--blocked {
+      background: #FFFBF5;
+      border-color: #FED7AA;
+    }
+    .roadmap-step-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .step-check-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #C5CAE3;
+      background: #fff;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-check-btn--done {
+      background: #16A34A;
+      border-color: #16A34A;
+    }
+    .step-check-btn:disabled { cursor: default; opacity: 0.9; }
+    .roadmap-step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .roadmap-step-row--done .roadmap-step-title {
+      text-decoration: line-through;
+      color: #4D6A57;
+    }
+    .roadmap-step-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .step-pro-tag {
+      background: #EDE9FE;
+      color: #5B21B6;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .step-role-pill {
+      border: 1px solid #D5DAF0;
+      background: #F5F7FF;
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-role-pill--missing {
+      border-color: #FDBA74;
+      background: #FFF7ED;
+      color: #9A3412;
+    }
+    .step-role-pill--covered {
+      border-color: #86EFAC;
+      background: #ECFDF3;
+      color: #166534;
+    }
+    .roadmap-step-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Unified Apply Mode Radio Cards */
+    .apply-mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .apply-mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FAFBFD;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .apply-mode-option--active {
+      border-color: var(--indigo);
+      background: #EEF2FF;
+    }
+    .apply-mode-option input { margin-top: 2px; }
+    .apply-mode-option strong { display: block; color: var(--navy); margin-bottom: 2px; }
+    .apply-mode-option span { color: var(--muted); line-height: 1.35; display: block; }
+
+    /* Highlighted roadmap-priority Next Step card */
+    .step-card--priority {
+      background: linear-gradient(180deg, #EEF2FF 0%, #FAFBFD 100%);
+      border: 1.5px solid #A5B4FC;
+    }
+
     .modal__actions {
       margin-top: 18px;
       display: flex;
@@ -1715,7 +2055,13 @@
     /* Responsive */
     @media (max-width: 680px) {
       .hero h1 { font-size: 24px; }
-      .metric__val { font-size: 26px; }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .metric + .metric::before { display: none; }
+      .metric__val { font-size: 25px; }
       .formula-grid { grid-template-columns: 1fr; }
       .roles-summary-cols { grid-template-columns: 1fr; }
       .person-row {
@@ -1723,14 +2069,14 @@
         gap: 8px;
       }
       .stack-bar { grid-column: 1 / -1; order: 3; }
-      .step-card, .inbox-item, .search-card {
+      .step-card, .inbox-item, .search-card, .roadmap-step-row {
         flex-direction: column;
         align-items: stretch;
       }
       .search-card__actions { min-width: 0; width: 100%; }
       .role-row__top { flex-wrap: wrap; }
       .role-row__right { width: 100%; justify-content: flex-start; }
-      .dept-warn-text { display: none; }
+      .dept-warn-text, .dept-roadmap-pill { display: none; }
       .card { padding: 16px; }
       .sub-label { flex-direction: column; align-items: flex-start; gap: 2px; }
     }
@@ -1804,6 +2150,12 @@
               </button>
             </div>
             <div class="metric">
+              <button type="button" class="metric-btn" id="btn-toggle-roadmap" data-testid="btn-toggle-roadmap">
+                <div class="metric__val" id="metric-roadmap" data-testid="metric-roadmap">18/42</div>
+                <div class="metric__label">ROADMAP ▾</div>
+              </button>
+            </div>
+            <div class="metric">
               <button type="button" class="metric-btn" id="btn-toggle-people" data-testid="btn-toggle-people">
                 <div class="metric__val" id="metric-people" data-testid="metric-people">6</div>
                 <div class="metric__label">PEOPLE ▾</div>
@@ -1826,15 +2178,22 @@
       <div id="owner-inbox-slot"></div>
 
       <section class="card">
-        <button type="button" class="section-head" id="toggle-dist">
-          <span>Team distribution</span>
-          <span class="chev">⌃</span>
-        </button>
+        <div class="section-head-wrap" id="dist-head-wrap">
+          <button type="button" class="section-head-btn" id="toggle-dist">
+            <span>Team &amp; Roadmap by department</span>
+            <span class="chev">⌃</span>
+          </button>
+          <div class="sort-switch" role="group" aria-label="Department order">
+            <button type="button" id="sort-roadmap" class="active" data-sort-mode="roadmap" data-testid="sort-roadmap">Roadmap order (1→8)</button>
+            <button type="button" id="sort-coverage" data-sort-mode="coverage" data-testid="sort-coverage">By coverage</button>
+          </div>
+        </div>
         <div id="dist-body">
           <div class="legend">
-            <span class="legend-item"><span class="legend-swatch" style="background: linear-gradient(90deg, #E2DFF8, #7D25CF);"></span>More than one person (darker = more)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: linear-gradient(90deg, #E2DFF8, #7D25CF);"></span>More than one person</span>
             <span class="legend-item"><span class="legend-swatch" style="background: #E7E8F2;"></span>Nobody yet</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: #FFFBEB; border: 1px solid #F5E6B3;"></span>Bonus strength on your team</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #FFFBEB; border: 1px solid #F5E6B3;"></span>Bonus strength</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #FFF7ED; border: 1px solid #FDBA74;"></span>Roadmap step waiting on open role</span>
           </div>
           <div class="dept-list" id="dept-list"></div>
         </div>
@@ -1878,14 +2237,149 @@
   <script>
     (function () {
       const DEPARTMENTS = [
-        { id: 'strategy', name: 'Strategy', color: '#FD9903', ink: '#231F5C', tint: '#FFF4E0', headRole: 'Chief Strategy Officer' },
-        { id: 'ideation', name: 'Ideation', color: '#C42222', ink: '#FFFFFF', tint: '#FCEAEA', headRole: 'Chief Innovation Officer' },
-        { id: 'operations', name: 'Operations', color: '#068EF3', ink: '#FFFFFF', tint: '#E6F4FE', headRole: 'Chief Operating Officer' },
-        { id: 'hr', name: 'HR', color: '#C805CA', ink: '#FFFFFF', tint: '#FAE6FA', headRole: 'Chief HR Officer' },
-        { id: 'legal', name: 'Legal', color: '#7D25CF', ink: '#FFFFFF', tint: '#F2E9FB', headRole: 'Chief Legal Officer' },
-        { id: 'finance', name: 'Finance', color: '#43B74E', ink: '#231F5C', tint: '#EAF8EC', headRole: 'Chief Finance Officer' },
-        { id: 'marketing', name: 'Marketing', color: '#FECC08', ink: '#231F5C', tint: '#FFF9DF', headRole: 'Chief Marketing Officer' },
-        { id: 'technology', name: 'Technology', color: '#023EBE', ink: '#FFFFFF', tint: '#E7EEFB', headRole: 'Chief Technology Officer' },
+        { id: 'strategy', name: 'Strategy', color: '#FD9903', ink: '#231F5C', tint: '#FFF4E0', headRole: 'Chief Strategy Officer', roadmapOrder: 4 },
+        { id: 'ideation', name: 'Ideation', color: '#C42222', ink: '#FFFFFF', tint: '#FCEAEA', headRole: 'Chief Innovation Officer', roadmapOrder: 3 },
+        { id: 'operations', name: 'Operations', color: '#068EF3', ink: '#FFFFFF', tint: '#E6F4FE', headRole: 'Chief Operating Officer', roadmapOrder: 8 },
+        { id: 'hr', name: 'HR', color: '#C805CA', ink: '#FFFFFF', tint: '#FAE6FA', headRole: 'Chief HR Officer', roadmapOrder: 1 },
+        { id: 'legal', name: 'Legal', color: '#7D25CF', ink: '#FFFFFF', tint: '#F2E9FB', headRole: 'Chief Legal Officer', roadmapOrder: 2 },
+        { id: 'finance', name: 'Finance', color: '#43B74E', ink: '#231F5C', tint: '#EAF8EC', headRole: 'Chief Finance Officer', roadmapOrder: 6 },
+        { id: 'marketing', name: 'Marketing', color: '#FECC08', ink: '#231F5C', tint: '#FFF9DF', headRole: 'Chief Marketing Officer', roadmapOrder: 5 },
+        { id: 'technology', name: 'Technology', color: '#023EBE', ink: '#FFFFFF', tint: '#E7EEFB', headRole: 'Chief Technology Officer', roadmapOrder: 7 },
+      ];
+
+      const ROADMAP_MILESTONE_META = {
+        hr: {
+          stage: 1,
+          ownerTitle: 'Build your team',
+          visitorTitle: 'Build the team',
+          ownerDesc: "Get clear on the roles you need, who's already with you, and how new people will join.",
+          visitorDesc: "Clarify the roles needed, who's already on board, and how new teammates will join.",
+        },
+        legal: {
+          stage: 2,
+          ownerTitle: "Protect what you're building",
+          visitorTitle: 'Legal & protection',
+          ownerDesc: 'Make sure your idea, your work, and every agreement are clear before things get busy.',
+          visitorDesc: 'Ensure the idea, work, and every team agreement are clear before things scale.',
+        },
+        ideation: {
+          stage: 3,
+          ownerTitle: 'Sharpen your idea',
+          visitorTitle: 'Sharpen the idea',
+          ownerDesc: 'Make your idea clear enough that anyone can repeat the problem, audience, and edge.',
+          visitorDesc: 'Keep the problem solved, target audience, and unique angle crisp and validated.',
+        },
+        strategy: {
+          stage: 4,
+          ownerTitle: 'Set your direction',
+          visitorTitle: 'Set the direction',
+          ownerDesc: 'Align on where the project is going and how it will win. Led by Chief Strategy Officer.',
+          visitorDesc: 'Align on where the project is going and how it will win.',
+        },
+        marketing: {
+          stage: 5,
+          ownerTitle: 'Know your customer',
+          visitorTitle: 'Understand the customer',
+          ownerDesc: 'Clarify who you serve, what they want, and where to reach them.',
+          visitorDesc: 'Clarify who the project serves, what they want, and where to reach them.',
+        },
+        finance: {
+          stage: 6,
+          ownerTitle: 'Crunch the numbers',
+          visitorTitle: 'Financial basics',
+          ownerDesc: 'Validate unit economics, pricing, bookkeeping, and starting budget before scaling.',
+          visitorDesc: 'Validate unit economics, pricing, and starting budget.',
+        },
+        technology: {
+          stage: 7,
+          ownerTitle: 'Set up your tech',
+          visitorTitle: 'Tech setup',
+          ownerDesc: 'Choose core tools, ship the web/mobile product, and set up how customers pay.',
+          visitorDesc: 'Choose the core tools and ship the product so customers can find and pay the team.',
+        },
+        operations: {
+          stage: 8,
+          ownerTitle: 'Make it real',
+          visitorTitle: 'Operations & execution',
+          ownerDesc: 'Turn the plan into something real: ship MVP, gather feedback, and automate what repeats.',
+          visitorDesc: 'Ship the simplest version, gather feedback, and automate recurring workflows.',
+        },
+      };
+
+      function rt(id, deptId, ownerTitle, visitorTitle, roleName, pro, done, coach) {
+        return {
+          id,
+          deptId,
+          ownerTitle,
+          visitorTitle,
+          roleName,
+          pro: Boolean(pro),
+          done: Boolean(done),
+          initialDone: Boolean(done),
+          coach: Boolean(coach),
+          contributors: [],
+        };
+      }
+
+      // Real WeCo Roadmap steps (from roadmapContent.ts + neutral visitor copy from roadmapVisitorContent.ts)
+      const INITIAL_ROADMAP_TASKS = [
+        // 1. HR
+        rt('hr:share-your-project', 'hr', 'Share your project', 'Share the project', 'Talent Acquisition Specialist', false, true),
+        rt('hr:learn-about-your-wecoach', 'hr', 'Learn about your WeCoach', 'Founder WeCoach orientation', 'Certified WeCoach', false, true, true),
+        rt('hr:review-the-team-report', 'hr', 'Review the team report', 'Review the team report', 'Certified WeCoach', false, true),
+        rt('hr:view-your-matches', 'hr', 'View your matches', 'Review matching candidates', 'Talent Acquisition Specialist', false, false),
+        rt('hr:set-compensation-for-each-role', 'hr', 'Set compensation for each role', 'Set compensation for each role', 'Chief HR Officer', true, false),
+        rt('hr:vet-and-test-new-people', 'hr', 'Vet and test new people', 'Vet and test new teammates', 'Talent Acquisition Specialist', true, false),
+
+        // 2. Legal (Active Roadmap bottleneck — CLO empty!)
+        rt('legal:check-your-name-is-free', 'legal', 'Check your name is free', 'Check name availability', 'Attorney', false, true),
+        rt('legal:decide-what-needs-protecting', 'legal', 'Decide what needs protecting', 'Decide what needs protecting', 'Attorney', false, true),
+        rt('legal:put-team-agreements-in-writing', 'legal', 'Put team agreements in writing', 'Put team agreements in writing', 'Chief Legal Officer', false, false),
+        rt('legal:choose-your-business-structure', 'legal', 'Choose your business structure', 'Choose the business structure', 'Chief Legal Officer', true, false),
+        rt('legal:write-your-terms-and-privacy-policy', 'legal', 'Write your terms and privacy policy', 'Write terms and privacy policy', 'Attorney', true, false),
+
+        // 3. Ideation
+        rt('ideation:say-your-idea-in-one-sentence', 'ideation', 'Say your idea in one sentence', 'Pitch the idea in one sentence', 'Project Visionary', false, true),
+        rt('ideation:name-the-problem-you-solve', 'ideation', 'Name the problem you solve', 'Define the problem solved', 'Chief Innovation Officer', false, true),
+        rt('ideation:test-it-on-5-people', 'ideation', 'Test it on 5 people', 'Test the concept with 5 people', 'Idea Incubation Manager', false, true),
+        rt('ideation:find-what-makes-you-different', 'ideation', 'Find what makes you different', 'Define the key differentiator', 'Innovator', true, true),
+        rt('ideation:turn-feedback-into-changes', 'ideation', 'Turn feedback into changes', 'Turn feedback into changes', 'Idea Incubation Manager', true, false),
+
+        // 4. Strategy
+        rt('strategy:set-your-1-year-goal', 'strategy', 'Set your 1-year goal', 'Set the 1-year goal', 'Chief Strategy Officer', false, true),
+        rt('strategy:run-a-swot-analysis', 'strategy', 'Run a SWOT analysis', 'Run a SWOT analysis', 'Chief Strategy Officer', false, true),
+        rt('strategy:pick-one-number-to-track', 'strategy', 'Pick one number to track', 'Pick one core metric to track', 'Growth Strategist', false, true),
+        rt('strategy:study-your-competitors', 'strategy', 'Study your competitors', 'Study competitors', 'Growth Strategist', true, false),
+        rt('strategy:set-90-day-goals', 'strategy', 'Set 90-day goals', 'Set 90-day goals', 'Chief Strategy Officer', true, false),
+
+        // 5. Marketing
+        rt('marketing:define-your-ideal-customer', 'marketing', 'Define your ideal customer', 'Define the ideal customer', 'Value Extractor', false, true),
+        rt('marketing:name-the-value-you-deliver', 'marketing', 'Name the value you deliver', 'Define the value proposition', 'Value Extractor', false, true),
+        rt('marketing:map-the-customer-journey', 'marketing', 'Map the customer journey', 'Map the customer journey', 'Brand Storyteller', false, false),
+        rt('marketing:choose-your-social-channels-and-posting-plan', 'marketing', 'Choose your social channels and posting plan', 'Choose social channels and a posting plan', 'Social Media Strategist', true, false),
+        rt('marketing:show-up-where-your-customers-gather', 'marketing', 'Show up where your customers gather', 'Show up where customers gather', 'Community Builder', true, false),
+        rt('marketing:plan-your-first-campaign', 'marketing', 'Plan your first campaign', 'Plan the first campaign', 'Graphic Designer', true, false),
+
+        // 6. Finance
+        rt('finance:set-your-first-price', 'finance', 'Set your first price', 'Set the first price', 'Investor', false, true),
+        rt('finance:work-out-your-unit-economics', 'finance', 'Work out your unit economics', 'Model unit economics', 'Chief Finance Officer', false, false),
+        rt('finance:set-your-starting-budget', 'finance', 'Set your starting budget', 'Set the starting budget', 'Chief Finance Officer', false, false),
+        rt('finance:set-up-bookkeeping-and-find-an-accountant', 'finance', 'Set up bookkeeping and find an accountant', 'Set up bookkeeping and find an accountant', 'Bookkeeper', true, false),
+        rt('finance:build-your-pitch-deck', 'finance', 'Build your pitch deck', 'Build the pitch deck', 'Fundraising Expert', true, false),
+
+        // 7. Technology
+        rt('technology:choose-your-core-tools', 'technology', 'Choose your core tools', 'Choose core team tools', 'Chief Technology Officer', false, false),
+        rt('technology:get-a-simple-website-up', 'technology', 'Get a simple website up', 'Launch a simple website', 'Web Developer', false, false),
+        rt('technology:set-up-how-you-get-paid', 'technology', 'Set up how you get paid', 'Set up payment collection', 'Web Developer', false, false),
+        rt('technology:plan-your-tech-roadmap', 'technology', 'Plan your tech roadmap', 'Plan the tech roadmap', 'Chief Technology Officer', true, false),
+        rt('technology:build-your-product', 'technology', 'Build your product', 'Build the product', 'App Developer', true, false),
+
+        // 8. Operations
+        rt('operations:define-your-mvp', 'operations', 'Define your MVP', 'Define the MVP', 'Chief Operating Officer', false, true),
+        rt('operations:pick-one-place-to-track-tasks', 'operations', 'Pick one place to track tasks', 'Pick one place to track tasks', 'Timeline Enforcer', false, true),
+        rt('operations:set-a-weekly-check-in', 'operations', 'Set a weekly check-in', 'Set a weekly check-in', 'Timeline Enforcer', false, true),
+        rt('operations:launch-to-first-customers', 'operations', 'Launch to first customers', 'Launch to first customers', 'Chief Operating Officer', true, false),
+        rt('operations:automate-repeat-tasks', 'operations', 'Automate repeat tasks', 'Automate repeat tasks', 'Workflow Optimizer', true, false),
       ];
 
       const INITIAL_MEMBERS = [
@@ -2178,24 +2672,32 @@
         return {
           viewerMode: 'owner', // 'owner' | 'member' | 'visitor'
           currentView: 'report', // 'report' | 'search'
+          sortMode: 'roadmap', // 'roadmap' | 'coverage'
           members: INITIAL_MEMBERS.map((m) => ({ ...m })),
           activeMemberIds: new Set(INITIAL_MEMBERS.map((m) => m.id)),
           roles: INITIAL_ROLES.map((item) => ({
             ...item,
             holders: item.initialHolders.slice(),
           })),
+          roadmapTasks: INITIAL_ROADMAP_TASKS.map((t) => ({
+            ...t,
+            done: t.initialDone,
+            contributors: [],
+          })),
+          deptTabById: {}, // { [deptId]: 'team' | 'roadmap' }
           roleLeads: {}, // { [roleId]: memberId }
           pendingInvites: [], // [{ id, candidateId, roleId, note }]
           visitorApplications: [], // [{ roleId, note, status: 'pending'|'accepted'|'declined' }]
           visitorPitches: [], // [{ roleId, note, status: 'pending'|'accepted'|'declined' }]
+          taskApplications: [], // [{ taskId, roleId, mode: 'role_and_task'|'task_only', note, status: 'pending'|'accepted'|'declined' }]
           memberSuggestions: [], // [{ roleId, byMemberId, note, status: 'pending'|'approved'|'dismissed' }]
           searchContext: null, // { title, roleIds, returnDeptId, originLabel, selectedCandidateId, query, sessionInvitedCount }
-          heroPanel: null, // null | 'health' | 'people' | 'roles'
+          heroPanel: null, // null | 'health' | 'roadmap' | 'people' | 'roles'
           openSections: { dist: true, people: true, steps: true },
-          openDeptId: 'technology', // Start on Technology so Product Manager (Bonus) + More roles (7) + 0%->25% impact are immediately visible!
+          openDeptId: 'legal', // Start on Legal (Stage 2 bottleneck): shows CLO empty + 2 blocked Roadmap steps + Attorney + Bonus + More roles
           openCatalogDepts: new Set(['technology']),
           openTips: new Set(),
-          modal: null, // null | { type: 'role'|'person'|'apply'|'suggest'|'invite'|'leads', ... }
+          modal: null, // null | { type: 'role'|'person'|'apply'|'taskApply'|'suggest'|'invite'|'leads', ... }
         };
       }
 
@@ -2235,10 +2737,28 @@
         return state.memberSuggestions.find((s) => s.roleId === roleId);
       }
 
+      function taskById(taskId) {
+        return state.roadmapTasks.find((t) => t.id === taskId);
+      }
+
+      function roleForTask(task, rolesList) {
+        const list = rolesList || state.roles;
+        return list.find((item) => item.deptId === task.deptId && item.name === task.roleName)
+          || list.find((item) => item.name === task.roleName)
+          || null;
+      }
+
+      function getTaskApp(taskId) {
+        return state.taskApplications.find((a) => a.taskId === taskId);
+      }
+
       function getPendingOwnerInboxItems() {
         const items = [];
         state.visitorApplications.forEach((app) => {
           if (app.status === 'pending') items.push({ kind: 'application', ...app });
+        });
+        state.taskApplications.forEach((tapp) => {
+          if (tapp.status === 'pending') items.push({ kind: 'taskApp', ...tapp });
         });
         state.visitorPitches.forEach((pitch) => {
           if (pitch.status === 'pending') items.push({ kind: 'pitch', ...pitch });
@@ -2279,6 +2799,16 @@
             ? Math.round((coveredRequired.length / requiredRoles.length) * 100)
             : 100;
 
+          const deptRoadmapTasks = state.roadmapTasks.filter((t) => t.deptId === dept.id);
+          const roadmapDone = deptRoadmapTasks.filter((t) => t.done).length;
+          const roadmapTotal = deptRoadmapTasks.length;
+          const blockedRoadmapTasks = deptRoadmapTasks.filter((t) => {
+            if (t.done) return false;
+            const linkedRole = roleForTask(t, rolesList);
+            if (!linkedRole || !linkedRole.required) return false;
+            return activeHolders(linkedRole).length === 0;
+          });
+
           return {
             ...dept,
             requiredRoles,
@@ -2288,8 +2818,17 @@
             headRoleObj,
             missingHead,
             pct,
+            roadmapTasks: deptRoadmapTasks,
+            roadmapDone,
+            roadmapTotal,
+            blockedRoadmapTasks,
           };
         });
+
+        const roadmapDoneCount = state.roadmapTasks.filter((t) => t.done).length;
+        const roadmapTotalCount = state.roadmapTasks.length;
+        const departmentsByRoadmap = departments.slice().sort((a, b) => a.roadmapOrder - b.roadmapOrder);
+        const primaryRoadmapBottleneck = departmentsByRoadmap.find((d) => d.blockedRoadmapTasks.length > 0) || null;
 
         const allRequired = rolesList.filter((item) => item.required);
         const coveredRequired = allRequired.filter((item) => activeHolders(item).length > 0);
@@ -2336,6 +2875,10 @@
         return {
           activeMembers,
           departments,
+          departmentsByRoadmap,
+          roadmapDoneCount,
+          roadmapTotalCount,
+          primaryRoadmapBottleneck,
           allRequired,
           coveredRequired,
           emptyRequired,
@@ -2361,10 +2904,11 @@
         let toggledOff = state.members.length - state.activeMemberIds.size;
         let invites = state.pendingInvites.length;
         let joined = state.members.length - INITIAL_MEMBERS.length;
-        let applied = state.visitorApplications.length;
+        let applied = state.visitorApplications.length + state.taskApplications.length;
         let pitched = state.visitorPitches.length;
         let suggested = state.memberSuggestions.length;
         let leads = Object.keys(state.roleLeads).length;
+        let roadmapToggled = state.roadmapTasks.filter((t) => t.done !== t.initialDone).length;
         state.roles.forEach((role) => {
           if (role.required && !role.initialRequired) added++;
           if (!role.required && role.initialRequired) removed++;
@@ -2383,7 +2927,8 @@
           pitched,
           suggested,
           leads,
-          total: added + removed + offered + toggledOff + invites + joined + applied + pitched + suggested + leads,
+          roadmapToggled,
+          total: added + removed + offered + toggledOff + invites + joined + applied + pitched + suggested + leads + roadmapToggled,
         };
       }
 
@@ -2450,6 +2995,7 @@
           if (changes.applied) parts.push(`${changes.applied} applied`);
           if (changes.pitched) parts.push(`${changes.pitched} pitched`);
           if (changes.leads) parts.push(`${changes.leads} lead${changes.leads > 1 ? 's' : ''}`);
+          if (changes.roadmapToggled) parts.push(`${changes.roadmapToggled} roadmap step${changes.roadmapToggled > 1 ? 's' : ''}`);
           if (changes.toggledOff) parts.push(`${changes.toggledOff} muted`);
           deltaEl.textContent = parts.join(' · ');
           deltaEl.classList.remove('hidden');
@@ -2483,12 +3029,17 @@
 
         // Hero metrics
         document.getElementById('metric-health').textContent = `${report.healthPct.toFixed(1)}%`;
+        document.getElementById('metric-roadmap').textContent = `${report.roadmapDoneCount}/${report.roadmapTotalCount}`;
         document.getElementById('metric-people').textContent = `${report.activeMembers.length}`;
         document.getElementById('metric-roles').textContent = `${report.coveredRequired.length}/${report.allRequired.length}`;
 
         document.getElementById('btn-toggle-health').classList.toggle('open', state.heroPanel === 'health');
+        document.getElementById('btn-toggle-roadmap').classList.toggle('open', state.heroPanel === 'roadmap');
         document.getElementById('btn-toggle-people').classList.toggle('open', state.heroPanel === 'people');
         document.getElementById('btn-toggle-roles').classList.toggle('open', state.heroPanel === 'roles');
+
+        document.getElementById('sort-roadmap').classList.toggle('active', state.sortMode === 'roadmap');
+        document.getElementById('sort-coverage').classList.toggle('active', state.sortMode === 'coverage');
 
         renderHeroPanel(report);
         renderOwnerInbox(inboxItems);
@@ -2509,6 +3060,27 @@
           return;
         }
         const rows = inboxItems.map((item) => {
+          if (item.kind === 'taskApp') {
+            const task = taskById(item.taskId);
+            const dept = task ? deptById(task.deptId) : null;
+            const role = item.roleId ? roleById(item.roleId) : null;
+            if (!task || !dept) return '';
+            const modeDesc = item.mode === 'role_and_task' && role
+              ? `Wants to join as ${role.name} & tackle “${task.ownerTitle}”`
+              : `Offers task-only help on “${task.ownerTitle}”`;
+            return `
+              <div class="inbox-item" data-testid="inbox-task-app-${esc(task.id)}">
+                <div>
+                  <div class="inbox-item__title">🗺️ Roadmap step application: ${esc(VISITOR_PROFILE.name)} — ${esc(modeDesc)} <span style="color:${dept.color};font-size:11px;text-transform:uppercase">(${esc(dept.name)})</span></div>
+                  <p class="inbox-item__note">“${esc(item.note)}”</p>
+                </div>
+                <div class="inbox-item__actions">
+                  <button type="button" class="btn-sm-success" data-accept-task-app="${esc(task.id)}" data-testid="accept-task-app-${esc(task.id)}">${item.mode === 'role_and_task' && role ? `Accept as ${esc(role.name)}` : 'Accept task help'}</button>
+                  <button type="button" class="btn-sm-ghost" data-decline-task-app="${esc(task.id)}">Decline</button>
+                </div>
+              </div>
+            `;
+          }
           const role = roleById(item.roleId);
           const dept = role ? deptById(role.deptId) : null;
           if (!role || !dept) return '';
@@ -2601,6 +3173,42 @@
           return;
         }
 
+        if (state.heroPanel === 'roadmap') {
+          const isVisitor = state.viewerMode === 'visitor';
+          const stageCards = report.departmentsByRoadmap.map((dept) => {
+            const meta = ROADMAP_MILESTONE_META[dept.id];
+            const blockedCount = dept.blockedRoadmapTasks.length;
+            const statusLine = dept.roadmapDone === dept.roadmapTotal
+              ? `<span class="stage-tag-ready">✓ Stage complete</span>`
+              : blockedCount > 0
+              ? `<span class="stage-tag-blocked">⚠ ${blockedCount} step${blockedCount > 1 ? 's' : ''} waiting on open role${blockedCount > 1 ? 's' : ''}</span>`
+              : `<span class="stage-tag-ready">Team ready (${dept.pct}%)</span>`;
+            return `
+              <button type="button" class="stage-pill-btn" data-jump-dept-roadmap="${dept.id}" data-testid="hero-stage-${dept.id}">
+                <div class="stage-pill-btn__top">
+                  <span style="display:inline-flex;align-items:center;gap:6px;"><span class="dept-dot" style="background:${dept.color}"></span>${meta.stage}. ${esc(dept.name)}</span>
+                  <span>${dept.roadmapDone}/${dept.roadmapTotal}</span>
+                </div>
+                <div class="stage-pill-btn__sub">${esc(isVisitor ? meta.visitorTitle : meta.ownerTitle)}</div>
+                <div class="stage-pill-btn__sub">${statusLine}</div>
+              </button>
+            `;
+          }).join('');
+          slot.innerHTML = `
+            <div class="hero-panel" data-testid="panel-roadmap">
+              <div class="hero-panel__title">
+                <span>WECO ROADMAP · 8 DEPARTMENT STAGES (${Math.round((report.roadmapDoneCount / Math.max(1, report.roadmapTotalCount)) * 100)}% COMPLETE)</span>
+              </div>
+              <div class="setup-strip">
+                <span>✓ Project setup complete: Founder profile &amp; goals (7/7) · Project launch (6/6)</span>
+                <span style="opacity:.85">Click any stage below to jump straight to its Roadmap steps</span>
+              </div>
+              <div class="roadmap-stages-grid">${stageCards}</div>
+            </div>
+          `;
+          return;
+        }
+
         if (state.heroPanel === 'people') {
           const isVisitor = state.viewerMode === 'visitor';
           const visibleMembers = isVisitor
@@ -2664,11 +3272,113 @@
         }
       }
 
+      function renderDeptRoadmapHtml(dept, isOwner, isMember, isVisitor) {
+        const meta = ROADMAP_MILESTONE_META[dept.id];
+        const freeTasks = dept.roadmapTasks.filter((t) => !t.pro);
+        const proTasks = dept.roadmapTasks.filter((t) => t.pro);
+
+        const renderTaskRow = (task) => {
+          const linkedRole = roleForTask(task);
+          const holders = linkedRole ? linkedRole.holders.filter((id) => state.activeMemberIds.has(id)) : [];
+          const isRoleMissing = Boolean(!task.done && linkedRole && linkedRole.required && holders.length === 0);
+          const taskTitle = isVisitor ? task.visitorTitle : task.ownerTitle;
+          const taskApp = getTaskApp(task.id);
+
+          let roleBadgeHtml = '';
+          if (linkedRole) {
+            if (holders.length > 0) {
+              const initials = holders.map((id) => memberById(id).initials).join(', ');
+              roleBadgeHtml = `<button type="button" class="step-role-pill step-role-pill--covered" data-open-role="${esc(linkedRole.id)}">✓ ${esc(linkedRole.name)} (${esc(initials)})</button>`;
+            } else if (linkedRole.required) {
+              roleBadgeHtml = `<button type="button" class="step-role-pill step-role-pill--missing" data-open-role="${esc(linkedRole.id)}">⚠ Needs ${esc(linkedRole.name)}</button>`;
+            } else {
+              roleBadgeHtml = `<button type="button" class="step-role-pill" data-open-role="${esc(linkedRole.id)}">Optional: ${esc(linkedRole.name)}</button>`;
+            }
+          }
+
+          const contribHtml = task.contributors.length > 0
+            ? `<span class="badge badge--added">Helping: ${esc(task.contributors.map((id) => (memberById(id) ? memberById(id).name : VISITOR_PROFILE.name)).join(', '))}</span>`
+            : '';
+
+          let actionHtml = '';
+          if (!task.done) {
+            if (isOwner) {
+              if (taskApp && taskApp.status === 'pending') {
+                actionHtml += `<button type="button" class="badge--incoming-btn" data-accept-task-app="${esc(task.id)}">📩 1 helper applied</button>`;
+              }
+              if (isRoleMissing && linkedRole) {
+                actionHtml += `<button type="button" class="quick-add-btn" data-search-role="${esc(linkedRole.id)}" data-testid="roadmap-find-${esc(task.id)}">🔍 Find ${esc(linkedRole.name)}</button>`;
+              }
+            } else if (isMember) {
+              if (isRoleMissing && linkedRole) {
+                actionHtml += `<button type="button" class="member-action-btn" data-member-toggle-role="${esc(linkedRole.id)}" data-testid="roadmap-offer-${esc(task.id)}">+ Offer (${esc(linkedRole.name)})</button>`;
+              }
+            } else if (isVisitor && !task.coach) {
+              if (taskApp && taskApp.status === 'pending') {
+                actionHtml = `<button type="button" class="apply-pill apply-pill--done" data-open-task-apply="${esc(task.id)}" data-testid="roadmap-help-${esc(task.id)}">✓ Applied for step</button>`;
+              } else if (taskApp && taskApp.status === 'accepted') {
+                actionHtml = `<span class="badge badge--added">✓ Accepted</span>`;
+              } else {
+                actionHtml = `<button type="button" class="apply-pill" data-open-task-apply="${esc(task.id)}" data-testid="roadmap-help-${esc(task.id)}">Help with this step</button>`;
+              }
+            }
+          }
+
+          const rowClass = task.done
+            ? 'roadmap-step-row--done'
+            : isRoleMissing
+            ? 'roadmap-step-row--blocked'
+            : '';
+
+          return `
+            <div class="roadmap-step-row ${rowClass}" data-testid="roadmap-task-${esc(task.id)}">
+              <div class="roadmap-step-left">
+                <button
+                  type="button"
+                  class="step-check-btn ${task.done ? 'step-check-btn--done' : ''}"
+                  ${isOwner ? `data-toggle-roadmap-task="${esc(task.id)}"` : 'disabled'}
+                  data-testid="roadmap-check-${esc(task.id)}"
+                  aria-label="${task.done ? 'Completed' : 'Mark complete'}: ${esc(taskTitle)}"
+                >${task.done ? '✓' : ''}</button>
+                <div style="min-width:0;">
+                  <div class="roadmap-step-title">${esc(taskTitle)}</div>
+                  <div class="roadmap-step-meta">
+                    ${task.pro ? '<span class="step-pro-tag">Pro</span>' : ''}
+                    ${task.coach ? '<span class="badge badge--offered">WeCoach</span>' : ''}
+                    ${roleBadgeHtml}
+                    ${contribHtml}
+                  </div>
+                </div>
+              </div>
+              <div class="roadmap-step-right">${actionHtml}</div>
+            </div>
+          `;
+        };
+
+        return `
+          <div class="roadmap-milestone-intro" data-testid="roadmap-tab-content-${dept.id}">
+            <div>
+              <h4>Stage ${meta.stage}: ${esc(isVisitor ? meta.visitorTitle : meta.ownerTitle)}</h4>
+              <p>${esc(isVisitor ? meta.visitorDesc : meta.ownerDesc)}</p>
+            </div>
+            <span class="count-chip" data-testid="roadmap-dept-progress-${dept.id}">${dept.roadmapDone}/${dept.roadmapTotal} done</span>
+          </div>
+          <div class="roadmap-group-label">Core steps (${freeTasks.length})</div>
+          ${freeTasks.map(renderTaskRow).join('')}
+          ${proTasks.length > 0 ? `
+            <div class="roadmap-group-label">WeCo Pro steps (${proTasks.length})</div>
+            ${proTasks.map(renderTaskRow).join('')}
+          ` : ''}
+        `;
+      }
+
       function renderDepartments(report) {
         const body = document.getElementById('dist-body');
-        const head = document.getElementById('toggle-dist');
+        const headWrap = document.getElementById('dist-head-wrap');
+        const headBtn = document.getElementById('toggle-dist');
         body.classList.toggle('hidden', !state.openSections.dist);
-        head.classList.toggle('collapsed', !state.openSections.dist);
+        headWrap.classList.toggle('collapsed', !state.openSections.dist);
+        headBtn.classList.toggle('collapsed', !state.openSections.dist);
 
         const isVisitor = state.viewerMode === 'visitor';
         const isOwner = state.viewerMode === 'owner';
@@ -2676,17 +3386,42 @@
         const list = document.getElementById('dept-list');
         const visitorNoticeHtml = isVisitor ? `
           <div class="visitor-banner" data-testid="visitor-banner">
-            <strong>Public Visitor / Applicant view:</strong> internal diagnostics (what-if toggles, overloaded teammates, crowded roles) are hidden. Visitors see real team strength and can <strong>Apply</strong> directly to open roles or <strong>Pitch</strong> an additional role from the WeCo catalog — switch to <strong>Project Owner</strong> afterward to review &amp; accept them!
+            <strong>Public Visitor / Applicant view (Team + Roadmap unified):</strong> internal diagnostics are hidden. Switch between <strong>Team &amp; Roles</strong> and <strong>Roadmap Steps</strong> inside any department — you can <strong>Apply</strong> for an open role, <strong>Help with a specific Roadmap step</strong> (role + task combined!), or <strong>Pitch</strong> an additional role.
           </div>
         ` : '';
-        list.innerHTML = visitorNoticeHtml + report.departments.map((dept) => {
+
+        const orderedDepartments = state.sortMode === 'roadmap'
+          ? report.departmentsByRoadmap
+          : report.departments.slice().sort((a, b) => b.pct - a.pct || a.roadmapOrder - b.roadmapOrder);
+
+        list.innerHTML = visitorNoticeHtml + orderedDepartments.map((dept) => {
           const isOpen = state.openDeptId === dept.id;
+          const activeTab = state.deptTabById[dept.id] || 'team';
           const filledLeft = dept.pct >= 35;
           const filledRight = dept.pct >= 92;
           const catalogOpen = state.openCatalogDepts.has(dept.id);
 
           let innerHtml = '';
           if (isOpen) {
+            const blockedCount = dept.blockedRoadmapTasks.length;
+            const deptTabsHtml = `
+              <div class="dept-tabs">
+                <div class="dept-tabs__group" role="tablist">
+                  <button type="button" role="tab" class="dept-tab-btn ${activeTab === 'team' ? 'active' : ''}" data-dept-tab="${dept.id}:team" data-testid="tab-team-${dept.id}">
+                    Team &amp; Roles (${dept.coveredRequired.length}/${dept.requiredRoles.length})
+                  </button>
+                  <button type="button" role="tab" class="dept-tab-btn ${activeTab === 'roadmap' ? 'active' : ''}" data-dept-tab="${dept.id}:roadmap" data-testid="tab-roadmap-${dept.id}">
+                    Roadmap Steps (${dept.roadmapDone}/${dept.roadmapTotal})
+                    ${blockedCount > 0 ? `<span class="tab-warn-pill">⚠ ${blockedCount}</span>` : ''}
+                  </button>
+                </div>
+                <span style="font-size:11.5px;color:var(--muted);font-weight:600">Stage ${dept.roadmapOrder} of 8 · ${esc(isVisitor ? ROADMAP_MILESTONE_META[dept.id].visitorTitle : ROADMAP_MILESTONE_META[dept.id].ownerTitle)}</span>
+              </div>
+            `;
+
+            if (activeTab === 'roadmap') {
+              innerHtml = `<div class="dept-body">${deptTabsHtml}${renderDeptRoadmapHtml(dept, isOwner, isMember, isVisitor)}</div>`;
+            } else {
             const alertHtml = (!isVisitor && dept.missingHead) ? `
               <div class="dept-alert">
                 <span class="dept-alert__icon">!</span>
@@ -2703,6 +3438,7 @@
               const activeLead = leadId && holders.includes(leadId) ? memberById(leadId) : null;
               const pendingInvites = getPendingInvitesForRole(role.id);
               const visitorApp = getVisitorApp(role.id);
+              const openLinkedSteps = dept.roadmapTasks.filter((t) => !t.done && t.roleName === role.name);
 
               const rowClass = holders.length === 0
                 ? 'role-row--empty'
@@ -2750,6 +3486,9 @@
               }
 
               const detailsBtnHtml = `<button type="button" class="details-btn" data-open-role="${esc(role.id)}" data-testid="details-btn-${esc(role.id)}">Details ›</button>`;
+              const roadmapLinkHtml = openLinkedSteps.length > 0
+                ? `<button type="button" class="role-roadmap-link" data-jump-dept-roadmap="${dept.id}" data-testid="role-roadmap-link-${esc(role.id)}">↳ ${holders.length === 0 ? 'Unlocks' : 'Owns'} ${openLinkedSteps.length} open Roadmap step${openLinkedSteps.length > 1 ? 's' : ''}</button>`
+                : '';
 
               return `
                 <div class="role-row ${rowClass}" data-testid="role-row-${esc(role.id)}">
@@ -2768,6 +3507,7 @@
                       ${detailsBtnHtml}
                     </div>
                   </div>
+                  ${roadmapLinkHtml}
                   ${tipOpen ? `<div class="role-tip" data-testid="tip-body-${esc(role.id)}">${esc(roleGuidanceText(role, dept, holders))}</div>` : ''}
                 </div>
               `;
@@ -2879,7 +3619,8 @@
               </div>
             ` : '';
 
-            innerHtml = `<div class="dept-body">${alertHtml}${requiredHtml}${bonusHtml}${catalogHtml}</div>`;
+            innerHtml = `<div class="dept-body">${deptTabsHtml}${alertHtml}${requiredHtml}${bonusHtml}${catalogHtml}</div>`;
+            }
           }
 
           return `
@@ -2893,11 +3634,12 @@
               >
                 <span class="dept-bar__fill" style="width:${dept.pct}%;"></span>
                 <span class="dept-bar__left">
-                  <span>${esc(dept.name.toUpperCase())}</span>
+                  <span>${state.sortMode === 'roadmap' ? `${dept.roadmapOrder}. ` : ''}${esc(dept.name.toUpperCase())}</span>
                   ${!isVisitor && dept.missingHead ? `<span class="dept-warn-dot" title="No leader of this department">!</span><span class="dept-warn-text">No leader</span>` : ''}
                   ${isVisitor && dept.requiredRoles.length > dept.coveredRequired.length ? `<span class="dept-warn-text" style="color:var(--navy)">${dept.requiredRoles.length - dept.coveredRequired.length} open</span>` : ''}
                 </span>
                 <span class="dept-bar__right">
+                  <span class="dept-roadmap-pill" data-testid="dept-roadmap-pill-${dept.id}">Roadmap ${dept.roadmapDone}/${dept.roadmapTotal}</span>
                   <span data-testid="dept-pct-${dept.id}">${dept.pct}%</span>
                   <span>${isOpen ? '⌃' : '⌄'}</span>
                 </span>
@@ -3164,6 +3906,24 @@
         const cards = [];
 
         if (isOwner) {
+          if (report.primaryRoadmapBottleneck) {
+            const bn = report.primaryRoadmapBottleneck;
+            const firstBlockedTask = bn.blockedRoadmapTasks[0];
+            const firstRole = roleForTask(firstBlockedTask);
+            const missingRoleNames = Array.from(new Set(bn.blockedRoadmapTasks.map((t) => t.roleName)));
+            cards.push({
+              priority: true,
+              title: `Roadmap priority · Stage ${bn.roadmapOrder}: ${bn.name} (${bn.roadmapDone}/${bn.roadmapTotal} steps)`,
+              desc: `${bn.blockedRoadmapTasks.length} upcoming ${bn.name} step${bn.blockedRoadmapTasks.length > 1 ? 's are' : ' is'} waiting on ${joinNatural(missingRoleNames)} (e.g. “${firstBlockedTask.ownerTitle}”). Fill this first before worrying about later stages.`,
+              cta: firstRole ? `Find ${firstRole.name}` : `View ${bn.name} steps`,
+              actionAttr: firstRole
+                ? `data-search-role="${esc(firstRole.id)}" data-testid="cta-roadmap-priority"`
+                : `data-jump-dept-roadmap="${bn.id}" data-testid="cta-roadmap-priority"`,
+              secondaryCta: `View ${bn.name} steps`,
+              secondaryAttr: `data-jump-dept-roadmap="${bn.id}" data-testid="cta-roadmap-priority-steps"`,
+            });
+          }
+
           if (report.missingHeadDepts.length > 0) {
             const deptNames = joinNatural(report.missingHeadDepts.map((d) => d.name));
             const roleNames = joinNatural(report.missingHeadDepts.map((d) => d.headRole));
@@ -3258,12 +4018,15 @@
         }
 
         document.getElementById('steps-list').innerHTML = cards.map((card) => `
-          <div class="step-card">
+          <div class="step-card ${card.priority ? 'step-card--priority' : ''}">
             <div>
               <h3>${esc(card.title)}</h3>
               <p>${esc(card.desc)}</p>
             </div>
-            ${card.cta ? `<button type="button" class="step-cta" ${card.actionAttr}>${esc(card.cta)}</button>` : ''}
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0;">
+              ${card.secondaryCta ? `<button type="button" class="btn-sm-ghost" ${card.secondaryAttr}>${esc(card.secondaryCta)}</button>` : ''}
+              ${card.cta ? `<button type="button" class="step-cta" ${card.actionAttr}>${esc(card.cta)}</button>` : ''}
+            </div>
           </div>
         `).join('');
       }
@@ -3638,6 +4401,68 @@
           return;
         }
 
+        if (state.modal.type === 'taskApply') {
+          const task = taskById(state.modal.taskId);
+          if (!task) { root.innerHTML = ''; return; }
+          const dept = deptById(task.deptId);
+          const linkedRole = roleForTask(task);
+          const holders = linkedRole ? linkedRole.holders.filter((id) => state.activeMemberIds.has(id)) : [];
+          const isRoleOpen = Boolean(linkedRole && holders.length === 0);
+          const selectedMode = state.modal.applyMode || (isRoleOpen ? 'role_and_task' : 'task_only');
+          const existing = getTaskApp(task.id);
+          const defaultNote = selectedMode === 'role_and_task' && linkedRole
+            ? `Hi Simon! I'd love to join Continental League Mafia as ${linkedRole.name} and start by helping complete "${task.visitorTitle}" in ${dept.name}.`
+            : `Hi Simon! I can help the team complete the "${task.visitorTitle}" step in ${dept.name} (task-focused contribution).`;
+
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="task-apply-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div class="modal__eyebrow" style="color:${dept.color}">
+                  <span class="dept-dot" style="background:${dept.color}"></span>
+                  Unified Apply · Stage ${dept.roadmapOrder}: ${esc(dept.name)}
+                </div>
+                <h2>${esc(task.visitorTitle)}</h2>
+                <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;">
+                  Combines role-level and task-level applying in one clean flow (#422 + #424): choose whether you want to take the open role or help specifically on this Roadmap step.
+                </p>
+                <div class="modal__section">
+                  <h4>How would you like to contribute?</h4>
+                  <div class="apply-mode-list">
+                    ${linkedRole ? `
+                      <label class="apply-mode-option ${selectedMode === 'role_and_task' ? 'apply-mode-option--active' : ''}">
+                        <input type="radio" name="task-apply-mode" value="role_and_task" ${selectedMode === 'role_and_task' ? 'checked' : ''} data-testid="radio-role-and-task" />
+                        <div>
+                          <strong>Join as ${esc(linkedRole.name)} &amp; tackle this step ${isRoleOpen ? '(Recommended — open role)' : '(Back up existing team)'}</strong>
+                          <span>Sends one unified application with both roleId (${esc(linkedRole.name)}) and roadmapTaskId.</span>
+                        </div>
+                      </label>
+                    ` : ''}
+                    <label class="apply-mode-option ${selectedMode === 'task_only' ? 'apply-mode-option--active' : ''}">
+                      <input type="radio" name="task-apply-mode" value="task_only" ${selectedMode === 'task_only' ? 'checked' : ''} data-testid="radio-task-only" />
+                      <div>
+                        <strong>Help with this step only (task contribution)</strong>
+                        <span>Offer focused help on “${esc(task.visitorTitle)}” without committing to a full team role yet.</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <div class="modal__section">
+                  <h4>Intro message to founder (prefilled)</h4>
+                  <textarea class="pitch-textarea" id="task-apply-note-input">${esc(existing && existing.note ? existing.note : defaultNote)}</textarea>
+                </div>
+                <div class="modal__actions">
+                  <button type="button" class="btn-primary" data-confirm-task-apply="${esc(task.id)}" data-testid="confirm-task-apply-btn">
+                    ${selectedMode === 'role_and_task' && linkedRole ? `Apply as ${esc(linkedRole.name)} for this step` : 'Send task help offer'}
+                  </button>
+                  <button type="button" class="btn-secondary" data-close-modal="1">Cancel</button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
         if (state.modal.type === 'suggest') {
           const role = roleById(state.modal.roleId);
           if (!role) { root.innerHTML = ''; return; }
@@ -3854,6 +4679,11 @@
           render();
           return;
         }
+        if (target.id === 'btn-toggle-roadmap') {
+          state.heroPanel = state.heroPanel === 'roadmap' ? null : 'roadmap';
+          render();
+          return;
+        }
         if (target.id === 'btn-toggle-people') {
           state.heroPanel = state.heroPanel === 'people' ? null : 'people';
           render();
@@ -3978,6 +4808,118 @@
               showToast(`${cand.name} accepted and joined as ${role.name}!`);
             }
           }
+          return;
+        }
+
+        const sortModeVal = target.getAttribute('data-sort-mode');
+        if (sortModeVal) {
+          state.sortMode = sortModeVal;
+          render();
+          return;
+        }
+
+        const deptTabAttr = target.getAttribute('data-dept-tab');
+        if (deptTabAttr) {
+          const [dId, tab] = deptTabAttr.split(':');
+          state.deptTabById[dId] = tab;
+          render();
+          return;
+        }
+
+        const jumpRoadmapDeptId = target.getAttribute('data-jump-dept-roadmap');
+        if (jumpRoadmapDeptId) {
+          state.openDeptId = jumpRoadmapDeptId;
+          state.deptTabById[jumpRoadmapDeptId] = 'roadmap';
+          state.heroPanel = null;
+          state.openSections.dist = true;
+          render();
+          const el = document.querySelector(`[data-testid="dept-${jumpRoadmapDeptId}"]`);
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const toggleTaskId = target.getAttribute('data-toggle-roadmap-task');
+        if (toggleTaskId && state.viewerMode === 'owner') {
+          const task = taskById(toggleTaskId);
+          if (task) {
+            task.done = !task.done;
+            render();
+            showToast(task.done ? `Completed: "${task.ownerTitle}"` : `Reopened: "${task.ownerTitle}"`);
+          }
+          return;
+        }
+
+        const openTaskApplyId = target.getAttribute('data-open-task-apply');
+        if (openTaskApplyId) {
+          const task = taskById(openTaskApplyId);
+          const linkedRole = task ? roleForTask(task) : null;
+          const isRoleOpen = Boolean(linkedRole && linkedRole.holders.filter((id) => state.activeMemberIds.has(id)).length === 0);
+          state.modal = {
+            type: 'taskApply',
+            taskId: openTaskApplyId,
+            applyMode: isRoleOpen ? 'role_and_task' : 'task_only',
+          };
+          render();
+          return;
+        }
+
+        const confirmTaskApplyId = target.getAttribute('data-confirm-task-apply');
+        if (confirmTaskApplyId) {
+          const task = taskById(confirmTaskApplyId);
+          if (task) {
+            const linkedRole = roleForTask(task);
+            const checkedRadio = document.querySelector('input[name="task-apply-mode"]:checked');
+            const mode = checkedRadio ? checkedRadio.value : (state.modal && state.modal.applyMode) || 'task_only';
+            const noteInput = document.getElementById('task-apply-note-input');
+            const note = noteInput ? noteInput.value.trim() : '';
+            state.taskApplications = state.taskApplications.filter((a) => a.taskId !== confirmTaskApplyId);
+            state.taskApplications.push({
+              taskId: confirmTaskApplyId,
+              roleId: linkedRole ? linkedRole.id : null,
+              mode,
+              note: note || `Offering help on "${task.visitorTitle}".`,
+              status: 'pending',
+            });
+            state.modal = null;
+            render();
+            showToast(`Sent application for "${task.visitorTitle}" — switch to Owner to review!`);
+          }
+          return;
+        }
+
+        const acceptTaskAppId = target.getAttribute('data-accept-task-app');
+        if (acceptTaskAppId) {
+          const tapp = getTaskApp(acceptTaskAppId);
+          const task = taskById(acceptTaskAppId);
+          if (tapp && task) {
+            tapp.status = 'accepted';
+            if (!task.contributors.includes(VISITOR_PROFILE.id)) task.contributors.push(VISITOR_PROFILE.id);
+            if (tapp.mode === 'role_and_task' && tapp.roleId) {
+              const role = roleById(tapp.roleId);
+              if (role) {
+                role.required = true;
+                ensureMemberInTeam(VISITOR_PROFILE);
+                if (!role.holders.includes(VISITOR_PROFILE.id)) role.holders.push(VISITOR_PROFILE.id);
+              }
+              showToast(`${VISITOR_PROFILE.name} accepted for role & "${task.ownerTitle}"!`);
+            } else {
+              showToast(`${VISITOR_PROFILE.name} accepted to help with "${task.ownerTitle}"!`);
+            }
+            state.openDeptId = task.deptId;
+            state.deptTabById[task.deptId] = 'roadmap';
+            state.modal = null;
+            render();
+          }
+          return;
+        }
+
+        const declineTaskAppId = target.getAttribute('data-decline-task-app');
+        if (declineTaskAppId) {
+          const tapp = getTaskApp(declineTaskAppId);
+          if (tapp) tapp.status = 'declined';
+          state.modal = null;
+          render();
+          showToast('Roadmap step application declined');
           return;
         }
 
@@ -4286,6 +5228,11 @@
           if (!state.searchContext.roleIds.includes(event.target.value)) {
             state.searchContext.roleIds.push(event.target.value);
           }
+          render();
+          return;
+        }
+        if (event.target.name === 'task-apply-mode' && state.modal && state.modal.type === 'taskApply') {
+          state.modal.applyMode = event.target.value;
           render();
         }
       });
