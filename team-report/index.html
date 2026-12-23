@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WeCo Team Report — Interactive Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #231F5C;
+      --navy-deep: #1B1D63;
+      --indigo: #2F48C4;
+      --gold: #FECC08;
+      --gold-dark: #D9A400;
+      --bg: #F5F6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F7FC;
+      --bonus-bg: #FFFBEB;
+      --bonus-border: #F5E6B3;
+      --catalog-bg: #F8F9FD;
+      --border: #E5E7F0;
+      --text: #1F2247;
+      --muted: #6C7094;
+      --danger: #D92D20;
+      --success: #15803D;
+      --success-bg: #ECFDF3;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 6px 24px rgba(27, 29, 99, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 2px;
+    }
+
+    /* Demo mode strip */
+    .demo-strip {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #14163D;
+      color: #E6E9FF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 16px;
+    }
+    .demo-strip__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .demo-strip__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .demo-pill {
+      background: rgba(254, 204, 8, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(254, 204, 8, 0.4);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-switch button {
+      border: 0;
+      background: transparent;
+      color: #D5DBFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mode-switch button.active {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+    .demo-strip__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-delta {
+      font-size: 11px;
+      font-weight: 700;
+      color: #86EFAC;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+    .demo-reset {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .demo-reset:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Hero banner */
+    .hero {
+      background: linear-gradient(135deg, #2D47C2 0%, #243096 52%, #1C2068 100%);
+      color: #FFFFFF;
+      padding: 22px 16px 32px;
+    }
+    .hero__inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .weco-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-ghost {
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-white {
+      border: 0;
+      background: #fff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .btn-white:hover { background: #F1F3FF; }
+
+    .hero__center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .project-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      margin-bottom: 14px;
+    }
+    .project-emblem__ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #D91E2A;
+      color: #D91E2A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .metrics {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 18px;
+      gap: 6px;
+      width: 100%;
+      max-width: 520px;
+    }
+    .metric {
+      flex: 1;
+      text-align: center;
+      padding: 6px 12px;
+      position: relative;
+    }
+    .metric + .metric::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .metric-btn {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .metric-btn:hover, .metric-btn.open {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .metric__val {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+    }
+    .metric__val--gold { color: var(--gold); }
+    .metric__label {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .health-info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: transparent;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 0;
+    }
+
+    /* Hero collapsible panels (Team Health formula, What-if team, Roles summary) */
+    .hero-panel {
+      margin-top: 18px;
+      background: rgba(15, 19, 64, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: left;
+      backdrop-filter: blur(8px);
+    }
+    .hero-panel__title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hero-panel__note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      margin: 12px 0 0;
+      line-height: 1.45;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .formula-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .formula-card__w {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .formula-card__v {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 3px 0 2px;
+    }
+    .formula-card__d {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.35;
+    }
+
+    .whatif-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .whatif-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 9px 12px;
+      transition: opacity 0.15s;
+    }
+    .whatif-row.off { opacity: 0.5; }
+    .whatif-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .whatif-name {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .whatif-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.15s;
+    }
+    .switch input:checked + .switch-track { background: #34D399; }
+    .switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+    .roles-summary-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .roles-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .roles-summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .roles-summary-item:hover { background: rgba(255, 255, 255, 0.16); }
+    .roles-summary-dept {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.72;
+      margin-left: 6px;
+    }
+
+    /* Main container */
+    .main {
+      max-width: 960px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      border: 1px solid rgba(35, 31, 92, 0.06);
+    }
+
+    .section-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      background: transparent;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 800;
+      text-align: left;
+    }
+    .section-head .chev {
+      transition: transform 0.2s;
+      color: var(--navy);
+    }
+    .section-head.collapsed {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .section-head.collapsed .chev { transform: rotate(180deg); }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 14px 0 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .legend-swatch {
+      width: 18px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Department accordions */
+    .dept-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dept {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .dept-bar {
+      position: relative;
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--dept-tint);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-align: left;
+      overflow: hidden;
+    }
+    .dept-bar__fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--dept-color);
+      transition: width 0.25s ease;
+      z-index: 0;
+    }
+    .dept-bar__left, .dept-bar__right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dept-bar.filled-left .dept-bar__left { color: var(--dept-ink); }
+    .dept-bar.filled-right .dept-bar__right { color: var(--dept-ink); }
+
+    .dept-warn-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      color: #D92D20;
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+    .dept-warn-text {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #B42318;
+      letter-spacing: 0;
+    }
+
+    .dept-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dept-alert {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FEF3F2;
+      border: 1px solid #FECDCA;
+      color: #912018;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .dept-alert__icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #D92D20;
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Role rows */
+    .role-row {
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid transparent;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .role-row--covered {
+      background: #F4F5FB;
+      border-color: #E7E9F5;
+    }
+    .role-row--crowded {
+      background: #EBE8FA;
+      border-color: #D7D1F5;
+    }
+    .role-row--empty {
+      background: #F4F4F9;
+      border-color: #E8E8F2;
+    }
+    .role-row--bonus {
+      background: var(--bonus-bg);
+      border-color: var(--bonus-border);
+    }
+    .role-row--catalog {
+      background: var(--catalog-bg);
+      border-color: #EAECF4;
+    }
+    .role-row__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .role-row__left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .role-name-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .role-name-btn:hover { text-decoration: underline; }
+    .role-row--catalog .role-name-btn {
+      font-weight: 600;
+      color: #2E3266;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .badge--head {
+      background: var(--navy);
+      color: #fff;
+    }
+    .badge--added {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .badge--offered {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .role-row__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #D3D6E6;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+    .icon-btn--search {
+      border-style: dashed;
+      border-color: #9FA5C6;
+      color: var(--navy);
+    }
+
+    .avatar-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(35, 31, 92, 0.18);
+    }
+    .avatar-btn:hover { transform: translateY(-1px); }
+
+    .quick-add-btn {
+      border: 1.5px solid var(--indigo);
+      background: #fff;
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .quick-add-btn:hover {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .quick-add-btn--soft {
+      border-color: #C7CEE8;
+      color: var(--navy);
+    }
+    .quick-add-btn--soft:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .role-tip {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #3D4168;
+      background: #fff;
+      border-left: 3px solid var(--indigo);
+      padding: 8px 11px;
+      border-radius: 6px;
+    }
+
+    /* Subsections inside department (Bonus + More roles) */
+    .sub-divider {
+      border-top: 1px dashed #D8DCEB;
+      margin: 10px 0 4px;
+      padding-top: 10px;
+    }
+    .sub-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sub-label__hint {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #8489AA;
+    }
+
+    .catalog-toggle {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .catalog-toggle:hover { color: var(--navy); }
+    .count-chip {
+      background: #E8EBF7;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .catalog-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Roles by person */
+    .person-rows {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .person-row {
+      width: 100%;
+      border: 1px solid transparent;
+      background: #F8F9FD;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 200px 1fr 38px;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+    .person-row:hover { border-color: #CBD1EA; background: #F2F4FC; }
+    .person-row.off { opacity: 0.4; }
+    .person-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .person-id__name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stack-bar {
+      display: flex;
+      align-items: center;
+      height: 26px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ECEEF7;
+    }
+    .stack-seg {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 22px;
+    }
+    .person-total {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .dept-legend {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .dept-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dept-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Next steps */
+    .steps-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-card {
+      border: 1px solid var(--border);
+      background: #FAFBFD;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .step-card h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .step-cta {
+      border: 1.5px solid var(--indigo);
+      background: #fff;
+      color: var(--indigo);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .step-cta:hover { background: var(--indigo); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 20, 56, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(15, 18, 56, 0.3);
+      padding: 22px 24px;
+      position: relative;
+    }
+    .modal__close {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: #F1F3FA;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal__close:hover { background: #E3E7F5; }
+    .modal__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .modal h2 {
+      margin: 0 36px 10px 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .modal__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .modal__status--required { background: #EEF2FF; color: #3730A3; }
+    .modal__status--bonus { background: #FEF3C7; color: #92400E; }
+    .modal__status--catalog { background: #F3F4F6; color: #4B5563; }
+
+    .modal__section {
+      margin-top: 14px;
+    }
+    .modal__section h4 {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+    .modal__section p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #2B2F55;
+    }
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-chip {
+      background: #F1F3FA;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .offered-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .offered-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: #F8F9FD;
+      border-radius: 999px;
+      padding: 4px 12px 4px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .impact-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .impact-box--positive {
+      background: var(--success-bg);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+    .impact-box--neutral {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+    }
+
+    .modal__actions {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 10px;
+    }
+    .btn-primary:hover { background: #312C7A; }
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid #CBD1EA;
+      background: #fff;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .btn-secondary:hover { border-color: var(--indigo); color: var(--indigo); }
+    .btn-danger-outline {
+      width: 100%;
+      border: 1.5px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+
+    /* Search preview inside modal */
+    .search-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #F4F6FD;
+      border-radius: 10px;
+      border: 1px solid #DDE3F6;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .candidate-card {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .candidate-card__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .candidate-card__name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .candidate-card__sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .match-tag {
+      background: #ECFDF3;
+      color: #15803D;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(20, 22, 61, 0.32);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 24px; }
+      .metric__val { font-size: 26px; }
+      .formula-grid { grid-template-columns: 1fr; }
+      .roles-summary-cols { grid-template-columns: 1fr; }
+      .person-row {
+        grid-template-columns: 1fr 34px;
+        gap: 8px;
+      }
+      .stack-bar { grid-column: 1 / -1; order: 3; }
+      .step-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .dept-warn-text { display: none; }
+      .card { padding: 16px; }
+      .sub-label { flex-direction: column; align-items: flex-start; gap: 2px; }
+    }
+
+    @media print {
+      .demo-strip, .hero__actions, .icon-btn, .quick-add-btn, .step-cta, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" data-testid="demo-strip">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__left">
+        <span class="demo-pill">Interactive Proposal</span>
+        <span>Preview as:</span>
+        <div class="mode-switch" role="group" aria-label="Viewer mode">
+          <button type="button" id="mode-owner" class="active" data-testid="mode-owner">Project Owner</button>
+          <button type="button" id="mode-member" data-testid="mode-member">Team Member (KH)</button>
+        </div>
+      </div>
+      <div class="demo-strip__right">
+        <span id="demo-delta" class="demo-delta hidden"></span>
+        <button type="button" id="demo-reset" class="demo-reset hidden" data-testid="demo-reset">Reset demo</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <div class="hero__top">
+        <div class="weco-logo" aria-label="WeCo">
+          <svg width="32" height="20" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wecoGrad" x1="0" y1="0" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FECC08" />
+                <stop offset="35%" stop-color="#FD6A32" />
+                <stop offset="68%" stop-color="#C805CA" />
+                <stop offset="100%" stop-color="#068EF3" />
+              </linearGradient>
+            </defs>
+            <path d="M18 6C10.8 6 5 11.4 5 18s5.8 12 13 12c7.5 0 11.5-6.5 14-12 2.5-5.5 6.5-12 14-12 7.2 0 13 5.4 13 12s-5.8 12-13 12c-7.5 0-11.5-6.5-14-12-2.5-5.5-6.5-12-14-12Z" stroke="url(#wecoGrad)" stroke-width="6.5" stroke-linecap="round" />
+          </svg>
+          <span>WeCo</span>
+        </div>
+        <div class="hero__actions">
+          <button type="button" class="btn-ghost" id="btn-print" data-testid="btn-print">Print / Save PDF</button>
+          <button type="button" class="btn-white" id="btn-share" data-testid="btn-share">Share report</button>
+        </div>
+      </div>
+
+      <div class="hero__center">
+        <div class="project-emblem" aria-hidden="true">
+          <div class="project-emblem__ring">CLM</div>
+        </div>
+        <h1>Continental League Mafia</h1>
+
+        <div class="metrics">
+          <div class="metric">
+            <button type="button" class="metric-btn" id="btn-toggle-health" data-testid="btn-toggle-health">
+              <div class="metric__val metric__val--gold" id="metric-health" data-testid="metric-health">55.3%</div>
+              <div class="metric__label">
+                TEAM HEALTH
+                <span class="health-info-btn" aria-hidden="true">?</span>
+              </div>
+            </button>
+          </div>
+          <div class="metric">
+            <button type="button" class="metric-btn" id="btn-toggle-people" data-testid="btn-toggle-people">
+              <div class="metric__val" id="metric-people" data-testid="metric-people">6</div>
+              <div class="metric__label">PEOPLE ▾</div>
+            </button>
+          </div>
+          <div class="metric">
+            <button type="button" class="metric-btn" id="btn-toggle-roles" data-testid="btn-toggle-roles">
+              <div class="metric__val" id="metric-roles" data-testid="metric-roles">21/35</div>
+              <div class="metric__label">ROLES ▾</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="hero-panel-slot"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card">
+      <button type="button" class="section-head" id="toggle-dist">
+        <span>Team distribution</span>
+        <span class="chev">⌃</span>
+      </button>
+      <div id="dist-body">
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch" style="background: linear-gradient(90deg, #E2DFF8, #7D25CF);"></span>More than one person (darker = more)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: #E7E8F2;"></span>Nobody yet</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: #FFFBEB; border: 1px solid #F5E6B3;"></span>Bonus strength on your team</span>
+        </div>
+        <div class="dept-list" id="dept-list"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button type="button" class="section-head" id="toggle-people-sec">
+        <span>Roles by person</span>
+        <span class="chev">⌃</span>
+      </button>
+      <div id="people-sec-body">
+        <div class="person-rows" id="person-rows"></div>
+        <div class="dept-legend" id="dept-legend"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button type="button" class="section-head" id="toggle-steps-sec">
+        <span>Next steps</span>
+        <span class="chev">⌃</span>
+      </button>
+      <div id="steps-sec-body">
+        <div class="steps-list" id="steps-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    (function () {
+      const DEPARTMENTS = [
+        { id: 'strategy', name: 'Strategy', color: '#FD9903', ink: '#231F5C', tint: '#FFF4E0', headRole: 'Chief Strategy Officer' },
+        { id: 'ideation', name: 'Ideation', color: '#C42222', ink: '#FFFFFF', tint: '#FCEAEA', headRole: 'Chief Innovation Officer' },
+        { id: 'operations', name: 'Operations', color: '#068EF3', ink: '#FFFFFF', tint: '#E6F4FE', headRole: 'Chief Operating Officer' },
+        { id: 'hr', name: 'HR', color: '#C805CA', ink: '#FFFFFF', tint: '#FAE6FA', headRole: 'Chief HR Officer' },
+        { id: 'legal', name: 'Legal', color: '#7D25CF', ink: '#FFFFFF', tint: '#F2E9FB', headRole: 'Chief Legal Officer' },
+        { id: 'finance', name: 'Finance', color: '#43B74E', ink: '#231F5C', tint: '#EAF8EC', headRole: 'Chief Finance Officer' },
+        { id: 'marketing', name: 'Marketing', color: '#FECC08', ink: '#231F5C', tint: '#FFF9DF', headRole: 'Chief Marketing Officer' },
+        { id: 'technology', name: 'Technology', color: '#023EBE', ink: '#FFFFFF', tint: '#E7EEFB', headRole: 'Chief Technology Officer' },
+      ];
+
+      const MEMBERS = [
+        { id: 'ss', initials: 'SS', name: 'Simon Swerdlow', color: '#231F5C' },
+        { id: 'ep', initials: 'EP', name: 'Edward Petrovski', color: '#3949AB' },
+        { id: 'mf', initials: 'MF', name: 'Maxym Fedorov', color: '#5E35B1' },
+        { id: 'kh', initials: 'KH', name: 'Kateryna Harb', color: '#00838F' },
+        { id: 'ag', initials: 'АГ', name: 'Антон Гладеев', color: '#AD1457' },
+        { id: 'yl', initials: 'YL', name: 'Yulia Leonova', color: '#2E7D32' },
+      ];
+
+      const CURRENT_MEMBER_ID = 'kh';
+
+      // Complete role catalog aligned with WeCo's onboardingV2RoleDescriptions + artifact RUDEzdVHuUbCx8KdVT5ShB.
+      // Every role has real description + skills (even empty catalog roles!).
+      const INITIAL_ROLES = [
+        // Strategy
+        r('strategy', 'Chief Strategy Officer', true, ['yl', 'mf', 'ep', 'ss'], 'Carries the decision nobody else can make. Aligns long-term vision, priorities, and department leaders around clear measurable goals.', ['strategic planning', 'decision-making', 'leadership', 'prioritization', 'business modeling']),
+        r('strategy', 'Project Founder', true, ['ep'], 'Anchors the original vision, mission, and core purpose of the project while rallying early believers.', ['vision', 'storytelling', 'resilience', 'stakeholder alignment', 'leadership']),
+        r('strategy', 'Growth Strategist', true, ['yl', 'ag', 'ep'], 'Picks which growth bet gets the effort. Designs repeatable acquisition, retention, and expansion levers.', ['growth modeling', 'experimentation', 'analytics', 'go-to-market', 'partnerships']),
+        r('strategy', 'Executive Producer', false, ['yl'], 'Owns the budget, the schedule, and the final call across complex creative or multi-stream launches.', ['production planning', 'budgeting', 'scheduling', 'risk management', 'cross-team coordination']),
+        r('strategy', 'Management Analyst', false, ['ss'], 'Redesigns how work moves between people to remove bottlenecks and clarify ownership.', ['organizational design', 'process mapping', 'facilitation', 'operational analysis']),
+        r('strategy', 'Strategy Analyst', false, ['yl', 'ag', 'ss'], 'Builds the evidence and financial/market case that major strategic decisions rest on.', ['research', 'data synthesis', 'competitive analysis', 'structured thinking']),
+        r('strategy', 'Market Research Analyst', false, [], 'Studies target segments, pricing benchmarks, and demand signals so the team bets on real market pull.', ['market sizing', 'customer interviews', 'survey design', 'trend analysis']),
+
+        // Ideation
+        r('ideation', 'Chief Innovation Officer', true, ['ep', 'ss'], 'Notices whose idea it was, backs the boldest bets, and keeps experimentation alive across the team.', ['innovation leadership', 'concept evaluation', 'rapid prototyping', 'facilitation']),
+        r('ideation', 'Project Visionary', true, ['ep'], 'Paints a compelling picture of what the project can become three to five years ahead.', ['systems thinking', 'visioning', 'storytelling', 'inspiration']),
+        r('ideation', 'Futurist', true, ['ep', 'ss'], 'Sees the shift everyone else calls impossible and spots emerging trends early.', ['horizon scanning', 'trend forecasting', 'scenario planning', 'creative synthesis']),
+        r('ideation', 'Idea Incubation Manager', true, ['ep', 'ss'], 'Turns a rough maybe into a testable prototype with clear success criteria.', ['hypothesis design', 'experiment tracking', 'facilitation', 'user validation']),
+        r('ideation', 'Innovator', true, ['ag', 'ep', 'ss'], 'Builds the version nobody has tried yet and challenges default assumptions.', ['creative problem-solving', 'divergent thinking', 'rapid iteration', 'prototyping']),
+
+        // Operations
+        r('operations', 'Chief Operating Officer', true, ['kh', 'mf', 'ss'], 'Makes sure the strategy actually ships on time, on budget, and at consistent quality.', ['operations management', 'execution discipline', 'resource planning', 'leadership']),
+        r('operations', 'Timeline Enforcer', true, ['mf', 'ss'], 'Keeps everyone on track, flags slippage early, and protects critical milestones.', ['project tracking', 'accountability', 'scheduling', 'communication']),
+        r('operations', 'Workflow Optimizer', true, ['mf', 'ss'], 'Removes the step nobody needed to do and turns recurring tasks into clean playbooks.', ['process optimization', 'automation', 'documentation', 'systems thinking']),
+        r('operations', 'Creator', false, ['mf'], 'Has the craft and hands-on skill the core offering is built on.', ['craftsmanship', 'production', 'attention to detail', 'iteration']),
+        r('operations', 'Food Mixologist', false, ['ss'], 'Designs signature culinary or hospitality experiences and standardizes recipes for consistency.', ['recipe development', 'sourcing', 'quality control', 'presentation']),
+        r('operations', 'Quality Assurance Lead', false, ['mf'], 'Builds quality in instead of checking for it at the last minute.', ['test planning', 'standards', 'root-cause analysis', 'release readiness']),
+        r('operations', 'Host', false, [], 'Holds the room, welcomes participants, and keeps live events or sessions flowing smoothly.', ['public speaking', 'facilitation', 'hospitality', 'audience engagement']),
+        r('operations', 'Prototype Developer', false, [], 'Builds rough, fast, real-enough versions to test assumptions with actual users.', ['rapid prototyping', 'MVP scoping', 'usability testing', 'iteration']),
+        r('operations', 'Quality Assurance Expert', false, [], 'Catches edge cases and defects before customers ever see them.', ['manual testing', 'bug reporting', 'edge-case analysis', 'regression checks']),
+        r('operations', 'Supply Chain Optimizer', false, [], 'Coordinates vendors, inventory, and fulfillment so deliverables arrive before anyone notices a delay.', ['vendor management', 'logistics', 'inventory planning', 'cost control']),
+
+        // HR
+        r('hr', 'Talent Acquisition Specialist', true, ['ss'], 'Finds the person who does not know about the project yet and guides them through joining.', ['sourcing', 'interviewing', 'role scoping', 'outreach']),
+        r('hr', 'Certified WeCoach', true, ['ss'], 'Rearranges a team until it clicks — balancing roles, expectations, and collaboration rhythms.', ['team coaching', 'conflict resolution', 'role alignment', 'facilitation']),
+        r('hr', 'Talent Matcher', false, ['ss'], 'Sees the human and skill fit a resume alone would hide.', ['talent assessment', 'skill matching', 'networking', 'empathy']),
+        r('hr', 'Chief HR Officer', false, [], 'Owns every decision about how teammates are onboarded, rewarded, supported, and retained.', ['people strategy', 'compensation design', 'culture', 'leadership']),
+        r('hr', 'Benefits Specialist', false, [], 'Builds the offer, equity/perks mix, and working terms that top contributors say yes to.', ['compensation benchmarks', 'offer structuring', 'people ops']),
+        r('hr', 'Culture Champion', false, [], 'Protects the norms, trust, and rituals that make this team worth joining.', ['culture building', 'internal comms', 'team rituals', 'empathy']),
+        r('hr', 'HR Automation Specialist', false, [], 'Automates onboarding paperwork and people workflows so humans focus on humans.', ['HR tools', 'workflow automation', 'documentation', 'operations']),
+        r('hr', 'HR Data Analyst', false, [], 'Treats team health, retention, and workload metrics as seriously as revenue numbers.', ['people analytics', 'surveys', 'reporting', 'insights']),
+        r('hr', 'Learning Facilitator', false, [], 'Helps each teammate grow the exact skills the next project phase requires.', ['mentoring', 'training design', 'knowledge sharing', 'coaching']),
+        r('hr', 'Onboarding Specialist', false, [], 'Makes week one feel like month five so new teammates contribute quickly.', ['onboarding playbooks', 'documentation', 'check-ins', 'communication']),
+        r('hr', 'Wellness Coordinator', false, [], 'Spots burnout and overload early before it turns into silent churn.', ['burnout prevention', 'workload balance', 'active listening', 'team support']),
+
+        // Legal
+        r('legal', 'Chief Legal Officer', true, [], 'Signs off on everything the project commits to — contracts, IP, entity structure, and compliance.', ['corporate law', 'risk assessment', 'contract negotiation', 'governance']),
+        r('legal', 'Attorney', true, ['kh'], 'Handles legal issues before they turn into expensive disputes.', ['contract drafting', 'legal counsel', 'compliance', 'dispute prevention']),
+        r('legal', 'Ethics Advisor', true, ['mf', 'ss'], 'Asks who a decision might hurt before it ships and safeguards long-term trust.', ['ethical review', 'policy design', 'stakeholder impact', 'governance']),
+        r('legal', 'Paralegal', false, ['mf'], 'Prepares filings, organizes agreements, and handles research that makes legal counsel fast.', ['legal research', 'document preparation', 'filing', 'organization']),
+        r('legal', 'AI Governance Specialist', false, [], 'Defines where AI is allowed to make decisions, data boundaries, and disclosure rules.', ['AI policy', 'risk frameworks', 'compliance', 'data ethics']),
+        r('legal', 'Contract Analyst', false, [], 'Reviews vendor, partner, and customer agreements to catch costly clauses before signing.', ['contract review', 'redlining', 'commercial terms', 'risk spotting']),
+        r('legal', 'Data Privacy Officer', false, [], 'Answers for how customer and teammate data is collected, stored, and protected.', ['GDPR/CCPA', 'privacy policies', 'data mapping', 'consent flows']),
+        r('legal', 'Documentation Specialist', false, [], 'Keeps every signed agreement, policy, and compliance record cleanly indexed.', ['document control', 'versioning', 'compliance records', 'organization']),
+        r('legal', 'Intellectual Property (IP) Coordinator', false, [], 'Tracks trademarks, domains, patents, and IP assignment so core ideas stay protected.', ['trademarks', 'IP filings', 'copyright', 'brand protection']),
+        r('legal', 'Legal Researcher', false, [], 'Turns complex regulatory questions into plain-language guidance for the team.', ['regulatory research', 'legal writing', 'jurisdiction checks']),
+
+        // Finance
+        r('finance', 'Chief Finance Officer', true, [], 'Answers for every number the project puts out — runway, pricing model, budget, and investor readiness.', ['financial strategy', 'unit economics', 'cash flow', 'fundraising']),
+        r('finance', 'Investor', true, ['ss'], 'Backs the project with capital and helps open strategic financial doors.', ['capital allocation', 'due diligence', 'advisory', 'network']),
+        r('finance', 'Fundraising Expert', true, ['ss'], 'Brings in the money that is not revenue — grants, angels, sponsors, or crowdfunding.', ['pitch decks', 'investor outreach', 'grant writing', 'deal structuring']),
+        r('finance', 'Bookkeeper', true, [], 'Tracks every transaction, invoice, and receipt so the books are always reconciled.', ['bookkeeping', 'invoicing', 'expense tracking', 'reconciliation']),
+        r('finance', 'Barter Coordinator', false, ['ss'], 'Arranges fair non-cash value exchanges with partners to stretch early runway.', ['negotiation', 'partner swaps', 'valuation', 'resourcefulness']),
+        r('finance', 'Options Portfolio Strategist', false, ['ss'], 'Models hedging, treasury yield, and structured financial risk scenarios.', ['risk modeling', 'derivatives', 'treasury management', 'quantitative analysis']),
+        r('finance', 'Budget Forecaster', false, [], 'Projects revenue, burn rate, and cash needs months ahead.', ['financial modeling', 'forecasting', 'scenario analysis', 'spreadsheets']),
+        r('finance', 'Compensation Architect', false, [], 'Designs fair pay, equity, and revenue-share models aligned with contribution.', ['equity modeling', 'incentive design', 'benchmarking', 'transparency']),
+        r('finance', 'Cost Optimizer', false, [], 'Identifies and cuts recurring spend nobody would miss.', ['cost audits', 'vendor negotiation', 'margin analysis']),
+        r('finance', 'Finance Automator', false, [], 'Replaces manual spreadsheets with automated billing, invoicing, and reporting.', ['accounting tools', 'billing automation', 'reporting pipelines']),
+        r('finance', 'Investment Analyst', false, [], 'Runs ROI and payback calculations before the team commits capital to a bet.', ['valuation', 'financial analysis', 'sensitivity modeling']),
+        r('finance', 'Risk Manager', false, [], 'Maps financial and operational downside scenarios and puts safeguards in place.', ['risk matrices', 'insurance', 'contingency planning']),
+
+        // Marketing
+        r('marketing', 'Chief Marketing Officer', true, ['ss'], 'Decides where the attention goes and aligns brand, acquisition, and conversion into one engine.', ['marketing strategy', 'positioning', 'channel mix', 'leadership']),
+        r('marketing', 'Value Extractor', true, ['ss'], 'Finds every possible way the product creates clear, communicable value for customers.', ['value proposition', 'customer discovery', 'packaging', 'messaging']),
+        r('marketing', 'Revenue Architect', true, ['ss'], 'Maps how attention actually converts into sustainable recurring revenue.', ['funnel design', 'monetization', 'pricing', 'conversion optimization']),
+        r('marketing', 'Brand Storyteller', true, ['kh', 'ag'], 'Owns how the project is understood and remembered across every touchpoint.', ['brand narrative', 'editorial voice', 'visual direction', 'storytelling']),
+        r('marketing', 'Salesperson', true, [], 'Closes deals through consultative conversations and leaves customers glad they bought.', ['outbound sales', 'discovery calls', 'objection handling', 'CRM hygiene']),
+        r('marketing', 'Graphic Designer', true, [], 'Makes the idea land visually before anyone reads a single word.', ['visual design', 'brand identity', 'social assets', 'layout']),
+        r('marketing', 'Community Builder', true, [], 'Turns passive followers into an active community where members connect with each other.', ['community ops', 'events', 'moderation', 'member engagement']),
+        r('marketing', 'Video Editor', true, [], 'Crafts compelling short- and long-form videos tailored for the ideal audience.', ['video editing', 'pacing & hooks', 'captions', 'motion graphics']),
+        r('marketing', 'Social Media Strategist', true, [], 'Decides what to post, on which platforms, and why it will earn organic reach.', ['content strategy', 'platform algorithms', 'audience research', 'analytics']),
+        r('marketing', 'Influencer Coordinator', true, [], 'Finds aligned creators and turns them into authentic partners for the project.', ['creator outreach', 'campaign briefs', 'negotiation', 'tracking']),
+        r('marketing', 'Social Media Manager', true, [], 'Keeps the brand present, responsive, and consistent every single day.', ['publishing', 'community replies', 'content calendars', 'reporting']),
+        r('marketing', 'Business Development Lead', true, [], 'Opens partnership, distribution, and B2B doors that were not there before.', ['partnerships', 'deal making', 'networking', 'pipeline management']),
+        r('marketing', 'Copywriter', false, ['ss'], 'Finds the exact sentence that earns attention, trust, and clicks.', ['conversion copy', 'headlines', 'landing pages', 'email sequences']),
+        r('marketing', 'Ad Campaign Optimizer', false, [], 'Moves paid acquisition budget toward the creatives and audiences performing best today.', ['paid social', 'search ads', 'A/B testing', 'ROAS optimization']),
+        r('marketing', 'Analytics Expert', false, [], 'Reviews dashboards and tells the team the single highest-leverage move to make next.', ['Mixpanel/GA4', 'funnel analysis', 'cohort tracking', 'attribution']),
+        r('marketing', 'Community & Support Lead', false, [], 'Keeps customer questions answered quickly and turns feedback into product insights.', ['customer support', 'help docs', 'triage', 'empathy']),
+        r('marketing', 'Competition Analyst', false, [], 'Tracks competitors’ positioning, pricing, and launches so the team stays differentiated.', ['competitive intel', 'positioning maps', 'win/loss analysis']),
+        r('marketing', 'Content Manager', false, [], 'Decides what gets created, owns the editorial calendar, and ensures quality across formats.', ['editorial planning', 'content ops', 'editing', 'distribution']),
+        r('marketing', 'Customer Insight Analyst', false, [], 'Uncovers what customers actually want before they know how to ask for it.', ['qualitative interviews', 'JTBD', 'behavioral synthesis']),
+        r('marketing', 'Customer Service', false, [], 'Solves issues with care and saves customers who were about to churn.', ['support workflows', 'de-escalation', 'CRM', 'communication']),
+        r('marketing', 'Marketing Automation Specialist', false, [], 'Builds triggered emails and lifecycle journeys that deliver the right message automatically.', ['email automation', 'segmentation', 'CRM triggers', 'deliverability']),
+        r('marketing', 'Merch Director', false, [], 'Creates physical merchandise and branded gear that fans are proud to wear.', ['merch design', 'print/fulfillment', 'vendor sourcing']),
+        r('marketing', 'Pricing Analyst', false, [], 'Tests packaging and price points to find the number customers happily pay.', ['pricing experiments', 'willingness-to-pay', 'tier design']),
+        r('marketing', 'SEO Specialist', false, [], 'Gets the project discovered organically by people already searching for a solution.', ['keyword research', 'technical SEO', 'content optimization']),
+        r('marketing', 'Trend Analyst', false, [], 'Spots cultural and format trends early enough to ride the wave.', ['cultural listening', 'format research', 'social trends']),
+        r('marketing', 'UX Expert', false, [], 'Makes complex flows feel obvious and friction-free for first-time users.', ['UX flows', 'wireframing', 'usability testing', 'information architecture']),
+        r('marketing', 'User Growth Expert', false, [], 'Combines onboarding, referrals, and retention loops to compound user acquisition.', ['growth loops', 'activation', 'referral mechanics', 'experimentation']),
+
+        // Technology
+        r('technology', 'Chief Technology Officer', true, [], 'Owns every technical decision — architecture, stack choices, security, and engineering delivery.', ['system architecture', 'technical leadership', 'cloud infrastructure', 'security']),
+        r('technology', 'Web Developer', true, [], 'Builds and ships the web product and front door every customer arrives at.', ['TypeScript/React', 'responsive UI', 'APIs', 'web performance']),
+        r('technology', 'App Developer', true, [], 'Builds and releases the native mobile experience for iOS and Android users.', ['React Native / Swift', 'mobile UX', 'offline sync', 'store releases']),
+        r('technology', 'Product Manager', false, ['kh'], 'Collects user feedback, competitive insights, and team goals to decide what gets built next and in what order.', ['strategic thinking', 'organization', 'communication', 'problem-solving', 'prioritization', 'data analysis', 'leadership']),
+        r('technology', 'AI Expert', false, [], 'Evaluates and designs LLM/ML workflows that give the product an unfair capability edge.', ['LLM architecture', 'prompt engineering', 'evaluation', 'data pipelines']),
+        r('technology', 'AI Integrator', false, [], 'Gets the non-technical half of the team using AI tools safely to multiply output.', ['AI workflow tools', 'automation', 'team enablement', 'prompting']),
+        r('technology', 'Cybersecurity Analyst', false, [], 'Spots security gaps, permission leaks, and vulnerabilities before an attacker does.', ['security audits', 'access control', 'threat modeling', 'compliance']),
+        r('technology', 'No-Code Developer', false, [], 'Ships working internal tools, automations, and MVPs this week instead of next quarter.', ['no-code platforms', 'API webhooks', 'rapid prototyping', 'automation']),
+        r('technology', 'Technical Director', false, [], 'Keeps production systems reliable, monitored, and fast while live users depend on them.', ['DevOps', 'monitoring', 'incident response', 'scalability']),
+        r('technology', 'Technology Scout', false, [], 'Evaluates emerging tools, SDKs, and platforms before competitors adopt them.', ['tech evaluation', 'build-vs-buy', 'vendor benchmarks']),
+        r('technology', 'UX Researcher', false, [], 'Runs user interviews and prototype tests so engineering builds what users actually need.', ['user interviews', 'usability testing', 'research synthesis']),
+      ];
+
+      function r(deptId, name, required, holders, description, skills) {
+        return {
+          id: deptId + ':' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          deptId,
+          name,
+          required,
+          initialRequired: required,
+          holders: holders.slice(),
+          initialHolders: holders.slice(),
+          description,
+          skills,
+        };
+      }
+
+      // Mutable demo state
+      let state = createInitialState();
+
+      function createInitialState() {
+        return {
+          viewerMode: 'owner', // 'owner' | 'member'
+          activeMemberIds: new Set(MEMBERS.map((m) => m.id)),
+          roles: INITIAL_ROLES.map((item) => ({
+            ...item,
+            holders: item.initialHolders.slice(),
+          })),
+          heroPanel: null, // null | 'health' | 'people' | 'roles'
+          openSections: { dist: true, people: true, steps: true },
+          openDeptId: 'technology', // Start on Technology so Product Manager (Bonus) + More roles (7) + 0%->25% impact are immediately visible!
+          openCatalogDepts: new Set(['technology']),
+          openTips: new Set(),
+          modal: null, // null | { type: 'role', roleId } | { type: 'person', memberId } | { type: 'search', title, roles, deptName }
+        };
+      }
+
+      function cloneRolesForSimulation(roles) {
+        return roles.map((item) => ({ ...item, holders: item.holders.slice() }));
+      }
+
+      function computeReport(rolesList, activeMemberIds) {
+        const activeMembers = MEMBERS.filter((m) => activeMemberIds.has(m.id));
+        const activeHolders = (role) => role.holders.filter((id) => activeMemberIds.has(id));
+
+        const departments = DEPARTMENTS.map((dept) => {
+          const deptRoles = rolesList.filter((item) => item.deptId === dept.id);
+          const requiredRoles = deptRoles.filter((item) => item.required);
+          const coveredRequired = requiredRoles.filter((item) => activeHolders(item).length > 0);
+          const bonusRoles = deptRoles.filter((item) => !item.required && activeHolders(item).length > 0);
+          const catalogRoles = deptRoles.filter((item) => !item.required && activeHolders(item).length === 0);
+
+          const headRoleObj = requiredRoles.find((item) => item.name === dept.headRole);
+          const missingHead = Boolean(headRoleObj && activeHolders(headRoleObj).length === 0);
+          const pct = requiredRoles.length > 0
+            ? Math.round((coveredRequired.length / requiredRoles.length) * 100)
+            : 100;
+
+          return {
+            ...dept,
+            requiredRoles,
+            coveredRequired,
+            bonusRoles,
+            catalogRoles,
+            headRoleObj,
+            missingHead,
+            pct,
+          };
+        });
+
+        const allRequired = rolesList.filter((item) => item.required);
+        const coveredRequired = allRequired.filter((item) => activeHolders(item).length > 0);
+        const emptyRequired = allRequired.filter((item) => activeHolders(item).length === 0);
+        const singleHolderRequired = coveredRequired.filter((item) => activeHolders(item).length === 1);
+        const backedUpRequired = coveredRequired.filter((item) => activeHolders(item).length >= 2);
+        const crowdedRequired = coveredRequired.filter((item) => activeHolders(item).length >= 3);
+
+        const requiredHeads = departments.filter((d) => Boolean(d.headRoleObj));
+        const coveredHeads = requiredHeads.filter((d) => !d.missingHead);
+        const missingHeadDepts = requiredHeads.filter((d) => d.missingHead);
+
+        // Transparent, deterministic Team Health formula:
+        // 70% Required role coverage + 15% Department leaders + 15% Role backup depth (2+ people)
+        const coverageRatio = allRequired.length ? coveredRequired.length / allRequired.length : 1;
+        const headRatio = requiredHeads.length ? coveredHeads.length / requiredHeads.length : 1;
+        const backupRatio = allRequired.length ? backedUpRequired.length / allRequired.length : 1;
+        const healthPct = Number(((coverageRatio * 0.70 + headRatio * 0.15 + backupRatio * 0.15) * 100).toFixed(1));
+
+        // Roles by person (required roles held across departments)
+        const personStats = MEMBERS.map((member) => {
+          const isActive = activeMemberIds.has(member.id);
+          const heldRequired = allRequired.filter((item) => item.holders.includes(member.id));
+          const heldBonus = rolesList.filter((item) => !item.required && item.holders.includes(member.id));
+          const byDept = DEPARTMENTS.map((dept) => ({
+            dept,
+            count: heldRequired.filter((item) => item.deptId === dept.id).length,
+          })).filter((entry) => entry.count > 0);
+          return {
+            member,
+            isActive,
+            requiredCount: heldRequired.length,
+            bonusCount: heldBonus.length,
+            heldRequired,
+            heldBonus,
+            byDept,
+          };
+        }).sort((a, b) => b.requiredCount - a.requiredCount);
+
+        return {
+          activeMembers,
+          departments,
+          allRequired,
+          coveredRequired,
+          emptyRequired,
+          singleHolderRequired,
+          backedUpRequired,
+          crowdedRequired,
+          requiredHeads,
+          coveredHeads,
+          missingHeadDepts,
+          coverageRatio,
+          headRatio,
+          backupRatio,
+          healthPct,
+          personStats,
+        };
+      }
+
+      function countDemoChanges() {
+        let added = 0;
+        let removed = 0;
+        let offered = 0;
+        let toggledOff = MEMBERS.length - state.activeMemberIds.size;
+        state.roles.forEach((role) => {
+          if (role.required && !role.initialRequired) added++;
+          if (!role.required && role.initialRequired) removed++;
+          const hadMember = role.initialHolders.includes(CURRENT_MEMBER_ID);
+          const hasMember = role.holders.includes(CURRENT_MEMBER_ID);
+          if (hadMember !== hasMember) offered++;
+        });
+        return { added, removed, offered, toggledOff, total: added + removed + offered + toggledOff };
+      }
+
+      function memberById(id) {
+        return MEMBERS.find((m) => m.id === id);
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function roleGuidanceText(role, dept, holders) {
+        if (holders.length === 0) {
+          if (role.name === dept.headRole) {
+            return `Nobody leads ${dept.name} yet. A head isn't required, but someone in ${role.name} helps keep the department organized. Search WeCo for someone, or ask a teammate to take it.`;
+          }
+          return `Nobody on the team covers ${role.name} yet. Search WeCo for candidates matching this role, or invite a teammate with adjacent skills to step in.`;
+        }
+        if (holders.length >= 3) {
+          return `${holders.length} teammates share ${role.name}. Clarify who owns final sign-off here so responsibilities stay crisp and nobody duplicates work.`;
+        }
+        if (holders.length === 2) {
+          return `Two teammates cover ${role.name} — healthy resilience with built-in backup. Agree on who is primary and who backs up.`;
+        }
+        return `Only ${memberById(holders[0]).name} covers ${role.name}. Consider backing up this role so the project isn't blocked if they are away.`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const root = document.getElementById('toast-root');
+        root.innerHTML = `<div class="toast" role="status">${esc(msg)}</div>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2600);
+      }
+
+      function render() {
+        const report = computeReport(state.roles, state.activeMemberIds);
+        const changes = countDemoChanges();
+
+        // Demo strip
+        document.getElementById('mode-owner').classList.toggle('active', state.viewerMode === 'owner');
+        document.getElementById('mode-member').classList.toggle('active', state.viewerMode === 'member');
+
+        const deltaEl = document.getElementById('demo-delta');
+        const resetEl = document.getElementById('demo-reset');
+        if (changes.total > 0) {
+          const parts = [];
+          if (changes.added) parts.push(`+${changes.added} role${changes.added > 1 ? 's' : ''} added`);
+          if (changes.removed) parts.push(`-${changes.removed} removed`);
+          if (changes.offered) parts.push(`${changes.offered} profile update${changes.offered > 1 ? 's' : ''}`);
+          if (changes.toggledOff) parts.push(`${changes.toggledOff} muted in what-if`);
+          deltaEl.textContent = parts.join(' · ');
+          deltaEl.classList.remove('hidden');
+          resetEl.classList.remove('hidden');
+        } else {
+          deltaEl.classList.add('hidden');
+          resetEl.classList.add('hidden');
+        }
+
+        // Hero metrics
+        document.getElementById('metric-health').textContent = `${report.healthPct.toFixed(1)}%`;
+        document.getElementById('metric-people').textContent = `${report.activeMembers.length}`;
+        document.getElementById('metric-roles').textContent = `${report.coveredRequired.length}/${report.allRequired.length}`;
+
+        document.getElementById('btn-toggle-health').classList.toggle('open', state.heroPanel === 'health');
+        document.getElementById('btn-toggle-people').classList.toggle('open', state.heroPanel === 'people');
+        document.getElementById('btn-toggle-roles').classList.toggle('open', state.heroPanel === 'roles');
+
+        renderHeroPanel(report);
+        renderDepartments(report);
+        renderPeopleSection(report);
+        renderNextSteps(report);
+        renderModal(report);
+      }
+
+      function renderHeroPanel(report) {
+        const slot = document.getElementById('hero-panel-slot');
+        if (!state.heroPanel) {
+          slot.innerHTML = '';
+          return;
+        }
+        if (state.heroPanel === 'health') {
+          slot.innerHTML = `
+            <div class="hero-panel" data-testid="panel-health">
+              <div class="hero-panel__title">
+                <span>How Team Health (${report.healthPct.toFixed(1)}%) is calculated</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-card">
+                  <div class="formula-card__w">70% weight · Role coverage</div>
+                  <div class="formula-card__v">${Math.round(report.coverageRatio * 100)}%</div>
+                  <div class="formula-card__d">${report.coveredRequired.length} of ${report.allRequired.length} required project roles covered.</div>
+                </div>
+                <div class="formula-card">
+                  <div class="formula-card__w">15% weight · Dept heads</div>
+                  <div class="formula-card__v">${Math.round(report.headRatio * 100)}%</div>
+                  <div class="formula-card__d">${report.coveredHeads.length} of ${report.requiredHeads.length} department heads filled.</div>
+                </div>
+                <div class="formula-card">
+                  <div class="formula-card__w">15% weight · Backup depth</div>
+                  <div class="formula-card__v">${Math.round(report.backupRatio * 100)}%</div>
+                  <div class="formula-card__d">${report.backedUpRequired.length} of ${report.allRequired.length} roles backed up by 2+ teammates.</div>
+                </div>
+              </div>
+              <p class="hero-panel__note">Proposal note: transparent weights make it obvious why adding a covered bonus role (like Product Manager) or backing up a single-holder role improves Team Health immediately.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.heroPanel === 'people') {
+          const rows = report.personStats.map((ps) => {
+            const checked = ps.isActive ? 'checked' : '';
+            return `
+              <div class="whatif-row ${ps.isActive ? '' : 'off'}">
+                <div class="whatif-person">
+                  <span class="avatar-btn" style="background:${ps.member.color};pointer-events:none;">${esc(ps.member.initials)}</span>
+                  <div style="min-width:0">
+                    <div class="whatif-name">${esc(ps.member.name)}</div>
+                    <div class="whatif-meta">${ps.requiredCount} required${ps.bonusCount ? ` · +${ps.bonusCount} bonus` : ''}</div>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-whatif-member="${ps.member.id}" ${checked} aria-label="Toggle ${esc(ps.member.name)}" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            `;
+          }).join('');
+          slot.innerHTML = `
+            <div class="hero-panel" data-testid="panel-people">
+              <div class="hero-panel__title"><span>WHO'S ON THE TEAM VIEW</span></div>
+              <div class="whatif-grid">${rows}</div>
+              <p class="hero-panel__note">Turn someone off to see the team without them. Nothing changes in the project.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.heroPanel === 'roles') {
+          const coveredHtml = report.coveredRequired.map((role) => {
+            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            const holders = role.holders.filter((id) => state.activeMemberIds.has(id)).map((id) => memberById(id).initials).join(' ');
+            return `<button type="button" class="roles-summary-item" data-open-role="${esc(role.id)}"><span>${esc(role.name)}<span class="roles-summary-dept">${esc(dept.name)}</span></span><span>${esc(holders)}</span></button>`;
+          }).join('');
+          const emptyHtml = report.emptyRequired.map((role) => {
+            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            return `<button type="button" class="roles-summary-item" data-open-role="${esc(role.id)}"><span>${esc(role.name)}<span class="roles-summary-dept">${esc(dept.name)}</span></span><span style="opacity:.6">Open</span></button>`;
+          }).join('');
+          slot.innerHTML = `
+            <div class="hero-panel" data-testid="panel-roles">
+              <div class="roles-summary-cols">
+                <div>
+                  <div class="hero-panel__title"><span>COVERED (${report.coveredRequired.length})</span></div>
+                  <div class="roles-summary-list">${coveredHtml || '<div class="hero-panel__note">None covered.</div>'}</div>
+                </div>
+                <div>
+                  <div class="hero-panel__title"><span>NOT COVERED YET (${report.emptyRequired.length})</span></div>
+                  <div class="roles-summary-list">${emptyHtml || '<div class="hero-panel__note">All required roles covered!</div>'}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderDepartments(report) {
+        const body = document.getElementById('dist-body');
+        const head = document.getElementById('toggle-dist');
+        body.classList.toggle('hidden', !state.openSections.dist);
+        head.classList.toggle('collapsed', !state.openSections.dist);
+
+        const list = document.getElementById('dept-list');
+        list.innerHTML = report.departments.map((dept) => {
+          const isOpen = state.openDeptId === dept.id;
+          const filledLeft = dept.pct >= 35;
+          const filledRight = dept.pct >= 92;
+          const catalogOpen = state.openCatalogDepts.has(dept.id);
+
+          let innerHtml = '';
+          if (isOpen) {
+            const alertHtml = dept.missingHead ? `
+              <div class="dept-alert">
+                <span class="dept-alert__icon">!</span>
+                <span>No leader of this department. Nobody offers ${esc(dept.headRole)}.</span>
+              </div>
+            ` : '';
+
+            // Layer 1: Required project roles
+            const requiredHtml = dept.requiredRoles.map((role) => {
+              const holders = role.holders.filter((id) => state.activeMemberIds.has(id));
+              const isHead = role.name === dept.headRole;
+              const isAddedInDemo = !role.initialRequired;
+              const rowClass = holders.length === 0
+                ? 'role-row--empty'
+                : holders.length >= 2
+                ? 'role-row--crowded'
+                : 'role-row--covered';
+              const showTipBtn = holders.length === 0 || holders.length >= 2;
+              const tipOpen = state.openTips.has(role.id);
+
+              const avatarsHtml = holders.map((id) => {
+                const m = memberById(id);
+                return `<button type="button" class="avatar-btn" style="background:${m.color}" title="${esc(m.name)}" data-open-person="${m.id}">${esc(m.initials)}</button>`;
+              }).join('');
+
+              const searchBtnHtml = holders.length === 0
+                ? `<button type="button" class="icon-btn icon-btn--search" title="Find people for ${esc(role.name)}" aria-label="Find people for ${esc(role.name)}" data-search-role="${esc(role.id)}">🔍</button>`
+                : '';
+
+              return `
+                <div class="role-row ${rowClass}" data-testid="role-row-${esc(role.id)}">
+                  <div class="role-row__top">
+                    <div class="role-row__left">
+                      <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
+                      ${isHead ? '<span class="badge badge--head">HEAD</span>' : ''}
+                      ${isAddedInDemo ? '<span class="badge badge--added">Added to project</span>' : ''}
+                    </div>
+                    <div class="role-row__right">
+                      ${showTipBtn ? `<button type="button" class="icon-btn" title="What to do here" aria-label="What to do here" data-toggle-tip="${esc(role.id)}">i</button>` : ''}
+                      ${avatarsHtml}
+                      ${searchBtnHtml}
+                    </div>
+                  </div>
+                  ${tipOpen ? `<div class="role-tip">${esc(roleGuidanceText(role, dept, holders))}</div>` : ''}
+                </div>
+              `;
+            }).join('');
+
+            // Layer 2: Bonus roles your team already covers (NO overlap with Layer 3!)
+            const bonusHtml = dept.bonusRoles.length > 0 ? `
+              <div class="sub-divider" data-testid="bonus-section-${dept.id}">
+                <div class="sub-label">
+                  <span>Bonus roles your team already covers (${dept.bonusRoles.length})</span>
+                  <span class="sub-label__hint">Not required yet · click to inspect or add</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${dept.bonusRoles.map((role) => {
+                    const holders = role.holders.filter((id) => state.activeMemberIds.has(id));
+                    const avatarsHtml = holders.map((id) => {
+                      const m = memberById(id);
+                      return `<button type="button" class="avatar-btn" style="background:${m.color}" title="${esc(m.name)}" data-open-person="${m.id}">${esc(m.initials)}</button>`;
+                    }).join('');
+                    const quickAction = state.viewerMode === 'owner'
+                      ? `<button type="button" class="quick-add-btn" data-quick-add-role="${esc(role.id)}" data-testid="quick-add-${esc(role.id)}">+ Add to project</button>`
+                      : '';
+                    return `
+                      <div class="role-row role-row--bonus" data-testid="bonus-role-${esc(role.id)}">
+                        <div class="role-row__top">
+                          <div class="role-row__left">
+                            <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
+                            ${role.holders.includes(CURRENT_MEMBER_ID) && !role.initialHolders.includes(CURRENT_MEMBER_ID) ? '<span class="badge badge--offered">Offered by you</span>' : ''}
+                          </div>
+                          <div class="role-row__right">
+                            ${avatarsHtml}
+                            ${quickAction}
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : '';
+
+            // Layer 3: More roles in <Department> (strictly catalog roles NOT in required AND NOT in bonus — zero duplicates!)
+            const catalogHtml = dept.catalogRoles.length > 0 ? `
+              <div class="sub-divider" data-testid="catalog-section-${dept.id}">
+                <button type="button" class="catalog-toggle" data-toggle-catalog="${dept.id}" data-testid="catalog-toggle-${dept.id}">
+                  <span>More roles in ${esc(dept.name)} <span class="count-chip">${dept.catalogRoles.length}</span></span>
+                  <span>${catalogOpen ? '⌃' : '⌄'}</span>
+                </button>
+                ${catalogOpen ? `
+                  <div class="catalog-list">
+                    ${dept.catalogRoles.map((role) => {
+                      const quickBtn = state.viewerMode === 'owner'
+                        ? `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">Inspect / Add</button>`
+                        : `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">View / Offer</button>`;
+                      return `
+                        <div class="role-row role-row--catalog" data-testid="catalog-role-${esc(role.id)}">
+                          <div class="role-row__top">
+                            <div class="role-row__left">
+                              <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
+                            </div>
+                            <div class="role-row__right">
+                              ${quickBtn}
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            ` : '';
+
+            innerHtml = `<div class="dept-body">${alertHtml}${requiredHtml}${bonusHtml}${catalogHtml}</div>`;
+          }
+
+          return `
+            <div class="dept" data-testid="dept-${dept.id}">
+              <button
+                type="button"
+                class="dept-bar ${filledLeft ? 'filled-left' : ''} ${filledRight ? 'filled-right' : ''}"
+                style="--dept-color:${dept.color};--dept-ink:${dept.ink};--dept-tint:${dept.tint};"
+                data-toggle-dept="${dept.id}"
+                data-testid="dept-bar-${dept.id}"
+              >
+                <span class="dept-bar__fill" style="width:${dept.pct}%;"></span>
+                <span class="dept-bar__left">
+                  <span>${esc(dept.name.toUpperCase())}</span>
+                  ${dept.missingHead ? `<span class="dept-warn-dot" title="No leader of this department">!</span><span class="dept-warn-text">No leader</span>` : ''}
+                </span>
+                <span class="dept-bar__right">
+                  <span data-testid="dept-pct-${dept.id}">${dept.pct}%</span>
+                  <span>${isOpen ? '⌃' : '⌄'}</span>
+                </span>
+              </button>
+              ${innerHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPeopleSection(report) {
+        const body = document.getElementById('people-sec-body');
+        const head = document.getElementById('toggle-people-sec');
+        body.classList.toggle('hidden', !state.openSections.people);
+        head.classList.toggle('collapsed', !state.openSections.people);
+
+        const maxCount = Math.max(1, ...report.personStats.map((p) => p.requiredCount));
+        document.getElementById('person-rows').innerHTML = report.personStats.map((ps) => {
+          const segs = ps.byDept.map(({ dept, count }) => {
+            const widthPct = (count / maxCount) * 100;
+            return `<span class="stack-seg" style="width:${widthPct}%;background:${dept.color};color:${dept.ink};" title="${esc(dept.name)}: ${count}">${count}</span>`;
+          }).join('');
+          return `
+            <button type="button" class="person-row ${ps.isActive ? '' : 'off'}" data-open-person="${ps.member.id}">
+              <span class="person-id">
+                <span class="avatar-btn" style="background:${ps.member.color};pointer-events:none;">${esc(ps.member.initials)}</span>
+                <span class="person-id__name">${esc(ps.member.name)}</span>
+              </span>
+              <span class="stack-bar">${segs || '<span style="font-size:11px;color:#8E92B2;padding:0 10px;">No required roles</span>'}</span>
+              <span class="person-total">${ps.requiredCount}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('dept-legend').innerHTML = DEPARTMENTS.map((d) => `
+          <span class="dept-legend-item"><span class="dept-dot" style="background:${d.color}"></span>${esc(d.name)}</span>
+        `).join('');
+      }
+
+      function renderNextSteps(report) {
+        const body = document.getElementById('steps-sec-body');
+        const head = document.getElementById('toggle-steps-sec');
+        body.classList.toggle('hidden', !state.openSections.steps);
+        head.classList.toggle('collapsed', !state.openSections.steps);
+
+        const cards = [];
+
+        if (report.missingHeadDepts.length > 0) {
+          const deptNames = joinNatural(report.missingHeadDepts.map((d) => d.name));
+          const roleNames = joinNatural(report.missingHeadDepts.map((d) => d.headRole));
+          cards.push({
+            title: `Consider a head for ${deptNames}`,
+            desc: `${roleNames} ${report.missingHeadDepts.length > 1 ? 'are' : 'is'} empty. Not required, but a head helps keep these departments organized.`,
+            cta: 'Find leaders',
+            searchKey: 'leaders',
+          });
+        }
+
+        if (report.emptyRequired.length > 0) {
+          const openDeptNames = joinNatural(
+            report.departments
+              .filter((d) => d.requiredRoles.length > d.coveredRequired.length)
+              .sort((a, b) => (b.requiredRoles.length - b.coveredRequired.length) - (a.requiredRoles.length - a.coveredRequired.length))
+              .map((d) => d.name),
+          );
+          const priority = report.emptyRequired.slice(0, 3).map((x) => x.name);
+          cards.push({
+            title: `Recruit for ${openDeptNames}`,
+            desc: `${report.emptyRequired.length} required role${report.emptyRequired.length > 1 ? 's are' : ' is'} empty. Start with ${joinNatural(priority)}.`,
+            cta: 'Find people',
+            searchKey: 'open',
+          });
+        }
+
+        if (report.crowdedRequired.length > 0) {
+          const list = report.crowdedRequired.map((role) => {
+            const count = role.holders.filter((id) => state.activeMemberIds.has(id)).length;
+            return `${role.name} (${count} people)`;
+          }).join(', ');
+          cards.push({
+            title: `Choose a lead for ${report.crowdedRequired.length} crowded role${report.crowdedRequired.length > 1 ? 's' : ''}`,
+            desc: `${list}.`,
+            cta: null,
+          });
+        }
+
+        if (report.singleHolderRequired.length > 0) {
+          const counts = new Map();
+          report.singleHolderRequired.forEach((role) => {
+            const holderId = role.holders.find((id) => state.activeMemberIds.has(id));
+            counts.set(holderId, (counts.get(holderId) || 0) + 1);
+          });
+          const summary = Array.from(counts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .map(([id, n]) => `${memberById(id).name} (${n})`)
+            .join(', ');
+          cards.push({
+            title: `Back up ${report.singleHolderRequired.length} role${report.singleHolderRequired.length > 1 ? 's' : ''} only one person offers`,
+            desc: `${summary}.`,
+            cta: 'Find backup',
+            searchKey: 'backup',
+          });
+        }
+
+        if (cards.length === 0) {
+          cards.push({
+            title: 'Your team coverage looks rock solid',
+            desc: 'Every required role has coverage and backup. Explore "More roles" inside any department when your scope grows.',
+            cta: null,
+          });
+        }
+
+        document.getElementById('steps-list').innerHTML = cards.map((card) => `
+          <div class="step-card">
+            <div>
+              <h3>${esc(card.title)}</h3>
+              <p>${esc(card.desc)}</p>
+            </div>
+            ${card.cta ? `<button type="button" class="step-cta" data-search-group="${card.searchKey}">${esc(card.cta)}</button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      function renderModal(report) {
+        const root = document.getElementById('modal-root');
+        if (!state.modal) {
+          root.innerHTML = '';
+          return;
+        }
+
+        if (state.modal.type === 'role') {
+          const role = state.roles.find((item) => item.id === state.modal.roleId);
+          if (!role) { root.innerHTML = ''; return; }
+          const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+          const holders = role.holders.filter((id) => state.activeMemberIds.has(id));
+          const isBonus = !role.required && holders.length > 0;
+
+          // Compute live what-if impact of adding or offering this role
+          let impactHtml = '';
+          if (state.viewerMode === 'owner' && !role.required) {
+            const simRoles = cloneRolesForSimulation(state.roles);
+            simRoles.find((item) => item.id === role.id).required = true;
+            const simReport = computeReport(simRoles, state.activeMemberIds);
+            const currDept = report.departments.find((d) => d.id === dept.id);
+            const nextDept = simReport.departments.find((d) => d.id === dept.id);
+            if (holders.length > 0) {
+              const names = joinNatural(holders.map((id) => memberById(id).name));
+              impactHtml = `
+                <div class="impact-box impact-box--positive" data-testid="modal-impact">
+                  ${esc(names)} already cover${holders.length === 1 ? 's' : ''} this role — adding it to the project immediately lifts <strong>${esc(dept.name)}</strong> from ${currDept.pct}% to <strong>${nextDept.pct}%</strong> and <strong>Team Health</strong> from ${report.healthPct.toFixed(1)}% to <strong>${simReport.healthPct.toFixed(1)}%</strong>.
+                </div>
+              `;
+            } else {
+              impactHtml = `
+                <div class="impact-box impact-box--neutral" data-testid="modal-impact">
+                  Adding this role creates a new open slot in <strong>${esc(dept.name)}</strong> (${currDept.pct}% → ${nextDept.pct}%) and opens it for applicants on WeCo.
+                </div>
+              `;
+            }
+          }
+
+          if (state.viewerMode === 'member') {
+            const memberOffers = role.holders.includes(CURRENT_MEMBER_ID);
+            if (!memberOffers) {
+              const simRoles = cloneRolesForSimulation(state.roles);
+              simRoles.find((item) => item.id === role.id).holders.push(CURRENT_MEMBER_ID);
+              const simReport = computeReport(simRoles, state.activeMemberIds);
+              const currDept = report.departments.find((d) => d.id === dept.id);
+              const nextDept = simReport.departments.find((d) => d.id === dept.id);
+              impactHtml = role.required
+                ? `<div class="impact-box impact-box--positive" data-testid="modal-impact">Offering this role adds your coverage to <strong>${esc(dept.name)}</strong> (${currDept.pct}% → <strong>${nextDept.pct}%</strong>) and lifts <strong>Team Health</strong> to <strong>${simReport.healthPct.toFixed(1)}%</strong>.</div>`
+                : `<div class="impact-box impact-box--neutral" data-testid="modal-impact">Offering this role adds it to your profile and surfaces it under <strong>Bonus roles your team already covers</strong> so the owner can activate it anytime.</div>`;
+            }
+          }
+
+          const statusBadge = role.required
+            ? `<span class="modal__status modal__status--required">Required by this project</span>`
+            : isBonus
+            ? `<span class="modal__status modal__status--bonus">Bonus strength · Already covered by your team</span>`
+            : `<span class="modal__status modal__status--catalog">WeCo ${esc(dept.name)} catalog · Not required yet</span>`;
+
+          const offeredHtml = holders.length > 0
+            ? `<div class="offered-list">${holders.map((id) => {
+                const m = memberById(id);
+                return `<button type="button" class="offered-pill" data-open-person="${m.id}"><span class="avatar-btn" style="width:26px;height:26px;font-size:10px;background:${m.color}">${esc(m.initials)}</span><span>${esc(m.name)}</span></button>`;
+              }).join('')}</div>`
+            : `<p style="color:#6C7094">Nobody on the active team offers this role yet.</p>`;
+
+          let actionsHtml = '';
+          if (state.viewerMode === 'owner') {
+            if (!role.required) {
+              actionsHtml = `
+                <button type="button" class="btn-primary" data-modal-add-role="${esc(role.id)}" data-testid="modal-add-role">+ Add to project roles</button>
+                <button type="button" class="btn-secondary" data-search-role="${esc(role.id)}" data-testid="modal-find-people">Find people for ${esc(role.name)}</button>
+              `;
+            } else {
+              actionsHtml = `
+                <button type="button" class="btn-primary" data-search-role="${esc(role.id)}" data-testid="modal-find-people">Find people for ${esc(role.name)}</button>
+                <button type="button" class="btn-danger-outline" data-modal-remove-role="${esc(role.id)}" data-testid="modal-remove-role">Remove from project roles</button>
+              `;
+            }
+          } else {
+            const memberOffers = role.holders.includes(CURRENT_MEMBER_ID);
+            actionsHtml = memberOffers
+              ? `<button type="button" class="btn-danger-outline" data-member-toggle-role="${esc(role.id)}" data-testid="modal-member-toggle">Remove from my offered roles (Kateryna Harb)</button>`
+              : `<button type="button" class="btn-primary" data-member-toggle-role="${esc(role.id)}" data-testid="modal-member-toggle">+ Offer this role (Add to my profile)</button>`;
+          }
+
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="role-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div class="modal__eyebrow" style="color:${dept.color}">
+                  <span class="dept-dot" style="background:${dept.color}"></span>
+                  ${esc(dept.name)}
+                </div>
+                <h2>${esc(role.name)}</h2>
+                ${statusBadge}
+                <div class="modal__section">
+                  <h4>About Role</h4>
+                  <p>${esc(role.description)}</p>
+                </div>
+                <div class="modal__section">
+                  <h4>Skills Required</h4>
+                  <div class="skill-chips">${role.skills.map((s) => `<span class="skill-chip">${esc(s)}</span>`).join('')}</div>
+                </div>
+                <div class="modal__section">
+                  <h4>Offered By</h4>
+                  ${offeredHtml}
+                </div>
+                ${impactHtml}
+                <div class="modal__actions">${actionsHtml}</div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.modal.type === 'person') {
+          const ps = report.personStats.find((item) => item.member.id === state.modal.memberId);
+          if (!ps) { root.innerHTML = ''; return; }
+          const reqHtml = ps.heldRequired.map((role) => {
+            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            return `<button type="button" class="skill-chip" style="border:0" data-open-role="${esc(role.id)}"><span class="dept-dot" style="background:${dept.color};margin-right:6px;"></span>${esc(role.name)}</button>`;
+          }).join('');
+          const bonusHtml = ps.heldBonus.map((role) => {
+            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            return `<button type="button" class="skill-chip" style="border:1px solid #F5E6B3;background:#FFFBEB" data-open-role="${esc(role.id)}"><span class="dept-dot" style="background:${dept.color};margin-right:6px;"></span>${esc(role.name)}</button>`;
+          }).join('');
+
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="person-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <span class="avatar-btn" style="width:44px;height:44px;font-size:15px;background:${ps.member.color};pointer-events:none;">${esc(ps.member.initials)}</span>
+                  <div>
+                    <h2 style="margin:0">${esc(ps.member.name)}</h2>
+                    <div style="font-size:12px;color:#6C7094;font-weight:600">${ps.requiredCount} required roles · ${ps.bonusCount} bonus roles</div>
+                  </div>
+                </div>
+                <div class="modal__section">
+                  <h4>Required project roles (${ps.requiredCount})</h4>
+                  <div class="skill-chips">${reqHtml || '<span style="font-size:12.5px;color:#6C7094">None</span>'}</div>
+                </div>
+                <div class="modal__section">
+                  <h4>Bonus roles they can also provide (${ps.bonusCount})</h4>
+                  <div class="skill-chips">${bonusHtml || '<span style="font-size:12.5px;color:#6C7094">None</span>'}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.modal.type === 'search') {
+          const { title, roles, deptName } = state.modal;
+          const samples = [
+            { name: 'Alex Morgan', sub: `${roles[0] || deptName} · Remote · 10 hrs/wk`, match: '92% match', initials: 'AM', color: '#2F48C4' },
+            { name: 'Dana Chen', sub: `${roles[1] || roles[0] || deptName} · Equity / Rev-share`, match: '87% match', initials: 'DC', color: '#00838F' },
+            { name: 'Marcus Rivera', sub: `${deptName} specialist · Available now`, match: '81% match', initials: 'MR', color: '#6D28D9' },
+          ];
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="search-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div class="modal__eyebrow" style="color:var(--indigo)">WeCo People Search Deep-Link Preview</div>
+                <h2>${esc(title)}</h2>
+                <p style="margin:0;font-size:13px;color:var(--muted)">In the live app, this button opens <strong>/search/people</strong> pre-filtered to:</p>
+                <div class="search-filter-bar">
+                  ${roles.slice(0, 4).map((name) => `<span class="skill-chip" style="background:#fff;border:1px solid #CFD6F2">${esc(name)}</span>`).join('')}
+                  ${roles.length > 4 ? `<span class="skill-chip" style="background:#fff">+${roles.length - 4} more</span>` : ''}
+                </div>
+                <div class="modal__section">
+                  <h4>Example matching candidates</h4>
+                  ${samples.map((c) => `
+                    <div class="candidate-card">
+                      <div class="candidate-card__left">
+                        <span class="avatar-btn" style="background:${c.color};pointer-events:none;">${c.initials}</span>
+                        <div>
+                          <div class="candidate-card__name">${esc(c.name)}</div>
+                          <div class="candidate-card__sub">${esc(c.sub)}</div>
+                        </div>
+                      </div>
+                      <span class="match-tag">${c.match}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="modal__actions">
+                  <button type="button" class="btn-primary" data-close-modal="1">Got it</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function joinNatural(items) {
+        if (items.length <= 1) return items[0] || '';
+        if (items.length === 2) return `${items[0]} and ${items[1]}`;
+        return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+      }
+
+      function addRoleToProject(roleId) {
+        const role = state.roles.find((item) => item.id === roleId);
+        if (!role || role.required) return;
+        role.required = true;
+        state.modal = null;
+        render();
+        showToast(`Added "${role.name}" to project roles`);
+      }
+
+      function removeRoleFromProject(roleId) {
+        const role = state.roles.find((item) => item.id === roleId);
+        if (!role || !role.required) return;
+        role.required = false;
+        state.modal = null;
+        render();
+        showToast(`Moved "${role.name}" out of required roles`);
+      }
+
+      function toggleMemberOffer(roleId) {
+        const role = state.roles.find((item) => item.id === roleId);
+        if (!role) return;
+        const idx = role.holders.indexOf(CURRENT_MEMBER_ID);
+        if (idx >= 0) {
+          role.holders.splice(idx, 1);
+          showToast(`Removed "${role.name}" from Kateryna Harb's roles`);
+        } else {
+          role.holders.push(CURRENT_MEMBER_ID);
+          showToast(`Added "${role.name}" to Kateryna Harb's offered roles`);
+        }
+        render();
+      }
+
+      // Global event delegation
+      document.addEventListener('click', (event) => {
+        const target = event.target.closest('button, [data-close-modal]');
+        if (!target) return;
+
+        if (target.id === 'mode-owner') {
+          state.viewerMode = 'owner';
+          render();
+          return;
+        }
+        if (target.id === 'mode-member') {
+          state.viewerMode = 'member';
+          render();
+          return;
+        }
+        if (target.id === 'demo-reset') {
+          state = createInitialState();
+          render();
+          showToast('Demo state reset');
+          return;
+        }
+        if (target.id === 'btn-print') {
+          window.print();
+          return;
+        }
+        if (target.id === 'btn-share') {
+          const btn = target;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).catch(() => {});
+          }
+          btn.textContent = 'Link copied';
+          showToast('Report link copied');
+          setTimeout(() => { btn.textContent = 'Share report'; }, 2000);
+          return;
+        }
+        if (target.id === 'btn-toggle-health') {
+          state.heroPanel = state.heroPanel === 'health' ? null : 'health';
+          render();
+          return;
+        }
+        if (target.id === 'btn-toggle-people') {
+          state.heroPanel = state.heroPanel === 'people' ? null : 'people';
+          render();
+          return;
+        }
+        if (target.id === 'btn-toggle-roles') {
+          state.heroPanel = state.heroPanel === 'roles' ? null : 'roles';
+          render();
+          return;
+        }
+        if (target.id === 'toggle-dist') {
+          state.openSections.dist = !state.openSections.dist;
+          render();
+          return;
+        }
+        if (target.id === 'toggle-people-sec') {
+          state.openSections.people = !state.openSections.people;
+          render();
+          return;
+        }
+        if (target.id === 'toggle-steps-sec') {
+          state.openSections.steps = !state.openSections.steps;
+          render();
+          return;
+        }
+
+        const deptId = target.getAttribute('data-toggle-dept');
+        if (deptId) {
+          state.openDeptId = state.openDeptId === deptId ? null : deptId;
+          render();
+          return;
+        }
+
+        const catalogDeptId = target.getAttribute('data-toggle-catalog');
+        if (catalogDeptId) {
+          if (state.openCatalogDepts.has(catalogDeptId)) {
+            state.openCatalogDepts.delete(catalogDeptId);
+          } else {
+            state.openCatalogDepts.add(catalogDeptId);
+          }
+          render();
+          return;
+        }
+
+        const tipRoleId = target.getAttribute('data-toggle-tip');
+        if (tipRoleId) {
+          if (state.openTips.has(tipRoleId)) state.openTips.delete(tipRoleId);
+          else state.openTips.add(tipRoleId);
+          render();
+          return;
+        }
+
+        const quickAddId = target.getAttribute('data-quick-add-role');
+        if (quickAddId) {
+          addRoleToProject(quickAddId);
+          return;
+        }
+
+        const modalAddId = target.getAttribute('data-modal-add-role');
+        if (modalAddId) {
+          addRoleToProject(modalAddId);
+          return;
+        }
+
+        const modalRemoveId = target.getAttribute('data-modal-remove-role');
+        if (modalRemoveId) {
+          removeRoleFromProject(modalRemoveId);
+          return;
+        }
+
+        const memberToggleId = target.getAttribute('data-member-toggle-role');
+        if (memberToggleId) {
+          toggleMemberOffer(memberToggleId);
+          return;
+        }
+
+        const openRoleId = target.getAttribute('data-open-role');
+        if (openRoleId) {
+          state.modal = { type: 'role', roleId: openRoleId };
+          render();
+          return;
+        }
+
+        const openPersonId = target.getAttribute('data-open-person');
+        if (openPersonId) {
+          state.modal = { type: 'person', memberId: openPersonId };
+          render();
+          return;
+        }
+
+        const searchRoleId = target.getAttribute('data-search-role');
+        if (searchRoleId) {
+          const role = state.roles.find((item) => item.id === searchRoleId);
+          if (role) {
+            const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+            state.modal = {
+              type: 'search',
+              title: `Find people for ${role.name}`,
+              roles: [role.name],
+              deptName: dept.name,
+            };
+            render();
+          }
+          return;
+        }
+
+        const searchGroup = target.getAttribute('data-search-group');
+        if (searchGroup) {
+          const report = computeReport(state.roles, state.activeMemberIds);
+          if (searchGroup === 'leaders') {
+            state.modal = {
+              type: 'search',
+              title: 'Find department leaders',
+              roles: report.missingHeadDepts.map((d) => d.headRole),
+              deptName: 'Leadership',
+            };
+          } else if (searchGroup === 'open') {
+            state.modal = {
+              type: 'search',
+              title: 'Find people for open required roles',
+              roles: report.emptyRequired.map((x) => x.name),
+              deptName: 'Open roles',
+            };
+          } else if (searchGroup === 'backup') {
+            state.modal = {
+              type: 'search',
+              title: 'Find backup for single-holder roles',
+              roles: report.singleHolderRequired.map((x) => x.name),
+              deptName: 'Backup coverage',
+            };
+          }
+          render();
+          return;
+        }
+
+        if (target.getAttribute('data-close-modal') && (target === event.target || target.classList.contains('modal__close') || target.classList.contains('btn-primary'))) {
+          state.modal = null;
+          render();
+        }
+      });
+
+      document.addEventListener('change', (event) => {
+        const memberId = event.target.getAttribute('data-whatif-member');
+        if (memberId) {
+          if (event.target.checked) state.activeMemberIds.add(memberId);
+          else state.activeMemberIds.delete(memberId);
+          render();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && state.modal) {
+          state.modal = null;
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
