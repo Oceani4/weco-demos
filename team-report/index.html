@@ -781,6 +781,58 @@
       color: #fff;
       border-color: var(--navy);
     }
+    .apply-pill {
+      border: 0;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .apply-pill:hover { background: #F0BE00; }
+    .apply-pill--done {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .apply-pill--done:hover { background: #BBF7D0; }
+    .apply-pill--pitch {
+      border: 1.5px solid var(--indigo);
+      background: #fff;
+      color: var(--indigo);
+    }
+    .apply-pill--pitch:hover {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .visitor-banner {
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      color: #262A6A;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .pitch-textarea {
+      width: 100%;
+      min-height: 86px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      resize: vertical;
+      margin-top: 6px;
+    }
+    .pitch-textarea:focus {
+      outline: none;
+      border-color: var(--indigo);
+    }
 
     .role-tip {
       font-size: 12.5px;
@@ -1250,6 +1302,7 @@
         <div class="mode-switch" role="group" aria-label="Viewer mode">
           <button type="button" id="mode-owner" class="active" data-testid="mode-owner">Project Owner</button>
           <button type="button" id="mode-member" data-testid="mode-member">Team Member (KH)</button>
+          <button type="button" id="mode-visitor" data-testid="mode-visitor">Visitor / Applicant</button>
         </div>
       </div>
       <div class="demo-strip__right">
@@ -1333,7 +1386,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="sec-people-card">
       <button type="button" class="section-head" id="toggle-people-sec">
         <span>Roles by person</span>
         <span class="chev">⌃</span>
@@ -1344,7 +1397,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="sec-steps-card">
       <button type="button" class="section-head" id="toggle-steps-sec">
         <span>Next steps</span>
         <span class="chev">⌃</span>
@@ -1352,6 +1405,13 @@
       <div id="steps-sec-body">
         <div class="steps-list" id="steps-list"></div>
       </div>
+    </section>
+
+    <section class="card hidden" id="sec-visitor-open" data-testid="sec-visitor-open">
+      <div class="section-head" style="cursor:default;border-bottom:1px solid var(--border);">
+        <span id="visitor-open-title">Open roles you can apply for</span>
+      </div>
+      <div class="steps-list" id="visitor-open-list"></div>
     </section>
   </main>
 
@@ -1514,18 +1574,20 @@
 
       function createInitialState() {
         return {
-          viewerMode: 'owner', // 'owner' | 'member'
+          viewerMode: 'owner', // 'owner' | 'member' | 'visitor'
           activeMemberIds: new Set(MEMBERS.map((m) => m.id)),
           roles: INITIAL_ROLES.map((item) => ({
             ...item,
             holders: item.initialHolders.slice(),
           })),
+          appliedRoleIds: new Set(),
+          pitchedRoleIds: new Set(),
           heroPanel: null, // null | 'health' | 'people' | 'roles'
           openSections: { dist: true, people: true, steps: true },
           openDeptId: 'technology', // Start on Technology so Product Manager (Bonus) + More roles (7) + 0%->25% impact are immediately visible!
           openCatalogDepts: new Set(['technology']),
           openTips: new Set(),
-          modal: null, // null | { type: 'role', roleId } | { type: 'person', memberId } | { type: 'search', title, roles, deptName }
+          modal: null, // null | { type: 'role', roleId } | { type: 'person', memberId } | { type: 'search', ... } | { type: 'apply', roleId, kind: 'apply'|'pitch' }
         };
       }
 
@@ -1625,6 +1687,8 @@
         let removed = 0;
         let offered = 0;
         let toggledOff = MEMBERS.length - state.activeMemberIds.size;
+        let applied = state.appliedRoleIds.size;
+        let pitched = state.pitchedRoleIds.size;
         state.roles.forEach((role) => {
           if (role.required && !role.initialRequired) added++;
           if (!role.required && role.initialRequired) removed++;
@@ -1632,7 +1696,15 @@
           const hasMember = role.holders.includes(CURRENT_MEMBER_ID);
           if (hadMember !== hasMember) offered++;
         });
-        return { added, removed, offered, toggledOff, total: added + removed + offered + toggledOff };
+        return {
+          added,
+          removed,
+          offered,
+          toggledOff,
+          applied,
+          pitched,
+          total: added + removed + offered + toggledOff + applied + pitched,
+        };
       }
 
       function memberById(id) {
@@ -1678,6 +1750,7 @@
         // Demo strip
         document.getElementById('mode-owner').classList.toggle('active', state.viewerMode === 'owner');
         document.getElementById('mode-member').classList.toggle('active', state.viewerMode === 'member');
+        document.getElementById('mode-visitor').classList.toggle('active', state.viewerMode === 'visitor');
 
         const deltaEl = document.getElementById('demo-delta');
         const resetEl = document.getElementById('demo-reset');
@@ -1687,6 +1760,8 @@
           if (changes.removed) parts.push(`-${changes.removed} removed`);
           if (changes.offered) parts.push(`${changes.offered} profile update${changes.offered > 1 ? 's' : ''}`);
           if (changes.toggledOff) parts.push(`${changes.toggledOff} muted in what-if`);
+          if (changes.applied) parts.push(`${changes.applied} applied`);
+          if (changes.pitched) parts.push(`${changes.pitched} pitched`);
           deltaEl.textContent = parts.join(' · ');
           deltaEl.classList.remove('hidden');
           resetEl.classList.remove('hidden');
@@ -1694,6 +1769,13 @@
           deltaEl.classList.add('hidden');
           resetEl.classList.add('hidden');
         }
+
+        // Toggle internal vs visitor sections
+        const isVisitor = state.viewerMode === 'visitor';
+        document.getElementById('btn-print').classList.toggle('hidden', isVisitor);
+        document.getElementById('sec-people-card').classList.toggle('hidden', isVisitor);
+        document.getElementById('sec-steps-card').classList.toggle('hidden', isVisitor);
+        document.getElementById('sec-visitor-open').classList.toggle('hidden', !isVisitor);
 
         // Hero metrics
         document.getElementById('metric-health').textContent = `${report.healthPct.toFixed(1)}%`;
@@ -1706,8 +1788,12 @@
 
         renderHeroPanel(report);
         renderDepartments(report);
-        renderPeopleSection(report);
-        renderNextSteps(report);
+        if (isVisitor) {
+          renderVisitorOpenList(report);
+        } else {
+          renderPeopleSection(report);
+          renderNextSteps(report);
+        }
         renderModal(report);
       }
 
@@ -1747,29 +1833,36 @@
         }
 
         if (state.heroPanel === 'people') {
-          const rows = report.personStats.map((ps) => {
+          const isVisitor = state.viewerMode === 'visitor';
+          const visibleMembers = isVisitor
+            ? report.personStats.filter((ps) => ps.isActive)
+            : report.personStats;
+          const rows = visibleMembers.map((ps) => {
             const checked = ps.isActive ? 'checked' : '';
+            const toggleHtml = isVisitor
+              ? `<button type="button" class="btn-ghost" style="padding:4px 10px;font-size:11px;border-radius:999px;" data-open-person="${ps.member.id}">View</button>`
+              : `<label class="switch">
+                  <input type="checkbox" data-whatif-member="${ps.member.id}" ${checked} aria-label="Toggle ${esc(ps.member.name)}" />
+                  <span class="switch-track"></span>
+                </label>`;
             return `
               <div class="whatif-row ${ps.isActive ? '' : 'off'}">
                 <div class="whatif-person">
                   <span class="avatar-btn" style="background:${ps.member.color};pointer-events:none;">${esc(ps.member.initials)}</span>
                   <div style="min-width:0">
                     <div class="whatif-name">${esc(ps.member.name)}</div>
-                    <div class="whatif-meta">${ps.requiredCount} required${ps.bonusCount ? ` · +${ps.bonusCount} bonus` : ''}</div>
+                    <div class="whatif-meta">${isVisitor ? ps.byDept.map((x) => x.dept.name).slice(0, 3).join(', ') || 'Team member' : `${ps.requiredCount} required${ps.bonusCount ? ` · +${ps.bonusCount} bonus` : ''}`}</div>
                   </div>
                 </div>
-                <label class="switch">
-                  <input type="checkbox" data-whatif-member="${ps.member.id}" ${checked} aria-label="Toggle ${esc(ps.member.name)}" />
-                  <span class="switch-track"></span>
-                </label>
+                ${toggleHtml}
               </div>
             `;
           }).join('');
           slot.innerHTML = `
             <div class="hero-panel" data-testid="panel-people">
-              <div class="hero-panel__title"><span>WHO'S ON THE TEAM VIEW</span></div>
+              <div class="hero-panel__title"><span>${isVisitor ? 'MEET THE TEAM' : "WHO'S ON THE TEAM VIEW"}</span></div>
               <div class="whatif-grid">${rows}</div>
-              <p class="hero-panel__note">Turn someone off to see the team without them. Nothing changes in the project.</p>
+              <p class="hero-panel__note">${isVisitor ? 'Public view hides internal what-if toggles and workload diagnostics.' : 'Turn someone off to see the team without them. Nothing changes in the project.'}</p>
             </div>
           `;
           return;
@@ -1808,8 +1901,14 @@
         body.classList.toggle('hidden', !state.openSections.dist);
         head.classList.toggle('collapsed', !state.openSections.dist);
 
+        const isVisitor = state.viewerMode === 'visitor';
         const list = document.getElementById('dept-list');
-        list.innerHTML = report.departments.map((dept) => {
+        const visitorNoticeHtml = isVisitor ? `
+          <div class="visitor-banner" data-testid="visitor-banner">
+            <strong>Public Visitor / Applicant view:</strong> internal diagnostics (what-if toggles, overloaded teammates, crowded roles) are hidden. Visitors see real team strength and can <strong>Apply</strong> directly to open roles or <strong>Pitch</strong> an additional role from the WeCo catalog.
+          </div>
+        ` : '';
+        list.innerHTML = visitorNoticeHtml + report.departments.map((dept) => {
           const isOpen = state.openDeptId === dept.id;
           const filledLeft = dept.pct >= 35;
           const filledRight = dept.pct >= 92;
@@ -1817,7 +1916,7 @@
 
           let innerHtml = '';
           if (isOpen) {
-            const alertHtml = dept.missingHead ? `
+            const alertHtml = (!isVisitor && dept.missingHead) ? `
               <div class="dept-alert">
                 <span class="dept-alert__icon">!</span>
                 <span>No leader of this department. Nobody offers ${esc(dept.headRole)}.</span>
@@ -1834,17 +1933,22 @@
                 : holders.length >= 2
                 ? 'role-row--crowded'
                 : 'role-row--covered';
-              const showTipBtn = holders.length === 0 || holders.length >= 2;
-              const tipOpen = state.openTips.has(role.id);
+              // Show "What to do here" on every required role for Owner/Team Member (including single-holder backup advice), hidden for Visitor.
+              const showTipBtn = !isVisitor;
+              const tipOpen = !isVisitor && state.openTips.has(role.id);
 
               const avatarsHtml = holders.map((id) => {
                 const m = memberById(id);
                 return `<button type="button" class="avatar-btn" style="background:${m.color}" title="${esc(m.name)}" data-open-person="${m.id}">${esc(m.initials)}</button>`;
               }).join('');
 
-              const searchBtnHtml = holders.length === 0
-                ? `<button type="button" class="icon-btn icon-btn--search" title="Find people for ${esc(role.name)}" aria-label="Find people for ${esc(role.name)}" data-search-role="${esc(role.id)}">🔍</button>`
-                : '';
+              let rightActionHtml = '';
+              if (isVisitor && holders.length === 0) {
+                const alreadyApplied = state.appliedRoleIds.has(role.id);
+                rightActionHtml = `<button type="button" class="apply-pill ${alreadyApplied ? 'apply-pill--done' : ''}" data-open-apply="${esc(role.id)}" data-testid="visitor-apply-${esc(role.id)}">${alreadyApplied ? '✓ Applied' : 'Apply'}</button>`;
+              } else if (!isVisitor && holders.length === 0) {
+                rightActionHtml = `<button type="button" class="icon-btn icon-btn--search" title="Find people for ${esc(role.name)}" aria-label="Find people for ${esc(role.name)}" data-search-role="${esc(role.id)}">🔍</button>`;
+              }
 
               return `
                 <div class="role-row ${rowClass}" data-testid="role-row-${esc(role.id)}">
@@ -1852,15 +1956,15 @@
                     <div class="role-row__left">
                       <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
                       ${isHead ? '<span class="badge badge--head">HEAD</span>' : ''}
-                      ${isAddedInDemo ? '<span class="badge badge--added">Added to project</span>' : ''}
+                      ${!isVisitor && isAddedInDemo ? '<span class="badge badge--added">Added to project</span>' : ''}
                     </div>
                     <div class="role-row__right">
-                      ${showTipBtn ? `<button type="button" class="icon-btn" title="What to do here" aria-label="What to do here" data-toggle-tip="${esc(role.id)}">i</button>` : ''}
+                      ${showTipBtn ? `<button type="button" class="icon-btn" title="What to do here" aria-label="What to do here" data-toggle-tip="${esc(role.id)}" data-testid="tip-btn-${esc(role.id)}">i</button>` : ''}
                       ${avatarsHtml}
-                      ${searchBtnHtml}
+                      ${rightActionHtml}
                     </div>
                   </div>
-                  ${tipOpen ? `<div class="role-tip">${esc(roleGuidanceText(role, dept, holders))}</div>` : ''}
+                  ${tipOpen ? `<div class="role-tip" data-testid="tip-body-${esc(role.id)}">${esc(roleGuidanceText(role, dept, holders))}</div>` : ''}
                 </div>
               `;
             }).join('');
@@ -1869,8 +1973,8 @@
             const bonusHtml = dept.bonusRoles.length > 0 ? `
               <div class="sub-divider" data-testid="bonus-section-${dept.id}">
                 <div class="sub-label">
-                  <span>Bonus roles your team already covers (${dept.bonusRoles.length})</span>
-                  <span class="sub-label__hint">Not required yet · click to inspect or add</span>
+                  <span>${isVisitor ? `Additional strengths on this team (${dept.bonusRoles.length})` : `Bonus roles your team already covers (${dept.bonusRoles.length})`}</span>
+                  <span class="sub-label__hint">${isVisitor ? 'Extra skills teammates bring' : 'Not required yet · click to inspect or add'}</span>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;">
                   ${dept.bonusRoles.map((role) => {
@@ -1887,7 +1991,7 @@
                         <div class="role-row__top">
                           <div class="role-row__left">
                             <button type="button" class="role-name-btn" data-open-role="${esc(role.id)}">${esc(role.name)}</button>
-                            ${role.holders.includes(CURRENT_MEMBER_ID) && !role.initialHolders.includes(CURRENT_MEMBER_ID) ? '<span class="badge badge--offered">Offered by you</span>' : ''}
+                            ${!isVisitor && role.holders.includes(CURRENT_MEMBER_ID) && !role.initialHolders.includes(CURRENT_MEMBER_ID) ? '<span class="badge badge--offered">Offered by you</span>' : ''}
                           </div>
                           <div class="role-row__right">
                             ${avatarsHtml}
@@ -1905,15 +2009,21 @@
             const catalogHtml = dept.catalogRoles.length > 0 ? `
               <div class="sub-divider" data-testid="catalog-section-${dept.id}">
                 <button type="button" class="catalog-toggle" data-toggle-catalog="${dept.id}" data-testid="catalog-toggle-${dept.id}">
-                  <span>More roles in ${esc(dept.name)} <span class="count-chip">${dept.catalogRoles.length}</span></span>
+                  <span>${isVisitor ? `Don't see your role? Pitch a role in ${esc(dept.name)}` : `More roles in ${esc(dept.name)}`} <span class="count-chip">${dept.catalogRoles.length}</span></span>
                   <span>${catalogOpen ? '⌃' : '⌄'}</span>
                 </button>
                 ${catalogOpen ? `
                   <div class="catalog-list">
                     ${dept.catalogRoles.map((role) => {
-                      const quickBtn = state.viewerMode === 'owner'
-                        ? `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">Inspect / Add</button>`
-                        : `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">View / Offer</button>`;
+                      let quickBtn = '';
+                      if (state.viewerMode === 'owner') {
+                        quickBtn = `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">Inspect / Add</button>`;
+                      } else if (state.viewerMode === 'member') {
+                        quickBtn = `<button type="button" class="quick-add-btn quick-add-btn--soft" data-open-role="${esc(role.id)}">View / Offer</button>`;
+                      } else {
+                        const alreadyPitched = state.pitchedRoleIds.has(role.id);
+                        quickBtn = `<button type="button" class="apply-pill ${alreadyPitched ? 'apply-pill--done' : 'apply-pill--pitch'}" data-open-pitch="${esc(role.id)}" data-testid="visitor-pitch-${esc(role.id)}">${alreadyPitched ? '✓ Pitched' : 'Pitch role'}</button>`;
+                      }
                       return `
                         <div class="role-row role-row--catalog" data-testid="catalog-role-${esc(role.id)}">
                           <div class="role-row__top">
@@ -1947,7 +2057,8 @@
                 <span class="dept-bar__fill" style="width:${dept.pct}%;"></span>
                 <span class="dept-bar__left">
                   <span>${esc(dept.name.toUpperCase())}</span>
-                  ${dept.missingHead ? `<span class="dept-warn-dot" title="No leader of this department">!</span><span class="dept-warn-text">No leader</span>` : ''}
+                  ${!isVisitor && dept.missingHead ? `<span class="dept-warn-dot" title="No leader of this department">!</span><span class="dept-warn-text">No leader</span>` : ''}
+                  ${isVisitor && dept.requiredRoles.length > dept.coveredRequired.length ? `<span class="dept-warn-text" style="color:var(--navy)">${dept.requiredRoles.length - dept.coveredRequired.length} open</span>` : ''}
                 </span>
                 <span class="dept-bar__right">
                   <span data-testid="dept-pct-${dept.id}">${dept.pct}%</span>
@@ -2073,6 +2184,33 @@
         `).join('');
       }
 
+      function renderVisitorOpenList(report) {
+        const titleEl = document.getElementById('visitor-open-title');
+        const listEl = document.getElementById('visitor-open-list');
+        titleEl.textContent = `Open roles you can apply for (${report.emptyRequired.length})`;
+        if (report.emptyRequired.length === 0) {
+          listEl.innerHTML = `<div class="step-card"><div><h3>All required roles are currently covered</h3><p>You can still expand any department above and pitch a catalog role where your skills could add value.</p></div></div>`;
+          return;
+        }
+        listEl.innerHTML = report.emptyRequired.map((role) => {
+          const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+          const applied = state.appliedRoleIds.has(role.id);
+          return `
+            <div class="step-card">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                  <span class="dept-dot" style="background:${dept.color}"></span>
+                  <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:${dept.color}">${esc(dept.name)}</span>
+                </div>
+                <h3>${esc(role.name)}</h3>
+                <p>${esc(role.description)}</p>
+              </div>
+              <button type="button" class="apply-pill ${applied ? 'apply-pill--done' : ''}" data-open-apply="${esc(role.id)}">${applied ? '✓ Applied' : 'Apply'}</button>
+            </div>
+          `;
+        }).join('');
+      }
+
       function renderModal(report) {
         const root = document.getElementById('modal-root');
         if (!state.modal) {
@@ -2139,7 +2277,23 @@
             : `<p style="color:#6C7094">Nobody on the active team offers this role yet.</p>`;
 
           let actionsHtml = '';
-          if (state.viewerMode === 'owner') {
+          if (state.viewerMode === 'visitor') {
+            if (role.required && holders.length === 0) {
+              const applied = state.appliedRoleIds.has(role.id);
+              impactHtml = `<div class="impact-box impact-box--positive" data-testid="modal-impact">This role is open on <strong>Continental League Mafia</strong>. Applying from here sends your application directly for <strong>${esc(role.name)}</strong> (no extra role-picker step).</div>`;
+              actionsHtml = applied
+                ? `<button type="button" class="btn-danger-outline" data-withdraw-apply="${esc(role.id)}" data-testid="modal-withdraw-apply">Withdraw demo application</button>`
+                : `<button type="button" class="btn-primary" data-open-apply="${esc(role.id)}" data-testid="modal-visitor-apply">Apply for ${esc(role.name)}</button>`;
+            } else if (!role.required) {
+              const pitched = state.pitchedRoleIds.has(role.id);
+              impactHtml = `<div class="impact-box impact-box--neutral" data-testid="modal-impact">This role is not required by the project yet — you can still pitch your skills to the founder to show how you could help in <strong>${esc(dept.name)}</strong>.</div>`;
+              actionsHtml = pitched
+                ? `<button type="button" class="btn-secondary" data-close-modal="1">✓ Pitch sent to founder</button>`
+                : `<button type="button" class="btn-primary" data-open-pitch="${esc(role.id)}" data-testid="modal-visitor-pitch">Pitch yourself as ${esc(role.name)}</button>`;
+            } else {
+              actionsHtml = `<button type="button" class="btn-secondary" data-close-modal="1">Role already covered by the team</button>`;
+            }
+          } else if (state.viewerMode === 'owner') {
             if (!role.required) {
               actionsHtml = `
                 <button type="button" class="btn-primary" data-modal-add-role="${esc(role.id)}" data-testid="modal-add-role">+ Add to project roles</button>
@@ -2218,6 +2372,42 @@
                 <div class="modal__section">
                   <h4>Bonus roles they can also provide (${ps.bonusCount})</h4>
                   <div class="skill-chips">${bonusHtml || '<span style="font-size:12.5px;color:#6C7094">None</span>'}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.modal.type === 'apply') {
+          const role = state.roles.find((item) => item.id === state.modal.roleId);
+          if (!role) { root.innerHTML = ''; return; }
+          const dept = DEPARTMENTS.find((d) => d.id === role.deptId);
+          const isPitch = state.modal.kind === 'pitch';
+          const defaultNote = isPitch
+            ? `Hi Simon! I noticed Continental League Mafia doesn't have a ${role.name} (${dept.name}) listed yet. I'd love to contribute in this area and share how I can help.`
+            : `Hi Simon! I saw the open ${role.name} role in ${dept.name} on the Continental League Mafia team report and would love to apply.`;
+          root.innerHTML = `
+            <div class="modal-backdrop" data-close-modal="1">
+              <div class="modal" role="dialog" aria-modal="true" data-testid="apply-modal">
+                <button type="button" class="modal__close" aria-label="Close" data-close-modal="1">×</button>
+                <div class="modal__eyebrow" style="color:${dept.color}">
+                  <span class="dept-dot" style="background:${dept.color}"></span>
+                  ${isPitch ? `Pitch a ${esc(dept.name)} role` : `Direct application · ${esc(dept.name)}`}
+                </div>
+                <h2>${esc(role.name)}</h2>
+                <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.45;">
+                  ${isPitch
+                    ? 'Sends a message to the founder with this role context (does not use your monthly project application quota unless you also apply to join).'
+                    : 'Sends your WeCo application directly for this role ID — no redundant role picker needed.'}
+                </p>
+                <div class="modal__section">
+                  <h4>Intro message to founder (prefilled)</h4>
+                  <textarea class="pitch-textarea" id="apply-note-input">${esc(defaultNote)}</textarea>
+                </div>
+                <div class="modal__actions">
+                  <button type="button" class="btn-primary" data-confirm-visitor-action="${isPitch ? 'pitch' : 'apply'}:${esc(role.id)}" data-testid="confirm-visitor-action">${isPitch ? `Send pitch for ${esc(role.name)}` : `Send application for ${esc(role.name)}`}</button>
+                  <button type="button" class="btn-secondary" data-close-modal="1">Cancel</button>
                 </div>
               </div>
             </div>
@@ -2312,11 +2502,19 @@
 
         if (target.id === 'mode-owner') {
           state.viewerMode = 'owner';
+          state.modal = null;
           render();
           return;
         }
         if (target.id === 'mode-member') {
           state.viewerMode = 'member';
+          state.modal = null;
+          render();
+          return;
+        }
+        if (target.id === 'mode-visitor') {
+          state.viewerMode = 'visitor';
+          state.modal = null;
           render();
           return;
         }
@@ -2421,6 +2619,47 @@
           return;
         }
 
+        const openApplyId = target.getAttribute('data-open-apply');
+        if (openApplyId) {
+          state.modal = { type: 'apply', roleId: openApplyId, kind: 'apply' };
+          render();
+          return;
+        }
+
+        const openPitchId = target.getAttribute('data-open-pitch');
+        if (openPitchId) {
+          state.modal = { type: 'apply', roleId: openPitchId, kind: 'pitch' };
+          render();
+          return;
+        }
+
+        const withdrawApplyId = target.getAttribute('data-withdraw-apply');
+        if (withdrawApplyId) {
+          state.appliedRoleIds.delete(withdrawApplyId);
+          state.modal = null;
+          render();
+          showToast('Application withdrawn');
+          return;
+        }
+
+        const confirmVisitor = target.getAttribute('data-confirm-visitor-action');
+        if (confirmVisitor) {
+          const splitIdx = confirmVisitor.indexOf(':');
+          const kind = confirmVisitor.slice(0, splitIdx);
+          const roleId = confirmVisitor.slice(splitIdx + 1);
+          const role = state.roles.find((item) => item.id === roleId);
+          if (kind === 'pitch') {
+            state.pitchedRoleIds.add(roleId);
+            showToast(`Pitch sent for "${role ? role.name : 'role'}"`);
+          } else {
+            state.appliedRoleIds.add(roleId);
+            showToast(`Application sent for "${role ? role.name : 'role'}"`);
+          }
+          state.modal = null;
+          render();
+          return;
+        }
+
         const openRoleId = target.getAttribute('data-open-role');
         if (openRoleId) {
           state.modal = { type: 'role', roleId: openRoleId };
@@ -2480,7 +2719,7 @@
           return;
         }
 
-        if (target.getAttribute('data-close-modal') && (target === event.target || target.classList.contains('modal__close') || target.classList.contains('btn-primary'))) {
+        if (target.getAttribute('data-close-modal') && (target === event.target || target.tagName === 'BUTTON')) {
           state.modal = null;
           render();
         }
